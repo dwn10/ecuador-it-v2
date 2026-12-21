@@ -1,0 +1,38 @@
+---
+import '@/styles/global.css';
+import { siteConfig, heroData, servicesData, productsData } from '@/lib/data';
+---
+
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{siteConfig.brand.name} — {siteConfig.brand.tagline}</title>
+    <meta name="description" content={siteConfig.brand.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-bg text-text antialiased">
+    <main class="mx-auto max-w-5xl px-6 py-16">
+      <p class="font-mono text-xs uppercase tracking-widest text-accent-text">
+        Fase 1 · Base lista y validada con Zod
+      </p>
+      <h1 class="heading-display mt-3">{siteConfig.brand.name}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-text-muted">{siteConfig.brand.description}</p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+        <li class="card-enterprise p-5">
+          <p class="text-2xl font-bold text-accent-text">{heroData.slides.length}</p>
+          <p class="text-sm text-text-muted">Pilares del Hero validados</p>
+        </li>
+        <li class="card-enterprise p-5">
+          <p class="text-2xl font-bold text-accent-text">{servicesData.length}</p>
+          <p class="text-sm text-text-muted">Servicios corporativos validados</p>
+        </li>
+        <li class="card-enterprise p-5">
+          <p class="text-2xl font-bold text-accent-text">{productsData.length}</p>
+          <p class="text-sm text-text-muted">Productos propios con ruta dedicada</p>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

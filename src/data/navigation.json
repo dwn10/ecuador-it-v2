@@ -1,0 +1,105 @@
+{
+  "main": [
+    { "label": "INICIO", "href": "/" },
+    { "label": "NOSOTROS", "href": "/nosotros" },
+    { "label": "SERVICIOS", "href": "/servicios" },
+    { "label": "TECNOLOGÍA", "href": "/tecnologia/catalogo" },
+    { "label": "CONTACTO", "href": "/contacto" }
+  ],
+  "megaMenuServices": [
+    {
+      "slug": "seguridad-informatica",
+      "title": "Seguridad Informática",
+      "subtitle": "Ethical Hacking, Auditoría Informática, Pentesting, Peritaje, Cómputo Forense, ISO-27001 y COBIT",
+      "href": "/servicios/seguridad-informatica",
+      "icon": "shield"
+    },
+    {
+      "slug": "soporte-a-servidores",
+      "title": "Soporte a Servidores",
+      "subtitle": "Asesoría, administración y hardening en plataformas GNU/Linux y Windows",
+      "href": "/servicios/soporte-a-servidores",
+      "icon": "server"
+    },
+    {
+      "slug": "soporte-tecnico",
+      "title": "Soporte Técnico",
+      "subtitle": "Atención inmediata con soporte remoto seguro o asistencia presencial",
+      "href": "/servicios/soporte-tecnico",
+      "icon": "headset"
+    },
+    {
+      "slug": "hosting-disenio-web",
+      "title": "Hosting | Diseño Web",
+      "subtitle": "Sitios web corporativos responsive, SEO técnico y hosting escalable",
+      "href": "/servicios/hosting-disenio-web",
+      "icon": "globe"
+    },
+    {
+      "slug": "desarrollo-de-sistemas",
+      "title": "Desarrollo de Sistemas",
+      "subtitle": "Software a medida en todas sus fases: asesoría, desarrollo e implantación",
+      "href": "/servicios/desarrollo-de-sistemas",
+      "icon": "code"
+    },
+    {
+      "slug": "disenio-grafico",
+      "title": "Diseño Gráfico",
+      "subtitle": "Ilustración, identidad visual, logotipos e impresión digital corporativa",
+      "href": "/servicios/disenio-grafico",
+      "icon": "palette"
+    }
+  ],
+  "technologyDropdown": [
+    {
+      "label": "Brand Book",
+      "href": "/tecnologia/brand-book",
+      "description": "Guía de identidad visual y lineamientos de marca",
+      "icon": "book"
+    },
+    {
+      "label": "Catálogo",
+      "href": "/tecnologia/catalogo",
+      "description": "Resumen integral de soluciones y servicios TI",
+      "icon": "layers"
+    },
+    {
+      "label": "Descargar Logo",
+      "href": "/tecnologia/descargar-logo",
+      "description": "Variantes oficiales del logotipo ECUADOR-IT",
+      "icon": "download"
+    }
+  ],
+  "footerColumns": [
+    {
+      "title": "Nosotros",
+      "links": [
+        { "label": "Empresa", "href": "/nosotros" },
+        { "label": "Portafolio", "href": "/portafolio" },
+        { "label": "Productos Propios", "href": "/productos" },
+        { "label": "Contacto", "href": "/contacto" }
+      ],
+      "featuredProductSlug": "brok-lite"
+    },
+    {
+      "title": "Servicios",
+      "links": [
+        { "label": "Hosting & Diseño Web", "href": "/servicios/hosting-disenio-web" },
+        { "label": "Soporte Técnico Remoto", "href": "/servicios/soporte-tecnico" },
+        { "label": "Desarrollo de Sistemas", "href": "/servicios/desarrollo-de-sistemas" },
+        { "label": "Diseño Gráfico", "href": "/servicios/disenio-grafico" }
+      ],
+      "featuredProductSlug": "ecuavoley-app"
+    },
+    {
+      "title": "Seguridad",
+      "links": [
+        { "label": "Soporte a Servidores Linux", "href": "/servicios/soporte-a-servidores" },
+        { "label": "Ethical Hacking", "href": "/servicios/seguridad-informatica" },
+        { "label": "Cómputo Forense", "href": "/servicios/seguridad-informatica#forense" },
+        { "label": "Peritaje Informático", "href": "/servicios/seguridad-informatica#peritaje" }
+      ],
+      "featuredProductSlug": "my-vk"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "brand": {
+    "name": "ECUADOR-IT",
+    "domain": "https://www.ecuador-it.com",
+    "tagline": "En tecnología su mejor aliado.",
+    "description": "Especialistas en ciberseguridad, Ethical Hacking, auditoría ISO-27001, soporte a servidores Linux/Windows, desarrollo de software a medida y diseño web corporativo en Ecuador.",
+    "experienceYears": "+10 años"
+  },
+  "contact": {
+    "phoneDisplay": "+593 995 284 856",
+    "phoneHref": "tel:+593995284856",
+    "whatsappNumber": "593995284856",
+    "whatsappMessage": "Hola ECUADOR-IT, deseo asesoría técnica para mi empresa o proyecto.",
+    "email": "ecuador@ecuador-it.com",
+    "location": "Quito - Norte, Pichincha - Ecuador",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Quito+Norte+Pichincha+Ecuador"
+  },
+  "socials": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/ecuador-it"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/ecuadorit"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/ecuadorit"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "url": "https://x.com/ecuadorit"
+    }
+  ],
+  "aiNotice": "Asistente virtual impulsado por IA para consultas informativas sobre servicios y productos de ECUADOR-IT. No compartas contraseñas ni datos confidenciales.",
+  "legal": {
+    "copyrightHolder": "ECUADOR-IT.COM",
+    "copyrightUrl": "https://www.ecuador-it.com/",
+    "termsHref": "/terminos-condiciones",
+    "privacyHref": "/privacidad"
+  }
+}

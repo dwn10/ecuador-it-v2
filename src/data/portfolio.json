@@ -1,0 +1,53 @@
+[
+  {
+    "id": "sys-nova",
+    "title": "Sys-Nova",
+    "category": "Web Empresarial",
+    "serviceSlug": "hosting-disenio-web",
+    "summary": "Portal corporativo administrable con diseño responsive para dispositivos móviles y estructura optimizada para posicionamiento SEO.",
+    "technologies": ["CMS", "SEO", "Responsive Design", "Portal Administrable"]
+  },
+  {
+    "id": "turismo-libre",
+    "title": "Turismo Libre",
+    "category": "Web de Turismo",
+    "serviceSlug": "hosting-disenio-web",
+    "summary": "Plataforma web turística adaptable a móviles con catálogo autogestionable y arquitectura enfocada en captación orgánica.",
+    "technologies": ["Web Responsive", "Bootstrap", "SEO", "Portal Administrable"]
+  },
+  {
+    "id": "brok-lite-case",
+    "title": "BrokLite",
+    "category": "Software SaaS",
+    "serviceSlug": "desarrollo-de-sistemas",
+    "summary": "Sistema web 100 % online para la administración integral de cartera, pólizas y renovaciones de asesores de seguros.",
+    "technologies": ["SaaS Web", "Cloud", "Seguridad de Datos"],
+    "href": "/productos/brok-lite"
+  },
+  {
+    "id": "my-vk-case",
+    "title": "my VK",
+    "category": "Identidad Digital",
+    "serviceSlug": "desarrollo-de-sistemas",
+    "summary": "Plataforma de tarjetas de negocio digitales interactivas con enlace único, código QR y portafolio integrado.",
+    "technologies": ["Web App", "QR Dinámico", "Mobile-First"],
+    "href": "/productos/my-vk"
+  },
+  {
+    "id": "ecuavoley-case",
+    "title": "Ecuavoley 1.0 App",
+    "category": "Aplicación Móvil",
+    "serviceSlug": "desarrollo-de-sistemas",
+    "summary": "Marcador virtual gratuito diseñado para el deporte ecuatoriano con controles gestuales y configuración flexible de partidos.",
+    "technologies": ["Mobile App", "UI Gestual", "Multiplataforma"],
+    "href": "/productos/ecuavoley-app"
+  },
+  {
+    "id": "jamaki-case",
+    "title": "Jamaki",
+    "category": "App de Pedidos",
+    "serviceSlug": "desarrollo-de-sistemas",
+    "summary": "Aplicación móvil y backend para gestión de pedidos locales orientada a emprendedores y negocios en crecimiento.",
+    "technologies": ["Ionic", "Node.js", "API REST"]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "brok-lite",
+    "name": "BrokLite",
+    "tagline": "Sistema 100 % online para Asesores de Seguros",
+    "category": "Plataforma SaaS",
+    "summary": "Solución web diseñada específicamente para que brokers y asesores de seguros gestionen clientes, pólizas, renovaciones y seguimiento comercial desde cualquier lugar.",
+    "description": "BrokLite centraliza la operación diaria de agencias y asesores de seguros en un entorno 100 % online, seguro y ordenado. Elimina hojas de cálculo dispersas, mejora los tiempos de respuesta al asegurado y ofrece visibilidad clara sobre vencimientos y cartera.",
+    "features": [
+      "Gestión centralizada de clientes, pólizas y aseguradoras",
+      "Control de renovaciones y alertas oportunas de vencimiento",
+      "Acceso 100 % online desde PC, tablet o smartphone",
+      "Historial ordenado de trámites y documentación por cliente",
+      "Arquitectura escalable respaldada por ECUADOR-IT"
+    ],
+    "targetAudience": "Asesores independientes, brókeres y agencias productoras de seguros.",
+    "seoTitle": "BrokLite — Sistema para Asesores de Seguros | ECUADOR-IT",
+    "seoDescription": "BrokLite es la solución 100 % online de ECUADOR-IT para asesores y brókeres de seguros.",
+    "badge": "Producto Propio",
+    "icon": "briefcase"
+  },
+  {
+    "slug": "ecuavoley-app",
+    "name": "Ecuavoley 1.0 App",
+    "tagline": "Marcador Virtual 100 % Gratuito para EcuaVoley",
+    "category": "Aplicación Móvil",
+    "summary": "Marcador digital simple e intuitivo creado entre Ecuador y Alemania para preservar y modernizar el patrimonio deportivo del EcuaVoley.",
+    "description": "Ecuavoley 1.0 App lleva el conteo de partidos de EcuaVoley a la nueva generación con una interfaz rápida, gestual y completamente gratuita. Diseñada para jugadores, árbitros y aficionados dentro y fuera del Ecuador.",
+    "features": [
+      "Marcador digital claro y de lectura rápida en cancha",
+      "Ajuste configurable de puntos por partido (15 puntos por defecto)",
+      "Personalización rápida de nombres de equipos y períodos",
+      "Control intuitivo de cambio de batida y puntuación por gestos",
+      "Producto 100 % ecuatoriano, ligero y gratuito"
+    ],
+    "targetAudience": "Jugadores, clubes, organizadores de torneos y comunidad global de EcuaVoley.",
+    "seoTitle": "Ecuavoley 1.0 App — Marcador Virtual | ECUADOR-IT",
+    "seoDescription": "Descubra Ecuavoley 1.0 App, el marcador digital gratuito desarrollado por ECUADOR-IT.",
+    "badge": "App Gratuita",
+    "icon": "smartphone"
+  },
+  {
+    "slug": "my-vk",
+    "name": "my VK",
+    "tagline": "Tarjetas de Negocio Digitales Interactivas con QR",
+    "category": "Identidad Digital",
+    "summary": "La forma moderna, ecológica y segura de compartir sus datos de contacto, portafolio y redes mostrando un código QR o enlace único.",
+    "description": "my VK reemplaza las tarjetas de papel tradicionales por una tarjeta de presentación digital interactiva, accesible desde cualquier dispositivo sin instalar apps. Permite actualizar su información al instante y reducir su huella de carbono.",
+    "features": [
+      "Enlace único personalizado y código QR instantáneo",
+      "Acceso directo a WhatsApp, correo, teléfono, web y redes",
+      "Sección integrada para productos, servicios y portafolio",
+      "Alternativa ecológica que elimina la impresión en papel",
+      "Ideal para emprendedores, ejecutivos, pymes y currículum digital"
+    ],
+    "targetAudience": "Profesionales, emprendedores, equipos comerciales y empresas modernas.",
+    "seoTitle": "my VK — Digital Business Card con QR | ECUADOR-IT",
+    "seoDescription": "my VK: tarjetas de negocio digitales interactivas con código QR y enlace único desarrolladas por ECUADOR-IT.",
+    "badge": "Digital Card",
+    "icon": "qr"
+  }
+]

@@ -1,0 +1,9 @@
+# Excluir referencias locales, migración y documentación de planificación del despliegue en Vercel
+migracion_wp/
+referencia_paloalto/
+PROYECTO_ECUADOR_IT_V2.md
+Project.md
+Branding.md
+.env
+.env.*
+*.log

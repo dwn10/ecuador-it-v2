@@ -1,0 +1,10 @@
+/* TEAM */
+Ingeniería y Ciberseguridad: ECUADOR-IT
+Sitio: https://www.ecuador-it.com/
+Ubicación: Quito - Norte, Pichincha, Ecuador
+Contacto: ecuador@ecuador-it.com
+
+/* SITE */
+Estándares: HTML5, CSS3 (oklch), TypeScript, WCAG 2.2 AA
+Privacidad: DSGVO / § 25 TDDDG Zero-Storage / LOPDP Ecuador
+Tecnología: Astro 5, React 19, Tailwind CSS v4

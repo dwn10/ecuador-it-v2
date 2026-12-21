@@ -1,0 +1,169 @@
+[
+  {
+    "slug": "seguridad-informatica",
+    "title": "Seguridad Informática",
+    "shortDesc": "Ethical Hacking, Auditoría Informática, Pruebas Pentesting, Peritaje Informático, Cómputo Forense, ISO-27001 y COBIT.",
+    "fullDesc": "Establecemos y ejecutamos procedimientos seguros y buenas prácticas internacionales que garantizan la protección integral de sus sistemas de información, control de accesos y continuidad del negocio frente a las amenazas cibernéticas actuales.",
+    "icon": "shield",
+    "category": "Ciberseguridad",
+    "highlights": [
+      "Ethical Hacking y Pruebas de Penetración (Pentesting)",
+      "Auditoría Informática de gestión TIC, datos, seguridad lógica y física",
+      "Peritaje Informático y Cómputo Forense con cadena de custodia",
+      "Consultoría y alineamiento ISO-27001 y gobierno TI COBIT"
+    ],
+    "deliverables": [
+      "Informe ejecutivo y técnico de vulnerabilidades priorizadas",
+      "Pruebas de concepto (PoC) y plan de remediación accionable",
+      "Políticas de seguridad lógica, física y control de accesos",
+      "Re-test de verificación tras aplicar las correcciones"
+    ],
+    "seoTitle": "Seguridad Informática y Ethical Hacking | ECUADOR-IT",
+    "seoDescription": "Auditoría informática, Pentesting, Ethical Hacking, Cómputo Forense, Peritaje e ISO-27001 en Ecuador con ECUADOR-IT.",
+    "faqs": [
+      {
+        "question": "¿En qué consiste una prueba de Ethical Hacking (Pentesting)?",
+        "answer": "Simulamos ataques controlados y autorizados sobre su infraestructura, aplicaciones web o redes para identificar brechas reales antes de que sean explotadas por atacantes externos."
+      },
+      {
+        "question": "¿Acompañan procesos de certificación ISO-27001 y marco COBIT?",
+        "answer": "Sí, evaluamos el nivel de madurez actual de su organización, definimos controles técnicos y documentales y acompañamos la implementación paso a paso."
+      }
+    ]
+  },
+  {
+    "slug": "soporte-a-servidores",
+    "title": "Soporte a Servidores",
+    "shortDesc": "Asesoría técnica, administración y endurecimiento para servidores en plataformas GNU/Linux y Windows.",
+    "fullDesc": "El servidor es el corazón operativo de su empresa. Aseguramos la máxima fiabilidad, rendimiento y protección en servicios centrales como correo electrónico, aplicaciones empresariales, bases de datos, web y archivos.",
+    "icon": "server",
+    "category": "Infraestructura",
+    "highlights": [
+      "Administración avanzada de servidores GNU/Linux y Windows Server",
+      "Hardening de seguridad, parches y prevención de fallos críticos",
+      "Optimización de rendimiento, monitoreo y políticas de respaldo",
+      "Migraciones controladas sin interrupción del negocio"
+    ],
+    "deliverables": [
+      "Diagnóstico de salud, cuellos de botella y seguridad del servidor",
+      "Configuración de respaldos automatizados y plan de recuperación",
+      "Documentación técnica de arquitectura y accesos seguros"
+    ],
+    "seoTitle": "Soporte a Servidores Linux y Windows | ECUADOR-IT",
+    "seoDescription": "Administración, hardening y asesoría técnica para servidores GNU/Linux y Windows en empresas ecuatorianas.",
+    "faqs": [
+      {
+        "question": "¿Trabajan con servidores locales (On-Premise) y en la nube?",
+        "answer": "Sí, administramos tanto servidores físicos y virtualizados en sus instalaciones como instancias cloud en Linux y Windows."
+      }
+    ]
+  },
+  {
+    "slug": "soporte-tecnico",
+    "title": "Soporte Técnico",
+    "shortDesc": "Soluciones rápidas y seguras con soporte técnico remoto o presencial para equipos y redes empresariales.",
+    "fullDesc": "Resolvemos incidentes diarios de TI de manera ágil y segura mediante herramientas de asistencia remota cifrada o intervención presencial, protegiendo sus sistemas operativos contra malware, fallos y tiempos muertos.",
+    "icon": "headset",
+    "category": "Operaciones TI",
+    "highlights": [
+      "Asistencia remota cifrada de respuesta inmediata",
+      "Mantenimiento preventivo y correctivo in situ",
+      "Protección frente a malware, ransomware y spam",
+      "Asesoría en actualización de hardware y estaciones de trabajo"
+    ],
+    "deliverables": [
+      "Resolución documentada de incidentes",
+      "Puesta a punto y optimización de equipos",
+      "Recomendaciones de continuidad y respaldo local"
+    ],
+    "seoTitle": "Soporte Técnico Remoto y Presencial | ECUADOR-IT",
+    "seoDescription": "Ayuda inmediata en soporte técnico remoto y presencial para empresas y profesionales con ECUADOR-IT.",
+    "faqs": [
+      {
+        "question": "¿Es seguro el soporte técnico remoto?",
+        "answer": "Sí, cada sesión remota requiere su autorización explícita, usa transferencia cifrada de extremo a extremo y usted visualiza cada acción en tiempo real."
+      }
+    ]
+  },
+  {
+    "slug": "hosting-disenio-web",
+    "title": "Hosting | Diseño Web",
+    "shortDesc": "Diseño y desarrollo de páginas web responsive de alto rendimiento, posicionamiento SEO y hosting escalable.",
+    "fullDesc": "Construimos presencias digitales corporativas modernas, veloces y adaptables a cualquier dispositivo, preparadas para buscadores tradicionales y motores de IA, junto con hosting administrado que crece con su proyecto.",
+    "icon": "globe",
+    "category": "Web & Cloud",
+    "highlights": [
+      "Diseño web corporativo Mobile-First con estándares modernos",
+      "Optimización SEO técnico, Core Web Vitals y visibilidad AEO/GEO",
+      "Planes de hosting escalables, certificados SSL y alta disponibilidad",
+      "Cumplimiento de privacidad (DSGVO / LOPDP) sin rastreadores invasivos"
+    ],
+    "deliverables": [
+      "Sitio web corporativo responsive y autogestionable",
+      "Configuración de dominio, SSL/TLS y seguridad HTTP",
+      "Optimización inicial de indexación (sitemap, metadatos, JSON-LD)"
+    ],
+    "seoTitle": "Hosting y Diseño Web Corporativo | ECUADOR-IT",
+    "seoDescription": "Desarrollo de páginas web modernas, SEO técnico y hosting escalable para empresas y proyectos con ECUADOR-IT.",
+    "faqs": [
+      {
+        "question": "¿Las páginas web se adaptan a celulares y tablets?",
+        "answer": "Sí, diseñamos bajo enfoque Mobile-First para garantizar una experiencia rápida y clara en teléfonos, tablets y pantallas de escritorio."
+      }
+    ]
+  },
+  {
+    "slug": "desarrollo-de-sistemas",
+    "title": "Desarrollo de Sistemas",
+    "shortDesc": "Software a medida diseñado para automatizar procesos reales de su organización con arquitectura escalable.",
+    "fullDesc": "Diseñamos, desarrollamos y personalizamos aplicaciones empresariales cubriendo todas las fases del ciclo de vida: levantamiento de requerimientos, arquitectura, desarrollo seguro, formación del equipo e implantación.",
+    "icon": "code",
+    "category": "Ingeniería",
+    "highlights": [
+      "Desarrollo de aplicaciones web, móviles y paneles administrativos",
+      "Integración con APIs, bases de datos y sistemas existentes",
+      "Arquitectura segura por diseño y código mantenible",
+      "Acompañamiento, capacitación y evolución continua"
+    ],
+    "deliverables": [
+      "Especificación funcional y arquitectura técnica",
+      "Software a medida probado y desplegado",
+      "Manual de uso, capacitación y soporte post-implantación"
+    ],
+    "seoTitle": "Desarrollo de Sistemas y Software a Medida | ECUADOR-IT",
+    "seoDescription": "Creamos sistemas y aplicaciones a medida para empresas: asesoría, desarrollo seguro, capacitación e implantación.",
+    "faqs": [
+      {
+        "question": "¿Pueden personalizar o modernizar un sistema existente?",
+        "answer": "Sí, auditamos su software actual y planificamos su modernización o integración por fases sin detener su operación."
+      }
+    ]
+  },
+  {
+    "slug": "disenio-grafico",
+    "title": "Diseño Gráfico",
+    "shortDesc": "Ilustración, identidad corporativa, logotipos, branding empresarial, catálogos e impresión digital.",
+    "fullDesc": "La percepción visual define la confianza de su marca. Creamos identidades gráficas coherentes y memorables que potencian el impacto de sus productos y servicios en medios digitales e impresos.",
+    "icon": "palette",
+    "category": "Identidad Visual",
+    "highlights": [
+      "Diseño de logotipos y Manual de Marca (Brand Book)",
+      "Branding empresarial, papelería y tarjetas corporativas",
+      "Ilustración profesional, catálogos, folletos y señalización",
+      "Material gráfico optimizado para medios digitales e impresión"
+    ],
+    "deliverables": [
+      "Paquete de identidad en formatos vectoriales y digitales",
+      "Guía de uso tipográfico y cromático",
+      "Artes finales listos para imprenta o publicación digital"
+    ],
+    "seoTitle": "Diseño Gráfico e Identidad Corporativa | ECUADOR-IT",
+    "seoDescription": "Logotipos, branding empresarial, ilustración, catálogos e impresión digital profesional con ECUADOR-IT.",
+    "faqs": [
+      {
+        "question": "¿Entregan los archivos editables y listos para web e imprenta?",
+        "answer": "Sí, entregamos su identidad visual en formatos vectoriales (SVG/PDF) y rasterizados optimizados para web, redes e impresión."
+      }
+    ]
+  }
+]

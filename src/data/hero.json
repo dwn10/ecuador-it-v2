@@ -1,0 +1,70 @@
+{
+  "slides": [
+    {
+      "id": "seguridad",
+      "eyebrow": "ETHICAL HACKING · ISO-27001 · COBIT",
+      "title": "Seguridad Informática de Nivel Empresarial",
+      "description": "Asesoramiento en seguridad lógica y física. Auditoría Informática, Pruebas Pentesting, Peritaje Informático y Cómputo Forense para proteger sus activos críticos.",
+      "ctaLabel": "Explorar Seguridad",
+      "ctaHref": "/servicios/seguridad-informatica",
+      "secondaryCtaLabel": "Solicitar Auditoría",
+      "secondaryCtaHref": "/contacto",
+      "badge": "Protección Activa",
+      "accentVariant": "signal"
+    },
+    {
+      "id": "servidores",
+      "eyebrow": "INFRAESTRUCTURA CRÍTICA",
+      "title": "Soporte a Servidores Linux y Windows",
+      "description": "Asesoría técnica especializada para garantizar máxima disponibilidad, rendimiento y blindaje de seguridad en sus servidores corporativos.",
+      "ctaLabel": "Ver Soporte a Servidores",
+      "ctaHref": "/servicios/soporte-a-servidores",
+      "secondaryCtaLabel": "Hablar con un Ingeniero",
+      "secondaryCtaHref": "/contacto",
+      "badge": "GNU/Linux & Windows",
+      "accentVariant": "accent"
+    },
+    {
+      "id": "sistemas",
+      "eyebrow": "INGENIERÍA DE SOFTWARE",
+      "title": "Desarrollo de Sistemas a Su Medida",
+      "description": "Diseñamos, desarrollamos e implantamos software corporativo escalable con cobertura integral: asesoría, desarrollo, formación y evolución continua.",
+      "ctaLabel": "Conocer Desarrollo",
+      "ctaHref": "/servicios/desarrollo-de-sistemas",
+      "secondaryCtaLabel": "Ver Portafolio",
+      "secondaryCtaHref": "/portafolio",
+      "badge": "Software a Medida",
+      "accentVariant": "accent"
+    },
+    {
+      "id": "web",
+      "eyebrow": "PRESENCIA DIGITAL DE ALTO RENDIMIENTO",
+      "title": "Desarrollo y Diseño Web Corporativo",
+      "description": "Diseñamos páginas web modernas, rápidas y optimizadas para SEO y buscadores de IA, respaldadas por planes de hosting escalables.",
+      "ctaLabel": "Explorar Diseño Web",
+      "ctaHref": "/servicios/hosting-disenio-web",
+      "secondaryCtaLabel": "Cotizar Proyecto",
+      "secondaryCtaHref": "/contacto",
+      "badge": "Web + Hosting + SEO",
+      "accentVariant": "accent"
+    },
+    {
+      "id": "soporte",
+      "eyebrow": "¿NECESITA AYUDA INMEDIATA?",
+      "title": "Soporte Técnico Remoto o Presencial",
+      "description": "Resolución ágil y segura de incidentes de TI mediante asistencia remota cifrada o intervención técnica presencial para su equipo.",
+      "ctaLabel": "Solicitar Soporte",
+      "ctaHref": "/servicios/soporte-tecnico",
+      "secondaryCtaLabel": "Contacto Directo",
+      "secondaryCtaHref": "/contacto",
+      "badge": "Respuesta Rápida",
+      "accentVariant": "signal"
+    }
+  ],
+  "metrics": [
+    { "value": "+10", "label": "Años protegiendo empresas e instituciones" },
+    { "value": "ISO 27001", "label": "Estándares de auditoría, seguridad y COBIT" },
+    { "value": "6", "label": "Áreas especializadas de ingeniería TI" },
+    { "value": "100%", "label": "Soluciones a medida con privacidad por diseño" }
+  ]
+}
