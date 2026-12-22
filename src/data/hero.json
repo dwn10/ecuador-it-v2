@@ -10,7 +10,17 @@
       "secondaryCtaLabel": "Solicitar Auditoría",
       "secondaryCtaHref": "/contacto",
       "badge": "Protección Activa",
-      "accentVariant": "signal"
+      "accentVariant": "signal",
+      "imageSrc": "/images/hero-quantum-shield.webp",
+      "depthSrc": "/images/hero-quantum-shield-depth.webp",
+      "calloutTop": {
+        "title": "ISO-27001 · COBIT",
+        "subtitle": "Defensa & Auditoría Continua"
+      },
+      "calloutBottom": {
+        "title": "ZERO-TRUST · PENTESTING",
+        "subtitle": "Mueve el cursor para explorar"
+      }
     },
     {
       "id": "servidores",
@@ -19,10 +29,20 @@
       "description": "Asesoría técnica especializada para garantizar máxima disponibilidad, rendimiento y blindaje de seguridad en sus servidores corporativos.",
       "ctaLabel": "Ver Soporte a Servidores",
       "ctaHref": "/servicios/soporte-a-servidores",
-      "secondaryCtaLabel": "Hablar con un Ingeniero",
+      "secondaryCtaLabel": "Hablar con un Especialista",
       "secondaryCtaHref": "/contacto",
       "badge": "GNU/Linux & Windows",
-      "accentVariant": "accent"
+      "accentVariant": "accent",
+      "imageSrc": "/images/hero-02-servidores.webp",
+      "depthSrc": "/images/hero-02-servidores-depth.webp",
+      "calloutTop": {
+        "title": "GNU/LINUX · WINDOWS",
+        "subtitle": "Hardening & Alta Disponibilidad"
+      },
+      "calloutBottom": {
+        "title": "RESPALDOS & MONITOREO",
+        "subtitle": "Continuidad sin interrupciones"
+      }
     },
     {
       "id": "sistemas",
@@ -34,7 +54,17 @@
       "secondaryCtaLabel": "Ver Portafolio",
       "secondaryCtaHref": "/portafolio",
       "badge": "Software a Medida",
-      "accentVariant": "accent"
+      "accentVariant": "accent",
+      "imageSrc": "/images/hero-03-sistemas.webp",
+      "depthSrc": "/images/hero-03-sistemas-depth.webp",
+      "calloutTop": {
+        "title": "ARQUITECTURA MODULAR",
+        "subtitle": "APIs, Cloud & Seguridad por Diseño"
+      },
+      "calloutBottom": {
+        "title": "CICLO COMPLETO",
+        "subtitle": "Asesoría, Desarrollo & Implantación"
+      }
     },
     {
       "id": "web",
@@ -46,7 +76,17 @@
       "secondaryCtaLabel": "Cotizar Proyecto",
       "secondaryCtaHref": "/contacto",
       "badge": "Web + Hosting + SEO",
-      "accentVariant": "accent"
+      "accentVariant": "accent",
+      "imageSrc": "/images/hero-04-web.webp",
+      "depthSrc": "/images/hero-04-web-depth.webp",
+      "calloutTop": {
+        "title": "CORE WEB VITALS",
+        "subtitle": "Velocidad, SEO Técnico & AEO/IA"
+      },
+      "calloutBottom": {
+        "title": "HOSTING ESCALABLE SSL",
+        "subtitle": "Estándares Internacionales & LOPDP"
+      }
     },
     {
       "id": "soporte",
@@ -58,7 +98,17 @@
       "secondaryCtaLabel": "Contacto Directo",
       "secondaryCtaHref": "/contacto",
       "badge": "Respuesta Rápida",
-      "accentVariant": "signal"
+      "accentVariant": "signal",
+      "imageSrc": "/images/hero-05-soporte.webp",
+      "depthSrc": "/images/hero-05-soporte-depth.webp",
+      "calloutTop": {
+        "title": "SOPORTE REMOTO CIFRADO",
+        "subtitle": "Conexión Segura bajo Autorización"
+      },
+      "calloutBottom": {
+        "title": "ASISTENCIA IN SITU",
+        "subtitle": "Quito - Norte & Empresas"
+      }
     }
   ],
   "metrics": [

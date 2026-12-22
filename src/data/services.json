@@ -20,6 +20,8 @@
     ],
     "seoTitle": "Seguridad Informática y Ethical Hacking | ECUADOR-IT",
     "seoDescription": "Auditoría informática, Pentesting, Ethical Hacking, Cómputo Forense, Peritaje e ISO-27001 en Ecuador con ECUADOR-IT.",
+    "heroImage": "/images/hero-quantum-shield.webp",
+    "heroDepth": "/images/hero-quantum-shield-depth.webp",
     "faqs": [
       {
         "question": "¿En qué consiste una prueba de Ethical Hacking (Pentesting)?",
@@ -51,6 +53,8 @@
     ],
     "seoTitle": "Soporte a Servidores Linux y Windows | ECUADOR-IT",
     "seoDescription": "Administración, hardening y asesoría técnica para servidores GNU/Linux y Windows en empresas ecuatorianas.",
+    "heroImage": "/images/hero-02-servidores.webp",
+    "heroDepth": "/images/hero-02-servidores-depth.webp",
     "faqs": [
       {
         "question": "¿Trabajan con servidores locales (On-Premise) y en la nube?",
@@ -78,6 +82,8 @@
     ],
     "seoTitle": "Soporte Técnico Remoto y Presencial | ECUADOR-IT",
     "seoDescription": "Ayuda inmediata en soporte técnico remoto y presencial para empresas y profesionales con ECUADOR-IT.",
+    "heroImage": "/images/hero-05-soporte.webp",
+    "heroDepth": "/images/hero-05-soporte-depth.webp",
     "faqs": [
       {
         "question": "¿Es seguro el soporte técnico remoto?",
@@ -96,7 +102,7 @@
       "Diseño web corporativo Mobile-First con estándares modernos",
       "Optimización SEO técnico, Core Web Vitals y visibilidad AEO/GEO",
       "Planes de hosting escalables, certificados SSL y alta disponibilidad",
-      "Cumplimiento de privacidad (DSGVO / LOPDP) sin rastreadores invasivos"
+      "Privacidad por diseño (LOPDP y estándares internacionales) sin rastreadores invasivos"
     ],
     "deliverables": [
       "Sitio web corporativo responsive y autogestionable",
@@ -105,6 +111,8 @@
     ],
     "seoTitle": "Hosting y Diseño Web Corporativo | ECUADOR-IT",
     "seoDescription": "Desarrollo de páginas web modernas, SEO técnico y hosting escalable para empresas y proyectos con ECUADOR-IT.",
+    "heroImage": "/images/hero-04-web.webp",
+    "heroDepth": "/images/hero-04-web-depth.webp",
     "faqs": [
       {
         "question": "¿Las páginas web se adaptan a celulares y tablets?",
@@ -132,6 +140,8 @@
     ],
     "seoTitle": "Desarrollo de Sistemas y Software a Medida | ECUADOR-IT",
     "seoDescription": "Creamos sistemas y aplicaciones a medida para empresas: asesoría, desarrollo seguro, capacitación e implantación.",
+    "heroImage": "/images/hero-03-sistemas.webp",
+    "heroDepth": "/images/hero-03-sistemas-depth.webp",
     "faqs": [
       {
         "question": "¿Pueden personalizar o modernizar un sistema existente?",
@@ -159,6 +169,8 @@
     ],
     "seoTitle": "Diseño Gráfico e Identidad Corporativa | ECUADOR-IT",
     "seoDescription": "Logotipos, branding empresarial, ilustración, catálogos e impresión digital profesional con ECUADOR-IT.",
+    "heroImage": "/images/showcase-exploded-3d.webp",
+    "heroDepth": "/images/showcase-exploded-3d-depth.webp",
     "faqs": [
       {
         "question": "¿Entregan los archivos editables y listos para web e imprenta?",

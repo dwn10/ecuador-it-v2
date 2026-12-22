@@ -1,0 +1,181 @@
+---
+import { navigationData, productsData, siteConfig, getWhatsAppHref } from '@/lib/data';
+
+const currentYear = new Date().getFullYear();
+const whatsappHref = getWhatsAppHref();
+
+function findProduct(slug: string) {
+  return productsData.find((p) => p.slug === slug);
+}
+---
+
+<footer id="site-footer" class="border-t border-border bg-surface text-text">
+  <!-- Barra Superior de Atención (sin newsletter) -->
+  <div class="border-b border-border bg-bg/60">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-6 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          Atención Corporativa y Soporte
+        </p>
+        <p class="mt-1 text-base font-bold text-text sm:text-lg">
+          ¿NECESITAS AYUDA? CONTÁCTENOS
+        </p>
+      </div>
+      <a
+        href={siteConfig.contact.phoneHref}
+        class="btn-press inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 font-mono text-sm font-bold text-on-accent hover:bg-accent-hover"
+      >
+        {siteConfig.contact.phoneDisplay}
+      </a>
+    </div>
+  </div>
+
+  <!-- 4 Columnas Principales + Productos Propios Destacados -->
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        navigationData.footerColumns.map((col) => {
+          const featured = findProduct(col.featuredProductSlug);
+          return (
+            <div class="flex flex-col justify-between gap-6">
+              <div>
+                <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+                  {col.title}
+                </h2>
+                <ul class="mt-4 space-y-2.5">
+                  {col.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class="text-sm text-text-muted transition-colors hover:text-text"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {featured && (
+                <a
+                  href={`/productos/${featured.slug}`}
+                  class="group rounded-xl border border-border bg-bg p-3.5 transition-colors hover:border-accent-text"
+                >
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-widest text-signal">
+                    Producto Destacado
+                  </p>
+                  <p class="mt-1 text-sm font-bold text-text group-hover:text-accent-text">
+                    {featured.name}
+                  </p>
+                  <p class="mt-0.5 text-xs text-text-muted">{featured.tagline}</p>
+                </a>
+              )}
+            </div>
+          );
+        })
+      }
+
+      <!-- Columna 4: Dirección, Contacto, Mapa y Redes Sociales (sin pagos) -->
+      <div class="flex flex-col gap-4">
+        <div>
+          <img
+            src="/images/logos/Logo-footer.png"
+            alt="ECUADOR-IT"
+            width="195"
+            height="112"
+            loading="lazy"
+            decoding="async"
+            class="hidden h-20 w-auto object-contain dark:block"
+          />
+          <img
+            src="/images/logos/Logo-footer-light.png"
+            alt="ECUADOR-IT"
+            width="195"
+            height="112"
+            loading="lazy"
+            decoding="async"
+            class="block h-20 w-auto object-contain dark:hidden"
+          />
+        </div>
+
+        <address class="space-y-2 text-sm not-italic text-text-muted">
+          <p>{siteConfig.contact.location}</p>
+          <p>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-md border border-success/40 bg-bg px-3 py-1.5 text-xs font-semibold text-success transition-colors hover:border-success hover:bg-surface-elevated"
+            >
+              <span>WhatsApp</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+          <p>
+            Mail:{' '}
+            <a href={`mailto:${siteConfig.contact.email}`} class="text-text hover:text-accent-text">
+              {siteConfig.contact.email}
+            </a>
+          </p>
+        </address>
+
+        <!-- Tarjeta Mapa DSGVO-friendly (cero iframe automático) -->
+        <div class="rounded-xl border border-border bg-bg p-3.5">
+          <p class="text-xs font-semibold text-text">Ubicación en Quito - Norte</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-text-muted">
+            Por tu privacidad y bajo estándares internacionales, el mapa externo solo se abre bajo tu clic explícito.
+          </p>
+          <a
+            href={siteConfig.contact.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2.5 inline-flex items-center text-xs font-semibold text-accent-text hover:underline"
+          >
+            Ver dirección en Google Maps ↗
+          </a>
+        </div>
+
+        <!-- Redes Sociales editables desde site.json -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          {
+            siteConfig.socials.map((social) => (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.label} de ${siteConfig.brand.name}`}
+                class="rounded-md border border-border bg-bg px-2.5 py-1.5 text-xs font-medium text-text-muted transition-colors hover:border-accent-text hover:text-text"
+              >
+                {social.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra Inferior Legal con Año Dinámico Automático (espacio inferior extra en móvil para no chocar con controles flotantes) -->
+  <div class="border-t border-border bg-bg/70">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 pb-20 pt-5 text-center text-xs text-text-muted sm:flex-row sm:px-6 sm:py-5 sm:text-left lg:px-8">
+      <p>
+        Copyright © {currentYear}{' '}
+        <a
+          href={siteConfig.legal.copyrightUrl}
+          class="font-semibold text-text hover:text-accent-text"
+        >
+          {siteConfig.legal.copyrightHolder}
+        </a>{' '}
+        - Todos los Derechos reservados.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href={siteConfig.legal.termsHref} class="hover:text-text">
+          Aviso Legal
+        </a>
+        <a href={siteConfig.legal.privacyHref} class="hover:text-text">
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -72,6 +72,16 @@ export const HeroSlideSchema = z.object({
   secondaryCtaHref: z.string().min(1).max(120),
   badge: z.string().min(1).max(60),
   accentVariant: z.enum(['accent', 'signal']),
+  imageSrc: z.string().min(1).max(160),
+  depthSrc: z.string().min(1).max(160),
+  calloutTop: z.object({
+    title: z.string().min(1).max(40),
+    subtitle: z.string().min(1).max(60),
+  }),
+  calloutBottom: z.object({
+    title: z.string().min(1).max(40),
+    subtitle: z.string().min(1).max(60),
+  }),
 });
 
 export const HeroDataSchema = z.object({
@@ -100,6 +110,8 @@ export const ServiceSchema = z.object({
   deliverables: z.array(z.string().min(1).max(140)).min(1),
   seoTitle: z.string().min(1).max(80),
   seoDescription: z.string().min(1).max(180),
+  heroImage: z.string().min(1).max(160),
+  heroDepth: z.string().min(1).max(160),
   faqs: z.array(FaqItemSchema),
 });
 

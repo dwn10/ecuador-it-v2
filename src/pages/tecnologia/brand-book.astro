@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { siteConfig } from '@/lib/data';
+
+const swatches = [
+  { name: 'Negro Enterprise', token: '--color-bg (Dark)', hex: '#000000' },
+  { name: 'Carbón Técnico', token: '--color-surface (Dark)', hex: '#141414' },
+  { name: 'Azul ECUADOR-IT', token: '--color-accent (Dark)', hex: '#1565D8' },
+  { name: 'Azul Corporativo', token: '--color-accent (Light)', hex: '#0B5ED7' },
+  { name: 'Señal Ciberseguridad', token: '--color-signal (Dark)', hex: '#FF7A52' },
+  { name: 'Slate Texto Claro', token: '--color-text (Light)', hex: '#0F172A' },
+];
+---
+
+<BaseLayout
+  title={`Brand Book | ${siteConfig.brand.name}`}
+  description="Manual de identidad visual, paleta cromática oficial, tipografía Figtree y lineamientos de marca de ECUADOR-IT."
+  canonicalPath="/tecnologia/brand-book"
+>
+  <section class="border-b border-border bg-bg py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+        Tecnología · Identidad Visual
+      </p>
+      <h1 class="heading-display mt-3 text-text">Brand Book ECUADOR-IT</h1>
+      <p class="mt-4 max-w-2xl text-base text-text-muted sm:text-lg">
+        La creatividad sin estrategia se llama arte; la creatividad con estrategia construye marcas
+        confiables. Esta guía define los estándares visuales oficiales de ECUADOR-IT.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+      <div>
+        <h2 class="heading-section text-text">Paleta Cromática Oficial (WCAG 2.2 AA/AAA)</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            swatches.map((s) => (
+              <div class="rounded-xl border border-border bg-bg p-4">
+                <div
+                  class="h-16 w-full rounded-lg border border-border"
+                  style={`background-color: ${s.hex};`}
+                  aria-hidden="true"
+                />
+                <p class="mt-3 text-sm font-bold text-text">{s.name}</p>
+                <p class="font-mono text-xs text-text-muted">
+                  {s.hex} · {s.token}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-border bg-bg p-6">
+          <h2 class="text-xl font-bold text-text">Tipografía Oficial: Figtree</h2>
+          <p class="mt-2 text-sm leading-relaxed text-text-muted">
+            Utilizamos <strong>Figtree</strong> servida localmente (<em>self-hosted</em>, sin
+            Google Fonts externo) para garantizar claridad geométrica en pantallas de cualquier
+            resolución y cumplimiento total de privacidad DSGVO/TDDDG.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-border bg-bg p-6">
+          <h2 class="text-xl font-bold text-text">Uso del Logotipo</h2>
+          <p class="mt-2 text-sm leading-relaxed text-text-muted">
+            Mantenga siempre un área de respeto equivalente a la altura de la letra «E», no altere
+            las proporciones y descargue únicamente las variantes oficiales.
+          </p>
+          <a
+            href="/tecnologia/descargar-logo"
+            class="mt-4 inline-flex text-sm font-semibold text-accent-text hover:underline"
+          >
+            Ir a Descargar Logo →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

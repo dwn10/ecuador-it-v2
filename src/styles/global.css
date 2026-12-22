@@ -9,7 +9,7 @@
 
 /* ==========================================================================
    ECUADOR-IT v2 — Semantic Design Tokens (oklch + WCAG 2.2 AA/AAA)
-   Inspiración estructural: Palo Alto Networks · Identidad: ECUADOR-IT
+   Identidad Corporativa: ECUADOR-IT · Enterprise Cybersecurity UI
    Cumplimiento: DSGVO / § 25 TDDDG (100% self-hosted, 0 peticiones externas)
    ========================================================================== */
 
@@ -200,6 +200,16 @@
 ::view-transition-new(root) {
   animation-duration: 240ms;
   animation-timing-function: var(--ease-out-expo);
+}
+
+/* --- Utilidad para scroll horizontal limpio en móvil --- */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* --- Accesibilidad obligatoria (prefers-reduced-motion) --- */

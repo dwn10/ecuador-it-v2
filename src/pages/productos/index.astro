@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { productsData, siteConfig } from '@/lib/data';
+---
+
+<BaseLayout
+  title={`Productos Propios | ${siteConfig.brand.name}`}
+  description="Descubra los productos desarrollados por ECUADOR-IT: BrokLite para asesores de seguros, Ecuavoley 1.0 App y my VK tarjetas digitales con QR."
+  canonicalPath="/productos"
+>
+  <section class="border-b border-border bg-bg py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-signal">
+        Software Desarrollado por ECUADOR-IT
+      </p>
+      <h1 class="heading-display mt-3 max-w-3xl text-text">Nuestros Productos Propios</h1>
+      <p class="mt-4 max-w-2xl text-base text-text-muted sm:text-lg">
+        Soluciones digitales creadas íntegramente por nuestro equipo de ingeniería para resolver
+        necesidades reales en seguros, identidad profesional y deporte.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-3">
+        {
+          productsData.map((product) => (
+            <article class="card-enterprise flex flex-col justify-between rounded-2xl p-6">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-bg px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+                    {product.category}
+                  </span>
+                  <span class="font-mono text-[11px] font-semibold text-signal">
+                    {product.badge}
+                  </span>
+                </div>
+                <h2 class="mt-4 text-2xl font-bold text-text">{product.name}</h2>
+                <p class="mt-1 text-sm font-medium text-accent-text">{product.tagline}</p>
+                <p class="mt-3 text-sm leading-relaxed text-text-muted">{product.summary}</p>
+                <ul class="mt-4 space-y-1.5 border-t border-border pt-4 text-xs text-text-muted">
+                  {product.features.slice(0, 3).map((feat) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mt-6">
+                <a
+                  href={`/productos/${product.slug}`}
+                  class="btn-press inline-flex w-full items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+                >
+                  Ver ficha de {product.name} →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { siteConfig } from '@/lib/data';
+---
+
+<BaseLayout
+  title={`Política de Privacidad | ${siteConfig.brand.name}`}
+  description="Política de Privacidad de ECUADOR-IT bajo arquitectura Zero-Storage, LOPDP Ecuador y estándares internacionales de protección de datos."
+  canonicalPath="/privacidad"
+>
+  <article class="bg-bg py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl space-y-8 px-4 sm:px-6 lg:px-8">
+      <header class="border-b border-border pb-6">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          LOPDP Ecuador · Estándares Internacionales de Privacidad
+        </p>
+        <h1 class="heading-display mt-2 text-text">Política de Privacidad</h1>
+        <p class="mt-2 text-sm text-text-muted">
+          Arquitectura Zero-Storage por defecto · Última actualización: diciembre de 2026.
+        </p>
+      </header>
+
+      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
+        <h2 class="text-lg font-bold text-text">1. Responsable del Tratamiento</h2>
+        <p>
+          <strong class="text-text">{siteConfig.brand.name}</strong> ({siteConfig.contact.location})
+          es responsable del tratamiento de los datos que usted nos proporcione voluntariamente.
+          Contacto de privacidad:{' '}
+          <a href={`mailto:${siteConfig.contact.email}`} class="text-accent-text hover:underline">
+            {siteConfig.contact.email}
+          </a>
+          .
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
+        <h2 class="text-lg font-bold text-text">2. Navegación Zero-Storage (Sin Cookies de Rastreo)</h2>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>
+            No instalamos cookies publicitarias, analíticas ni de seguimiento, ni escribimos en{' '}
+            <code>localStorage</code> durante su navegación inicial (arquitectura Zero-Storage).
+          </li>
+          <li>
+            Todas las tipografías (<code>Figtree</code>) se alojan localmente en nuestro propio
+            servidor (cero peticiones a Google Fonts).
+          </li>
+          <li>
+            No incrustamos iframes automáticos de Google Maps ni redes sociales: los enlaces solo se
+            abren si usted hace clic explícitamente.
+          </li>
+          <li>
+            La función de lectura en voz alta utiliza únicamente la API local de su navegador sin
+            enviar texto a servidores externos.
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
+        <h2 class="text-lg font-bold text-text">3. Formulario de Contacto y Correo (Resend)</h2>
+        <p>
+          Los datos ingresados en el formulario de contacto (nombre, correo, teléfono opcional y
+          mensaje) se transmiten de forma cifrada (HTTPS) y se envían mediante{' '}
+          <strong class="text-text">Resend</strong> exclusivamente para atender su solicitud. No
+          cedemos sus datos a terceros con fines comerciales ni enviamos newsletters.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
+        <h2 class="text-lg font-bold text-text">4. Asistente Virtual (Transparencia EU AI Act)</h2>
+        <p>
+          Si utiliza el asistente interactivo en la esquina inferior derecha, sus preguntas se
+          procesan únicamente para responder consultas informativas sobre ECUADOR-IT. Le pedimos no
+          ingresar contraseñas, datos sensibles ni información confidencial en el chat.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
+        <h2 class="text-lg font-bold text-text">5. Sus Derechos</h2>
+        <p>
+          De acuerdo con la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador y los estándares internacionales de privacidad, usted puede ejercer sus derechos de acceso, rectificación, eliminación,
+          oposición y portabilidad escribiendo a{' '}
+          <a href={`mailto:${siteConfig.contact.email}`} class="text-accent-text hover:underline">
+            {siteConfig.contact.email}
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

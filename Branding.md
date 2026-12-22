@@ -1,7 +1,6 @@
 # 🎨 Guía Oficial de Diseño y Branding (`Branding.md`) — ECUADOR-IT v2
 
-> **Generado por:** `02a-el-disenador-ui`  
-> **Inspiración estructural:** Palo Alto Networks (*Enterprise Cybersecurity*, clean-room)  
+> **Generado por:** `02a-el-disenador-ui`    
 > **Identidad:** **ECUADOR-IT** — *"En tecnología su mejor aliado."* (`https://www.ecuador-it.com/`)  
 > **Validación WCAG 2.2:** ✅ **36/36 pares aprobados (0 fallos AA)** mediante `contrast.py` sobre [`tokens.json`](./tokens.json)  
 > **Alcance:** Sitio corporativo 100 % informativo en **español (`es`)**, sin pasarelas/iconos de pago y con cumplimiento **DSGVO / § 25 TDDDG / LOPDP** desde el minuto cero.
@@ -10,7 +9,7 @@
 
 ## 1. Intención de Diseño (Design Intent)
 
-Transmitir autoridad técnica en **ciberseguridad, servidores y desarrollo a medida** combinando la precisión estructural y contraste editorial de **Palo Alto Networks** con el **azul corporativo ECUADOR-IT**, manteniendo carga instantánea, accesibilidad WCAG 2.2 AA/AAA y privacidad *Zero-Storage* por defecto.
+Transmitir autoridad técnica en **ciberseguridad, servidores y desarrollo a medida** combinando la precisión estructural y contraste editorial con el **azul corporativo ECUADOR-IT**, manteniendo carga instantánea, accesibilidad WCAG 2.2 AA/AAA y privacidad *Zero-Storage* por defecto.
 
 ---
 
@@ -28,7 +27,7 @@ Transmitir autoridad técnica en **ciberseguridad, servidores y desarrollo a med
 
 > **Regla:** Los componentes nunca usan códigos HEX crudos; siempre consumen tokens semánticos (`var(--color-*)`). Los valores `oklch()` garantizan uniformidad perceptual en hovers y `color-mix()`.
 
-### 3.1 Modo Oscuro — *Enterprise Cybersecurity* (Referencia principal estilo Palo Alto)
+### 3.1 Modo Oscuro — *Enterprise Cybersecurity*
 
 | Token Semántico | HEX | Equivalente `oklch()` | Contraste WCAG | Uso |
 |---|---|---|---|---|
@@ -85,7 +84,7 @@ Transmitir autoridad técnica en **ciberseguridad, servidores y desarrollo a med
   - Inputs / Badges: `6px` (`--radius-sm`)
   - Botones / Tarjetas estándar: `8px` (`--radius-md`)
   - Mega-menú / Paneles: `16px` (`--radius-lg`)
-  - Contenedores Hero / Bloques destacados estilo Palo Alto: `24px`–`36px` (`--radius-xl` / `--radius-2xl`)
+  - Contenedores Hero: `24px`–`36px` (`--radius-xl` / `--radius-2xl`)
   - Pills / Badges redondos / FABs: `9999px` (`--radius-pill`)
 
 ---

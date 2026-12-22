@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { servicesData, siteConfig } from '@/lib/data';
+---
+
+<BaseLayout
+  title={`Servicios TI y Ciberseguridad | ${siteConfig.brand.name}`}
+  description="Conozca las 6 áreas de servicio de ECUADOR-IT: Seguridad Informática, Soporte a Servidores, Soporte Técnico, Hosting y Diseño Web, Desarrollo de Sistemas y Diseño Gráfico."
+  canonicalPath="/servicios"
+>
+  <section class="border-b border-border bg-bg py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+        Portafolio de Servicios
+      </p>
+      <h1 class="heading-display mt-3 max-w-3xl text-text">
+        Ingeniería TI y Ciberseguridad para empresas exigentes
+      </h1>
+      <p class="mt-4 max-w-2xl text-base text-text-muted sm:text-lg">
+        Desde auditorías ISO-27001 y Ethical Hacking hasta administración de servidores y desarrollo
+        de software a medida.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          servicesData.map((service) => (
+            <article class="card-enterprise flex flex-col justify-between p-6">
+              <div>
+                <span class="rounded-full border border-border bg-bg px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-text">
+                  {service.category}
+                </span>
+                <h2 class="mt-4 text-xl font-bold text-text">{service.title}</h2>
+                <p class="mt-2 text-sm leading-relaxed text-text-muted">{service.shortDesc}</p>
+                <ul class="mt-4 space-y-1.5 border-t border-border pt-4 text-xs text-text-muted">
+                  {service.highlights.map((h) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-text" aria-hidden="true" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mt-6 pt-2">
+                <a
+                  href={`/servicios/${service.slug}`}
+                  class="btn-press inline-flex w-full items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+                >
+                  Ver detalles del servicio →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

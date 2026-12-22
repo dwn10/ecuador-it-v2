@@ -1,0 +1,134 @@
+---
+import '@/styles/global.css';
+import { siteConfig, servicesData, productsData } from '@/lib/data';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import SeasonalSnow from '@components/SeasonalSnow';
+import ChatWidget from '@components/ChatWidget';
+import ReadAloudButton from '@components/ReadAloudButton';
+import ScrollToTop from '@components/ScrollToTop';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = siteConfig.brand.description,
+  canonicalPath = Astro.url.pathname,
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.brand.domain).toString();
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteConfig.brand.name,
+  url: siteConfig.brand.domain,
+  description: siteConfig.brand.description,
+  email: siteConfig.contact.email,
+  telephone: siteConfig.contact.phoneDisplay,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Quito',
+    addressRegion: 'Pichincha',
+    addressCountry: 'EC',
+  },
+  sameAs: siteConfig.socials.map((s) => s.url),
+};
+
+const schemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? [organizationSchema, ...jsonLd]
+    : [organizationSchema, jsonLd]
+  : [organizationSchema];
+---
+
+<!doctype html>
+<html lang="es" data-theme="dark" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:site_name" content={siteConfig.brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteConfig.brand.domain}/og-preview.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteConfig.brand.domain}/og-preview.jpg`} />
+
+    <!-- Anti-FOUC Zero-Storage (§ 25 TDDDG: cero cookies, cero localStorage) -->
+    <script is:inline>
+      (function () {
+        var prefersLight =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = prefersLight ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      })();
+    </script>
+
+    {
+      schemas.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body class="flex min-h-dvh flex-col bg-bg text-text antialiased">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-accent"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <!-- Nieve estacional (solo 1 al 31 de diciembre, 0% CPU el resto del año) -->
+    <SeasonalSnow client:idle />
+
+    <Header currentPath={Astro.url.pathname} />
+
+    <main id="contenido-principal" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Controles flotantes coordinados (respetando safe-area de iOS/móvil) -->
+    <div class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-3 z-40 flex flex-col items-end gap-2 sm:bottom-5 sm:right-6 sm:gap-2.5">
+      <ScrollToTop client:idle />
+      <ChatWidget
+        client:idle
+        phoneDisplay={siteConfig.contact.phoneDisplay}
+        aiNotice={siteConfig.aiNotice}
+        quickTopics={[
+          ...servicesData.slice(0, 3).map((s) => s.title),
+          ...productsData.slice(0, 2).map((p) => p.name),
+        ]}
+      />
+      <ReadAloudButton client:idle targetSelector="#contenido-principal" />
+    </div>
+  </body>
+</html>

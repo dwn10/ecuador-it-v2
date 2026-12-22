@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { siteConfig } from '@/lib/data';
+---
+
+<BaseLayout
+  title={`Aviso Legal y Términos | ${siteConfig.brand.name}`}
+  description="Aviso legal, condiciones de uso y propiedad intelectual del sitio web oficial de ECUADOR-IT."
+  canonicalPath="/terminos-condiciones"
+>
+  <article class="bg-bg py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl space-y-8 px-4 sm:px-6 lg:px-8">
+      <header class="border-b border-border pb-6">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          Marco Legal
+        </p>
+        <h1 class="heading-display mt-2 text-text">Aviso Legal y Términos de Uso</h1>
+        <p class="mt-2 text-sm text-text-muted">
+          Última actualización: diciembre de 2026 · Sitio web informativo de {siteConfig.brand.name}.
+        </p>
+      </header>
+
+      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
+        <h2 class="text-lg font-bold text-text">1. Titular del Sitio Web</h2>
+        <p>
+          El presente aviso legal regula el acceso y uso del portal informativo{' '}
+          <strong class="text-text">{siteConfig.brand.domain}</strong>, titularidad de{' '}
+          <strong class="text-text">{siteConfig.brand.name}</strong>, con sede en{' '}
+          {siteConfig.contact.location}. Contacto oficial:{' '}
+          <a href={`mailto:${siteConfig.contact.email}`} class="text-accent-text hover:underline">
+            {siteConfig.contact.email}
+          </a>{' '}
+          y teléfono {siteConfig.contact.phoneDisplay}.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
+        <h2 class="text-lg font-bold text-text">2. Naturaleza Informativa del Portal</h2>
+        <p>
+          Este sitio web tiene carácter estrictamente informativo y corporativo. No procesa compras
+          en línea ni recopila datos bancarios o de pago. Toda contratación de servicios TI,
+          ciberseguridad o desarrollo de software se formaliza mediante propuesta y acuerdo directo
+          con el cliente.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
+        <h2 class="text-lg font-bold text-text">3. Propiedad Intelectual</h2>
+        <p>
+          Los textos, logotipos, arquitectura visual, código fuente y marcas de productos propios
+          (incluyendo BrokLite, Ecuavoley 1.0 App y my VK) pertenecen a ECUADOR-IT o a sus
+          respectivos titulares. Queda prohibida su reproducción no autorizada fuera de los usos
+          permitidos en la sección de Kit de Marca.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
+        <h2 class="text-lg font-bold text-text">4. Uso del Asistente Virtual (IA)</h2>
+        <p>
+          Las respuestas generadas por el asistente virtual integrado tienen fines orientativos e
+          informativos y no constituyen oferta vinculante ni asesoría legal o pericial formal.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

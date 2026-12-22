@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { siteConfig } from '@/lib/data';
+
+const team = [
+  {
+    name: 'Andrés Almeida',
+    role: 'Arquitectura, Ciberseguridad & Desarrollo',
+    summary:
+      'Especialista en seguridad de la información, infraestructura Linux/Windows y arquitectura de soluciones web y software a medida.',
+  },
+  {
+    name: 'Darwin Paz',
+    role: 'Diseño & Marketing Digital',
+    summary:
+      'Dirección creativa, identidad corporativa, diseño gráfico y posicionamiento visual de alto impacto para marcas y productos.',
+  },
+  {
+    name: 'César Andaluz',
+    role: 'Soporte IT & Infraestructura',
+    summary:
+      'Atención técnica remota y presencial, continuidad operativa y soporte a estaciones y servidores empresariales.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Nosotros | ${siteConfig.brand.name}`}
+  description="Más de 10 años colaborando con la seguridad informática y la transformación digital de empresas e instituciones en Ecuador."
+  canonicalPath="/nosotros"
+>
+  <section class="border-b border-border bg-bg py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+        {siteConfig.brand.tagline}
+      </p>
+      <h1 class="heading-display mt-3 max-w-3xl text-text">
+        Más de 10 años protegiendo y transformando organizaciones
+      </h1>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-text-muted sm:text-lg">
+        ECUADOR-IT es una empresa experta en Tecnologías de la Información (TI) dedicada a impulsar
+        la seguridad y la transformación digital de empresas, industrias e instituciones. Nos
+        especializamos en seguridad de la información, auditoría informática, cómputo forense,
+        ethical hacking y peritaje informático con estándares ISO-27001 y COBIT.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/portafolio"
+          class="btn-press inline-flex items-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+        >
+          Ver Portafolio de Proyectos →
+        </a>
+        <a
+          href="/contacto"
+          class="btn-press inline-flex items-center rounded-md border border-border bg-surface px-6 py-3 text-sm font-semibold text-text hover:border-accent-text hover:text-accent-text"
+        >
+          Hablar con el Equipo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilares de trabajo -->
+  <section class="bg-surface py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="rounded-2xl border border-border bg-bg p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent-text">01 · Enfoque</p>
+          <h2 class="mt-2 text-lg font-bold text-text">Seguridad por Diseño</h2>
+          <p class="mt-2 text-sm leading-relaxed text-text-muted">
+            Cada infraestructura, servidor o sistema se diseña aplicando principios de mínimo
+            privilegio, privacidad por diseño (LOPDP) y estándares internacionales.
+          </p>
+        </article>
+        <article class="rounded-2xl border border-border bg-bg p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent-text">02 · Acompañamiento</p>
+          <h2 class="mt-2 text-lg font-bold text-text">Cobertura Integral</h2>
+          <p class="mt-2 text-sm leading-relaxed text-text-muted">
+            Acompañamos todas las fases de cada proyecto: asesoría estratégica, desarrollo,
+            capacitación, implantación y soporte continuo.
+          </p>
+        </article>
+        <article class="rounded-2xl border border-border bg-bg p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent-text">03 · Puente Global</p>
+          <h2 class="mt-2 text-lg font-bold text-text">Calidad Ecuador – Europa</h2>
+          <p class="mt-2 text-sm leading-relaxed text-text-muted">
+            Combinamos conocimiento local en Quito con buenas prácticas de ingeniería y privacidad
+            internacionales para entregar resultados confiables y auditables en Ecuador, LATAM y el mundo.
+          </p>
+        </article>
+      </div>
+
+      <!-- Equipo -->
+      <div class="mt-16">
+        <h2 class="heading-section text-text">Equipo Especialista</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          {
+            team.map((member) => (
+              <article class="card-enterprise p-6">
+                <h3 class="text-lg font-bold text-text">{member.name}</h3>
+                <p class="mt-1 font-mono text-xs font-semibold text-accent-text">{member.role}</p>
+                <p class="mt-3 text-sm leading-relaxed text-text-muted">{member.summary}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

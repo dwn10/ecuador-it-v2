@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { siteConfig } from '@/lib/data';
+
+const assets = [
+  {
+    title: 'Logotipo Horizontal — Fondo Oscuro (PNG)',
+    desc: 'Versión oficial horizontal en blanco y azul para cabeceras oscuras, presentaciones y pantallas.',
+    file: '/images/logos/Logo-header-dark.png',
+    bgClass: 'bg-black',
+  },
+  {
+    title: 'Logotipo Horizontal — Fondo Claro (PNG)',
+    desc: 'Versión original horizontal en azul corporativo para documentos, papelería y fondos claros.',
+    file: '/images/logos/Logo-header.png',
+    bgClass: 'bg-white',
+  },
+  {
+    title: 'Logotipo Vertical / Footer — Fondo Oscuro (PNG)',
+    desc: 'Versión apilada con mapa digital de Ecuador en blanco para firmas, pies de página y banners.',
+    file: '/images/logos/Logo-footer.png',
+    bgClass: 'bg-[#141414]',
+  },
+  {
+    title: 'Isotipo / Favicon Oficial (PNG 512×512)',
+    desc: 'Emblema cuadrado oficial con mapa de Ecuador y candado de ciberseguridad para apps y avatares.',
+    file: '/images/logos/EC-IT-favicon.png',
+    bgClass: 'bg-surface-elevated',
+  },
+];
+---
+
+<BaseLayout
+  title={`Descargar Logo | ${siteConfig.brand.name}`}
+  description="Descargue las variantes oficiales del logotipo corporativo e isotipo de ECUADOR-IT."
+  canonicalPath="/tecnologia/descargar-logo"
+>
+  <section class="border-b border-border bg-bg py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+        Tecnología · Kit de Prensa y Marca
+      </p>
+      <h1 class="heading-display mt-3 text-text">Descargar Logotipo ECUADOR-IT</h1>
+      <p class="mt-4 max-w-2xl text-base text-text-muted sm:text-lg">
+        Aquí puede descargar nuestro logotipo oficial en sus diferentes variantes. Al descargar los
+        archivos acepta respetar nuestro{' '}
+        <a href="/tecnologia/brand-book" class="text-accent-text hover:underline">Brand Book</a> y
+        los{' '}
+        <a href="/terminos-condiciones" class="text-accent-text hover:underline">
+          Términos y Condiciones
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto grid max-w-5xl gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:px-8">
+      {
+        assets.map((asset) => (
+          <article class="card-enterprise flex flex-col justify-between p-6">
+            <div>
+              <div
+                class={`flex h-40 items-center justify-center rounded-xl border border-border p-6 ${asset.bgClass}`}
+              >
+                <img src={asset.file} alt={asset.title} class="max-h-24 w-auto object-contain" />
+              </div>
+              <h2 class="mt-5 text-lg font-bold text-text">{asset.title}</h2>
+              <p class="mt-2 text-sm text-text-muted">{asset.desc}</p>
+            </div>
+            <div class="mt-6">
+              <a
+                href={asset.file}
+                download
+                class="btn-press inline-flex w-full items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+              >
+                Descargar PNG
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

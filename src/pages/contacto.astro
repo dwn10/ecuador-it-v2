@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ContactForm from '@components/ContactForm';
+import {
+  siteConfig,
+  servicesData,
+  productsData,
+  getWhatsAppHref,
+} from '@/lib/data';
+
+const serviceOptions = [
+  ...servicesData.map((s) => s.title),
+  ...productsData.map((p) => `Producto: ${p.name}`),
+  'Consulta general',
+];
+
+const whatsappHref = getWhatsAppHref();
+---
+
+<BaseLayout
+  title={`Contacto | ${siteConfig.brand.name}`}
+  description="Contáctenos en Quito, Ecuador para asesoría en seguridad informática, servidores, desarrollo de software o diseño web."
+  canonicalPath="/contacto"
+>
+  <section class="border-b border-border bg-bg py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+        Contacto Directo
+      </p>
+      <h1 class="heading-display mt-3 max-w-3xl text-text">Hablemos sobre su proyecto</h1>
+      <p class="mt-4 max-w-2xl text-base text-text-muted sm:text-lg">
+        Envíenos su consulta mediante nuestro formulario protegido o comuníquese directamente por
+        teléfono o WhatsApp con nuestro equipo en Quito.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-7">
+        <ContactForm client:load serviceOptions={serviceOptions} />
+      </div>
+
+      <aside class="space-y-5 lg:col-span-5">
+        <div class="rounded-2xl border border-border bg-bg p-6">
+          <h2 class="text-lg font-bold text-text">Canales Oficiales</h2>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div>
+              <dt class="font-mono text-xs uppercase tracking-wider text-text-muted">Teléfono / WhatsApp</dt>
+              <dd class="mt-0.5 font-semibold text-text">
+                <a href={siteConfig.contact.phoneHref} class="hover:text-accent-text">
+                  {siteConfig.contact.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs uppercase tracking-wider text-text-muted">Correo</dt>
+              <dd class="mt-0.5 font-semibold text-text">
+                <a href={`mailto:${siteConfig.contact.email}`} class="hover:text-accent-text">
+                  {siteConfig.contact.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs uppercase tracking-wider text-text-muted">Ubicación</dt>
+              <dd class="mt-0.5 text-text-muted">{siteConfig.contact.location}</dd>
+            </div>
+          </dl>
+
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-press mt-6 inline-flex w-full items-center justify-center rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-text hover:border-success hover:text-success"
+          >
+            Abrir WhatsApp Directo ↗
+          </a>
+        </div>
+
+        <!-- Mapa DSGVO-friendly sin iframe automático -->
+        <div class="rounded-2xl border border-border bg-bg p-6">
+          <h2 class="text-base font-bold text-text">Ubicación en Google Maps</h2>
+          <p class="mt-2 text-xs leading-relaxed text-text-muted">
+            Seguimos <strong>estándares internacionales de privacidad</strong>: no cargamos scripts ni
+            mapas de terceros automáticamente. Solo se abrirá Google Maps si haces clic en el botón.
+          </p>
+          <a
+            href={siteConfig.contact.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex text-sm font-semibold text-accent-text hover:underline"
+          >
+            Ver Quito - Norte en Google Maps ↗
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,185 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ParallaxDepthImage from '@components/ParallaxDepthImage';
+import { servicesData, siteConfig, getWhatsAppHref } from '@/lib/data';
+import type { ServiceItem } from '@schemas/content';
+
+export function getStaticPaths() {
+  return servicesData.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+const otherServices = servicesData.filter((s) => s.slug !== service.slug);
+const whatsappHref = getWhatsAppHref(
+  `Hola ECUADOR-IT, deseo más información sobre el servicio de ${service.title}.`,
+);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  serviceType: service.category,
+  description: service.fullDesc,
+  provider: {
+    '@type': 'Organization',
+    name: siteConfig.brand.name,
+    url: siteConfig.brand.domain,
+  },
+  areaServed: 'Ecuador',
+};
+
+const faqSchema =
+  service.faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: service.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }
+    : null;
+
+const jsonLd = faqSchema ? [serviceSchema, faqSchema] : [serviceSchema];
+---
+
+<BaseLayout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  canonicalPath={`/servicios/${service.slug}`}
+  jsonLd={jsonLd}
+>
+  <section class="relative overflow-hidden border-b border-border bg-black py-16 text-white sm:py-24">
+    <div class="absolute inset-0">
+      <ParallaxDepthImage
+        client:load
+        src={service.heroImage}
+        depthSrc={service.heroDepth}
+        intensity={0.026}
+        alt={`${service.title} — ECUADOR-IT`}
+        className="h-full w-full"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0"
+        style="background: linear-gradient(96deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 48%, rgba(0,0,0,0.34) 80%, rgba(0,0,0,0.7) 100%);"
+      />
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Ruta de navegación" class="mb-6 flex items-center gap-2 text-xs text-white/70">
+        <a href="/" class="hover:text-white">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/servicios" class="hover:text-white">Servicios</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#63a8ff]">{service.title}</span>
+      </nav>
+
+      <span class="rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-[#63a8ff] backdrop-blur-md">
+        {service.category}
+      </span>
+      <h1 class="heading-display mt-4 max-w-4xl text-white">{service.title}</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+        {service.fullDesc}
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/contacto"
+          class="btn-press inline-flex items-center rounded-lg bg-[#1565d8] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(21,101,216,0.4)] hover:bg-[#1d74f2]"
+        >
+          Solicitar Asesoría Técnica
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-press inline-flex items-center rounded-lg border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md hover:border-[#63a8ff]"
+        >
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alcance y Entregables -->
+  <section class="bg-surface py-16">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div class="rounded-2xl border border-border bg-bg p-6 sm:p-8" id="forense">
+        <h2 class="text-xl font-bold text-text">Áreas de Cobertura</h2>
+        <ul class="mt-5 space-y-3 text-sm text-text-muted">
+          {
+            service.highlights.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent-text" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-bg p-6 sm:p-8" id="peritaje">
+        <h2 class="text-xl font-bold text-text">Entregables y Resultados</h2>
+        <ul class="mt-5 space-y-3 text-sm text-text-muted">
+          {
+            service.deliverables.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-signal" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    {
+      service.faqs.length > 0 && (
+        <div class="mx-auto mt-14 max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 class="heading-section text-text">Preguntas Frecuentes</h2>
+          <div class="mt-6 space-y-3">
+            {service.faqs.map((faq) => (
+              <details class="group rounded-xl border border-border bg-bg p-5">
+                <summary class="cursor-pointer list-none font-semibold text-text">
+                  <span class="flex items-center justify-between gap-4">
+                    <span>{faq.question}</span>
+                    <span class="font-mono text-accent-text group-open:rotate-45 transition-transform">+</span>
+                  </span>
+                </summary>
+                <p class="mt-3 text-sm leading-relaxed text-text-muted">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  <!-- Otros Servicios -->
+  <section class="border-t border-border bg-bg py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-lg font-bold text-text">Otros servicios de ECUADOR-IT</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          otherServices.map((item) => (
+            <a
+              href={`/servicios/${item.slug}`}
+              class="card-enterprise p-4 text-sm font-semibold text-text hover:text-accent-text"
+            >
+              {item.title} →
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
