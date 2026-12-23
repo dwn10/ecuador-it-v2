@@ -30,9 +30,18 @@ function findProduct(slug: string) {
     </div>
   </div>
 
-  <!-- 4 Columnas Principales + Productos Propios Destacados -->
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- 4 Columnas Principales + Productos Propios Destacados (con banner de circuitos/candado de fondo) -->
+  <div class="relative overflow-hidden">
+    <img
+      src="/images/ec-it-core.svg"
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      class="pointer-events-none absolute -right-8 bottom-4 h-80 w-auto select-none object-contain opacity-[0.14] dark:opacity-25 lg:bottom-auto lg:right-4 lg:top-1/2 lg:h-[460px] lg:-translate-y-1/2 xl:h-[520px]"
+    />
+    <div class="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       {
         navigationData.footerColumns.map((col) => {
           const featured = findProduct(col.featuredProductSlug);
@@ -59,15 +68,30 @@ function findProduct(slug: string) {
               {featured && (
                 <a
                   href={`/productos/${featured.slug}`}
-                  class="group rounded-xl border border-border bg-bg p-3.5 transition-colors hover:border-accent-text"
+                  class="group flex items-center gap-3.5 rounded-xl border border-border bg-bg p-3.5 transition-colors hover:border-accent-text"
                 >
-                  <p class="font-mono text-[10px] font-semibold uppercase tracking-widest text-signal">
-                    Producto Destacado
-                  </p>
-                  <p class="mt-1 text-sm font-bold text-text group-hover:text-accent-text">
-                    {featured.name}
-                  </p>
-                  <p class="mt-0.5 text-xs text-text-muted">{featured.tagline}</p>
+                  {featured.logoPath && (
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-surface p-1.5">
+                      <img
+                        src={featured.logoPath}
+                        alt={`Logo de ${featured.name}`}
+                        width="48"
+                        height="48"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div class="min-w-0">
+                    <p class="font-mono text-[10px] font-semibold uppercase tracking-widest text-signal">
+                      Producto Destacado
+                    </p>
+                    <p class="mt-0.5 truncate text-sm font-bold text-text group-hover:text-accent-text">
+                      {featured.name}
+                    </p>
+                    <p class="mt-0.5 line-clamp-2 text-xs text-text-muted">{featured.tagline}</p>
+                  </div>
                 </a>
               )}
             </div>
@@ -153,11 +177,12 @@ function findProduct(slug: string) {
         </div>
       </div>
     </div>
+    </div>
   </div>
 
-  <!-- Barra Inferior Legal con Año Dinámico Automático (espacio inferior extra en móvil para no chocar con controles flotantes) -->
+  <!-- Barra Inferior Legal con Año Dinámico Automático (espacio inferior en móvil para que los botones flotantes nunca tapen los enlaces) -->
   <div class="border-t border-border bg-bg/70">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 pb-20 pt-5 text-center text-xs text-text-muted sm:flex-row sm:px-6 sm:py-5 sm:text-left lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 pb-36 pt-5 text-center text-xs text-text-muted sm:flex-row sm:px-6 sm:py-5 sm:text-left lg:px-8">
       <p>
         Copyright © {currentYear}{' '}
         <a

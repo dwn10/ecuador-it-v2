@@ -79,7 +79,7 @@
         { "label": "Productos Propios", "href": "/productos" },
         { "label": "Contacto", "href": "/contacto" }
       ],
-      "featuredProductSlug": "brok-lite"
+      "featuredProductSlug": "mybc"
     },
     {
       "title": "Servicios",
@@ -89,7 +89,7 @@
         { "label": "Desarrollo de Sistemas", "href": "/servicios/desarrollo-de-sistemas" },
         { "label": "Diseño Gráfico", "href": "/servicios/disenio-grafico" }
       ],
-      "featuredProductSlug": "ecuavoley-app"
+      "featuredProductSlug": "azelion-minisoc"
     },
     {
       "title": "Seguridad",
@@ -99,7 +99,7 @@
         { "label": "Cómputo Forense", "href": "/servicios/seguridad-informatica#forense" },
         { "label": "Peritaje Informático", "href": "/servicios/seguridad-informatica#peritaje" }
       ],
-      "featuredProductSlug": "my-vk"
+      "featuredProductSlug": "umzug-estimator"
     }
   ]
 }

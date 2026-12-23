@@ -19,8 +19,12 @@
 
 ## Productos Propios
 - [BrokLite](https://www.ecuador-it.com/productos/brok-lite): Sistema 100 % online para asesores y brókeres de seguros.
-- [Ecuavoley 1.0 App](https://www.ecuador-it.com/productos/ecuavoley-app): Marcador virtual 100 % gratuito para EcuaVoley.
-- [my VK](https://www.ecuador-it.com/productos/my-vk): Tarjetas de negocio digitales interactivas con código QR y enlace único.
+- [Azelion MiniSOC](https://www.ecuador-it.com/productos/azelion-minisoc) (https://soc.ecuador-it.com/): Plataforma SOC 24/7 de ciberseguridad y monitoreo de activos digitales.
+- [Propuesta Glow](https://www.ecuador-it.com/productos/propuesta-glow) (https://propuestaglow.com/): Propuestas comerciales interactivas con IA, dictado por voz, firma digital y PDF.
+- [Sortigital](https://www.ecuador-it.com/productos/sortigital) (https://sortigital.ecuador-it.com/): Sorteos digitales profesionales con ruleta animada, leads y QR.
+- [Lyrax](https://www.ecuador-it.com/productos/lyrax) (https://lyrax.ecuador-it.com/): Colección musical inteligente con escala Goldmine e IA por voz.
+- [myBC](https://www.ecuador-it.com/productos/mybc) (https://mybc.bio/): Tarjetas de presentación digitales gratuitas y ecológicas con QR.
+- [UmzugEstimator KI](https://www.ecuador-it.com/productos/umzug-estimator) (https://www.umzug-estimator.app/es): Software B2B con IA para cubicaje en m³, plan de carga 2D y Antik-Expert.
 
 ## Secciones Principales
 - [Nosotros](https://www.ecuador-it.com/nosotros)

@@ -160,7 +160,7 @@ export default function MegaMenu({ navigation, currentPath }: MegaMenuProps) {
                     href="/servicios"
                     className="text-xs font-semibold text-accent-text hover:underline"
                   >
-                    Ver todos los servicios →
+                    Ver todos los servicios
                   </a>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -268,7 +268,7 @@ export default function MegaMenu({ navigation, currentPath }: MegaMenuProps) {
             </a>
             <div className="flex items-center justify-between rounded-md px-3 py-2 hover:bg-surface-elevated">
               <a href="/nosotros" className="text-base font-semibold text-text">NOSOTROS</a>
-              <a href="/portafolio" className="text-xs font-semibold text-accent-text">Portafolio →</a>
+              <a href="/portafolio" className="text-xs font-semibold text-accent-text">Portafolio</a>
             </div>
             <div className="rounded-lg border border-border bg-bg p-3">
               <p className="mb-2 font-mono text-xs uppercase tracking-widest text-accent-text">

@@ -130,6 +130,9 @@ export const ProductSchema = z.object({
   seoDescription: z.string().min(1).max(180),
   badge: z.string().min(1).max(40),
   icon: z.string().min(1).max(40),
+  liveUrl: z.string().url().optional(),
+  logoPath: z.string().min(1).max(160).optional(),
+  featuredOnHome: z.boolean().default(false),
 });
 
 export const ProductsDataSchema = z.array(ProductSchema).min(1);

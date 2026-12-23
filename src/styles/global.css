@@ -1,4 +1,59 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: true;
+  color-scheme: dark;
+  --color-base-100: oklch(0% 0 0);
+  --color-base-200: oklch(19.1% 0 0);
+  --color-base-300: oklch(25.2% 0.019 258);
+  --color-base-content: oklch(100% 0 0);
+  --color-primary: oklch(52.4% 0.194 258);
+  --color-primary-content: oklch(100% 0 0);
+  --color-secondary: oklch(71.8% 0.178 36);
+  --color-secondary-content: oklch(20.8% 0.039 265);
+  --color-accent: oklch(52.4% 0.194 258);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(25.2% 0.019 258);
+  --color-neutral-content: oklch(100% 0 0);
+  --color-info: oklch(72.6% 0.148 252);
+  --color-info-content: oklch(0% 0 0);
+  --color-success: oklch(79.4% 0.184 152);
+  --color-success-content: oklch(0% 0 0);
+  --color-warning: oklch(71.8% 0.178 36);
+  --color-warning-content: oklch(20.8% 0.039 265);
+  --color-error: oklch(71.8% 0.179 22);
+  --color-error-content: oklch(0% 0 0);
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  color-scheme: light;
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97.1% 0.005 258);
+  --color-base-300: oklch(94.1% 0.011 258);
+  --color-base-content: oklch(20.8% 0.039 265);
+  --color-primary: oklch(49.5% 0.198 259);
+  --color-primary-content: oklch(100% 0 0);
+  --color-secondary: oklch(51.8% 0.175 35);
+  --color-secondary-content: oklch(100% 0 0);
+  --color-accent: oklch(49.5% 0.198 259);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(20.8% 0.039 265);
+  --color-neutral-content: oklch(100% 0 0);
+  --color-info: oklch(49.5% 0.198 259);
+  --color-info-content: oklch(100% 0 0);
+  --color-success: oklch(48.6% 0.119 156);
+  --color-success-content: oklch(100% 0 0);
+  --color-warning: oklch(51.8% 0.175 35);
+  --color-warning-content: oklch(100% 0 0);
+  --color-error: oklch(50.5% 0.191 27);
+  --color-error-content: oklch(100% 0 0);
+}
+
 @import "@fontsource/figtree/400.css";
 @import "@fontsource/figtree/500.css";
 @import "@fontsource/figtree/600.css";
@@ -10,27 +65,27 @@
 /* ==========================================================================
    ECUADOR-IT v2 — Semantic Design Tokens (oklch + WCAG 2.2 AA/AAA)
    Identidad Corporativa: ECUADOR-IT · Enterprise Cybersecurity UI
-   Cumplimiento: DSGVO / § 25 TDDDG (100% self-hosted, 0 peticiones externas)
    ========================================================================== */
 
-:root {
+:root,
+:root[data-theme="light"] {
   color-scheme: light;
 
-  --color-bg: oklch(100% 0 0);
-  --color-surface: oklch(97.1% 0.005 258);
-  --color-surface-elevated: oklch(94.1% 0.011 258);
-  --color-border: oklch(88.8% 0.018 254);
-  --color-border-input: oklch(55.4% 0.041 257);
-  --color-text: oklch(20.8% 0.039 265);
-  --color-text-muted: oklch(44.6% 0.039 257);
-  --color-accent: oklch(49.5% 0.198 259);
-  --color-accent-hover: oklch(43.2% 0.178 259);
-  --color-accent-text: oklch(49.5% 0.198 259);
-  --color-on-accent: oklch(100% 0 0);
-  --color-signal: oklch(51.8% 0.175 35);
-  --color-on-signal: oklch(100% 0 0);
-  --color-success: oklch(48.6% 0.119 156);
-  --color-danger: oklch(50.5% 0.191 27);
+  --ec-bg: oklch(100% 0 0);
+  --ec-surface: oklch(97.1% 0.005 258);
+  --ec-surface-elevated: oklch(94.1% 0.011 258);
+  --ec-border: oklch(88.8% 0.018 254);
+  --ec-border-input: oklch(55.4% 0.041 257);
+  --ec-text: oklch(20.8% 0.039 265);
+  --ec-text-muted: oklch(44.6% 0.039 257);
+  --ec-accent: oklch(49.5% 0.198 259);
+  --ec-accent-hover: oklch(43.2% 0.178 259);
+  --ec-accent-text: oklch(49.5% 0.198 259);
+  --ec-on-accent: oklch(100% 0 0);
+  --ec-signal: oklch(51.8% 0.175 35);
+  --ec-on-signal: oklch(100% 0 0);
+  --ec-success: oklch(48.6% 0.119 156);
+  --ec-danger: oklch(50.5% 0.191 27);
 
   --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08), 0 6px 20px rgba(15, 23, 42, 0.06);
   --shadow-pop: 0 14px 36px rgba(15, 23, 42, 0.14);
@@ -50,21 +105,21 @@
 :root.dark {
   color-scheme: dark;
 
-  --color-bg: oklch(0% 0 0);
-  --color-surface: oklch(19.1% 0 0);
-  --color-surface-elevated: oklch(25.2% 0.019 258);
-  --color-border: oklch(32.1% 0.024 258);
-  --color-border-input: oklch(60.8% 0.036 254);
-  --color-text: oklch(100% 0 0);
-  --color-text-muted: oklch(81.0% 0.023 252);
-  --color-accent: oklch(52.4% 0.194 258);
-  --color-accent-hover: oklch(57.8% 0.205 258);
-  --color-accent-text: oklch(72.6% 0.148 252);
-  --color-on-accent: oklch(100% 0 0);
-  --color-signal: oklch(71.8% 0.178 36);
-  --color-on-signal: oklch(20.8% 0.039 265);
-  --color-success: oklch(79.4% 0.184 152);
-  --color-danger: oklch(71.8% 0.179 22);
+  --ec-bg: oklch(0% 0 0);
+  --ec-surface: oklch(19.1% 0 0);
+  --ec-surface-elevated: oklch(25.2% 0.019 258);
+  --ec-border: oklch(32.1% 0.024 258);
+  --ec-border-input: oklch(60.8% 0.036 254);
+  --ec-text: oklch(100% 0 0);
+  --ec-text-muted: oklch(81.0% 0.023 252);
+  --ec-accent: oklch(52.4% 0.194 258);
+  --ec-accent-hover: oklch(57.8% 0.205 258);
+  --ec-accent-text: oklch(72.6% 0.148 252);
+  --ec-on-accent: oklch(100% 0 0);
+  --ec-signal: oklch(71.8% 0.178 36);
+  --ec-on-signal: oklch(20.8% 0.039 265);
+  --ec-success: oklch(79.4% 0.184 152);
+  --ec-danger: oklch(71.8% 0.179 22);
 
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
   --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.65);
@@ -74,28 +129,28 @@
   --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-bg: var(--color-bg);
-  --color-surface: var(--color-surface);
-  --color-surface-elevated: var(--color-surface-elevated);
-  --color-border: var(--color-border);
-  --color-border-input: var(--color-border-input);
-  --color-text: var(--color-text);
-  --color-text-muted: var(--color-text-muted);
-  --color-accent: var(--color-accent);
-  --color-accent-hover: var(--color-accent-hover);
-  --color-accent-text: var(--color-accent-text);
-  --color-on-accent: var(--color-on-accent);
-  --color-signal: var(--color-signal);
-  --color-on-signal: var(--color-on-signal);
-  --color-success: var(--color-success);
-  --color-danger: var(--color-danger);
+  --color-bg: var(--ec-bg);
+  --color-surface: var(--ec-surface);
+  --color-surface-elevated: var(--ec-surface-elevated);
+  --color-border: var(--ec-border);
+  --color-border-input: var(--ec-border-input);
+  --color-text: var(--ec-text);
+  --color-text-muted: var(--ec-text-muted);
+  --color-accent: var(--ec-accent);
+  --color-accent-hover: var(--ec-accent-hover);
+  --color-accent-text: var(--ec-accent-text);
+  --color-on-accent: var(--ec-on-accent);
+  --color-signal: var(--ec-signal);
+  --color-on-signal: var(--ec-on-signal);
+  --color-success: var(--ec-success);
+  --color-danger: var(--ec-danger);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    background-color: var(--ec-bg);
+    color: var(--ec-text);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -104,13 +159,13 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    background-color: var(--ec-bg);
+    color: var(--ec-text);
     overflow-x: clip;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-text);
+    outline: 2px solid var(--ec-accent-text);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
   }
@@ -133,8 +188,8 @@
 
 /* --- Tarjeta Enterprise con Bento Spotlight sutil --- */
 .card-enterprise {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background-color: var(--ec-surface);
+  border: 1px solid var(--ec-border);
   border-radius: var(--radius-md);
   transition:
     transform 200ms var(--ease-out-expo),
@@ -144,7 +199,7 @@
 
 .card-enterprise:hover {
   transform: translateY(-3px);
-  border-color: color-mix(in oklch, var(--color-accent), var(--color-border) 45%);
+  border-color: color-mix(in oklch, var(--ec-accent), var(--ec-border) 45%);
   box-shadow: var(--shadow-card);
 }
 
@@ -158,6 +213,46 @@
 
 .btn-press:active:not(:disabled) {
   transform: scale(0.97);
+}
+
+/* --- Efecto Spotlight interactivo (estilo Linear/Stripe, GPU-only) --- */
+.bento-spotlight {
+  position: relative;
+}
+
+.bento-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms var(--ease-out-expo);
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklch, var(--ec-accent), transparent 82%),
+    transparent 68%
+  );
+}
+
+.bento-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* --- Revelación escalonada al hacer scrolling (cross-browser + prefers-reduced-motion) --- */
+.scroll-stagger {
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition:
+    opacity 520ms var(--ease-out-expo),
+    transform 560ms var(--ease-out-expo);
+  transition-delay: calc(var(--stagger-i, 0) * 75ms);
+  will-change: opacity, transform;
+}
+
+.scroll-stagger.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 /* --- Scroll-Driven Animations (CSS nativo, 0 KB JS) --- */
@@ -202,6 +297,44 @@
   animation-timing-function: var(--ease-out-expo);
 }
 
+/* --- Cursor parpadeante máquina de escribir --- */
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background-color: var(--ec-accent-text);
+  animation: caret-blink 900ms step-end infinite;
+}
+
+/* --- Utilidades 3D para tarjetas giratorias (TeamFlipCards) --- */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
 /* --- Utilidad para scroll horizontal limpio en móvil --- */
 .no-scrollbar {
   scrollbar-width: none;
@@ -214,6 +347,11 @@
 
 /* --- Accesibilidad obligatoria (prefers-reduced-motion) --- */
 @media (prefers-reduced-motion: reduce) {
+  .scroll-stagger {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {

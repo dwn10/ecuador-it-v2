@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroCarousel from '@components/HeroCarousel';
-import ParallaxDepthImage from '@components/ParallaxDepthImage';
 import {
   siteConfig,
   heroData,
@@ -9,42 +8,45 @@ import {
   productsData,
 } from '@/lib/data';
 
-const serviceMeta: Record<string, { glow: string; badge: string; tags: string[]; glyph: string }> = {
+const serviceMeta: Record<
+  string,
+  { glow: string; badge: string; pill: string; tags: string[] }
+> = {
   'seguridad-informatica': {
     glow: 'from-blue-500/20 via-cyan-500/10 to-transparent',
-    badge: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
+    badge: 'bg-blue-500/15 text-blue-400 border-blue-500/35 shadow-blue-500/20',
+    pill: 'border-blue-500/30 bg-blue-500/10 text-blue-400',
     tags: ['KALI LINUX', 'PENTESTING', 'ISO-27001', 'COBIT', 'FORENSE'],
-    glyph: '🛡️',
   },
   'soporte-a-servidores': {
     glow: 'from-cyan-500/20 via-sky-500/10 to-transparent',
-    badge: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+    badge: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/35 shadow-cyan-500/20',
+    pill: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-400',
     tags: ['GNU/LINUX', 'WINDOWS SERVER', 'HARDENING', 'SYNOLOGY'],
-    glyph: '🖥️',
   },
   'soporte-tecnico': {
     glow: 'from-emerald-500/20 via-teal-500/10 to-transparent',
-    badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+    badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35 shadow-emerald-500/20',
+    pill: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
     tags: ['REMOTO CIFRADO', 'EN SITIO', 'RESPUESTA RÁPIDA'],
-    glyph: '🎧',
   },
   'hosting-disenio-web': {
     glow: 'from-indigo-500/20 via-blue-500/10 to-transparent',
-    badge: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+    badge: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/35 shadow-indigo-500/20',
+    pill: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-400',
     tags: ['ASTRO', 'SEO / AEO', 'HOSTING SSL', 'MOBILE-FIRST'],
-    glyph: '🌐',
   },
   'desarrollo-de-sistemas': {
     glow: 'from-violet-500/20 via-blue-500/10 to-transparent',
-    badge: 'bg-violet-500/15 text-violet-400 border-violet-500/30',
+    badge: 'bg-violet-500/15 text-violet-400 border-violet-500/35 shadow-violet-500/20',
+    pill: 'border-violet-500/30 bg-violet-500/10 text-violet-400',
     tags: ['REACT', 'TYPESCRIPT', 'NODE.JS', 'APIS', 'CLOUD'],
-    glyph: '⚡',
   },
   'disenio-grafico': {
     glow: 'from-orange-500/20 via-amber-500/10 to-transparent',
-    badge: 'bg-orange-500/15 text-orange-400 border-orange-500/30',
+    badge: 'bg-orange-500/15 text-orange-400 border-orange-500/35 shadow-orange-500/20',
+    pill: 'border-orange-500/30 bg-orange-500/10 text-orange-400',
     tags: ['BRAND BOOK', 'LOGOTIPOS', 'ILUSTRACIÓN', 'IMPRESIÓN'],
-    glyph: '✦',
   },
 };
 
@@ -53,15 +55,17 @@ const productVisuals: Record<string, { gradient: string; accent: string }> = {
     gradient: 'from-[#0b5ed7]/35 via-[#1d4ed8]/15 to-transparent',
     accent: 'text-[#63a8ff]',
   },
-  'ecuavoley-app': {
-    gradient: 'from-[#ff7a52]/35 via-[#f59e0b]/15 to-transparent',
+  'azelion-minisoc': {
+    gradient: 'from-[#ff7a52]/35 via-[#ef4444]/15 to-transparent',
     accent: 'text-[#ff7a52]',
   },
-  'my-vk': {
+  'propuesta-glow': {
     gradient: 'from-[#10b981]/35 via-[#06b6d4]/15 to-transparent',
     accent: 'text-[#2bd97c]',
   },
 };
+
+const featuredProducts = productsData.filter((p) => p.featuredOnHome);
 
 const techEcosystem = [
   'GNU/Linux',
@@ -93,6 +97,8 @@ const processSteps = [
     desc: 'Implementamos, capacitamos a su equipo y aseguramos continuidad operativa con soporte experto.',
   },
 ];
+const statementText =
+  'Especialistas en ciberseguridad, ingeniería tecnológica y soporte remoto o presencial: soluciones a medida para empresas, PYMES, emprendedores y particulares.';
 ---
 
 <BaseLayout
@@ -100,13 +106,51 @@ const processSteps = [
   description={siteConfig.brand.description}
   canonicalPath="/"
 >
-  <!-- Hero Cinematográfico WebGL 3D (Variante 2: Mano Humana + Escudo Cuántico) -->
+  <!-- Hero Cinematográfico WebGL 3D (5 Pilares) -->
   <HeroCarousel client:load hero={heroData} />
 
-  <!-- Sección 1: Bento Grid de Servicios (glows radiales, iconos y tech pills) -->
+  <!-- Banda de Declaración con Efecto Máquina de Escribir (0 CLS en PC y móvil) -->
+  <section
+    aria-label="Presentación de ECUADOR-IT"
+    class="relative border-b border-border bg-bg py-8 sm:py-10"
+  >
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="relative py-5">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-text/60 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent-text/60 to-transparent"
+        />
+
+        <div class="flex flex-col items-center gap-2 text-center sm:flex-row sm:items-start sm:gap-4 sm:text-left">
+          <span class="shrink-0 rounded-md border border-accent-text/30 bg-surface px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-accent-text sm:mt-0.5">
+            ECUADOR-IT
+          </span>
+
+          <p
+            data-typewriter={statementText}
+            aria-label={statementText}
+            class="relative text-sm font-medium leading-relaxed text-text sm:text-base md:text-lg"
+          >
+            <!-- Capa fantasma invisible que reserva la altura exacta (CLS = 0) -->
+            <span aria-hidden="true" class="invisible select-none">{statementText}</span>
+            <!-- Texto visible animado -->
+            <span aria-hidden="true" class="absolute inset-0">
+              <span data-typewriter-output>{statementText}</span><span class="typewriter-caret"></span>
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 1: Bento Grid de Servicios (SVGs finos, Spotlight interactivo, mockups y scroll-reveal) -->
   <section class="relative bg-surface py-20 sm:py-24" aria-labelledby="titulo-servicios">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-3xl text-center">
+      <div class="scroll-stagger mx-auto max-w-3xl text-center" style="--stagger-i: 0;">
         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
           Excelencia Tecnológica & Ciberseguridad
         </p>
@@ -126,60 +170,106 @@ const processSteps = [
         {
           servicesData.map((service, index) => {
             const meta = serviceMeta[service.slug] ?? serviceMeta['seguridad-informatica'];
-            const bentoSpan = [
-              'lg:col-span-7',
-              'lg:col-span-5',
-              'lg:col-span-6',
-              'lg:col-span-6',
-              'lg:col-span-7',
-              'lg:col-span-5',
-            ][index] ?? 'lg:col-span-6';
+            const bentoSpan =
+              [
+                'lg:col-span-7',
+                'lg:col-span-5',
+                'lg:col-span-6',
+                'lg:col-span-6',
+                'lg:col-span-7',
+                'lg:col-span-5',
+              ][index] ?? 'lg:col-span-6';
+            const isWide = index === 0 || index === 4;
+
             return (
-              <article
-                class={`card-enterprise reveal-on-scroll group relative flex flex-col justify-between overflow-hidden rounded-3xl p-7 ${bentoSpan}`}
+              <a
+                href={`/servicios/${service.slug}`}
+                style={`--stagger-i: ${index + 1};`}
+                class={`card-enterprise bento-spotlight scroll-stagger group relative flex flex-col justify-between overflow-hidden rounded-3xl p-7 ${bentoSpan}`}
               >
                 <div
                   aria-hidden="true"
-                  class={`pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-gradient-to-br ${meta.glow} blur-2xl transition-opacity duration-300 group-hover:opacity-100`}
+                  class={`pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-gradient-to-br ${meta.glow} blur-2xl transition-opacity duration-300 group-hover:opacity-100`}
                 />
 
-                <div class="relative">
-                  <div class="flex items-center justify-between gap-3">
-                    <span
-                      class={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border text-xl shadow-lg ${meta.badge}`}
-                      aria-hidden="true"
-                    >
-                      {meta.glyph}
-                    </span>
-                    <span class="rounded-full border border-border bg-bg/80 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-text-muted">
-                      {service.category}
-                    </span>
-                  </div>
-
-                  <h3 class="mt-5 text-2xl font-bold tracking-tight text-text group-hover:text-accent-text transition-colors">
-                    {service.title}
-                  </h3>
-                  <p class="mt-2.5 text-sm leading-relaxed text-text-muted">{service.shortDesc}</p>
-
-                  <div class="mt-5 flex flex-wrap gap-1.5">
-                    {meta.tags.map((tag) => (
-                      <span class="rounded-full border border-border bg-bg/90 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-accent-text">
-                        {tag}
+                <div class={`relative ${isWide ? 'grid items-center gap-6 md:grid-cols-12' : ''}`}>
+                  <div class={isWide ? 'md:col-span-7' : ''}>
+                    <div class="flex items-center justify-between gap-3">
+                      <span
+                        class={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border shadow-lg transition-transform duration-300 group-hover:scale-105 ${meta.badge}`}
+                        aria-hidden="true"
+                      >
+                        {service.slug === 'seguridad-informatica' && (
+                          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="m9 12 2 2 4-4" /></svg>
+                        )}
+                        {service.slug === 'soporte-a-servidores' && (
+                          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" /><rect width="20" height="8" x="2" y="14" rx="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg>
+                        )}
+                        {service.slug === 'soporte-tecnico' && (
+                          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /></svg>
+                        )}
+                        {service.slug === 'hosting-disenio-web' && (
+                          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+                        )}
+                        {service.slug === 'desarrollo-de-sistemas' && (
+                          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                        )}
+                        {service.slug === 'disenio-grafico' && (
+                          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                        )}
                       </span>
-                    ))}
+                      <span class="rounded-full border border-border bg-bg/85 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-text-muted">
+                        {service.category}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-5 text-2xl font-bold tracking-tight text-text transition-colors group-hover:text-accent-text">
+                      {service.title}
+                    </h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-text-muted">{service.shortDesc}</p>
+
+                    <div class="mt-5 flex flex-wrap gap-1.5">
+                      {meta.tags.map((tag) => (
+                        <span
+                          class={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider ${meta.pill}`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
+
+                  {/* Mini terminal daisyUI v5 en tarjetas anchas (01 y 05) */}
+                  {index === 0 && (
+                    <div class="hidden md:col-span-5 md:block">
+                      <div class="mockup-code border border-border bg-bg/95 text-[11px] leading-relaxed shadow-md">
+                        <pre data-prefix="$" class="text-accent-text"><code>audit --iso27001 --pentest</code></pre>
+                        <pre data-prefix=">" class="text-text-muted"><code>Escaneando superficie...</code></pre>
+                        <pre data-prefix="✓" class="text-success"><code>0 brechas críticas</code></pre>
+                        <pre data-prefix="✓" class="text-success"><code>Activos blindados</code></pre>
+                      </div>
+                    </div>
+                  )}
+
+                  {index === 4 && (
+                    <div class="hidden md:col-span-5 md:block">
+                      <div class="mockup-code border border-border bg-bg/95 text-[11px] leading-relaxed shadow-md">
+                        <pre data-prefix="$" class="text-violet-400"><code>deploy --prod --zero-downtime</code></pre>
+                        <pre data-prefix=">" class="text-text-muted"><code>API REST · Auth · Cloud</code></pre>
+                        <pre data-prefix="✓" class="text-success"><code>Arquitectura escalable</code></pre>
+                        <pre data-prefix="✓" class="text-success"><code>99.9% disponibilidad</code></pre>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div class="relative mt-7 flex items-center justify-between border-t border-border/80 pt-4">
-                  <a
-                    href={`/servicios/${service.slug}`}
-                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text hover:underline"
-                  >
-                    Explorar alcance técnico →
-                  </a>
+                  <span class="text-sm font-semibold text-accent-text group-hover:underline">
+                    Explorar alcance técnico
+                  </span>
                   <span class="font-mono text-xs text-text-muted">0{index + 1}</span>
                 </div>
-              </article>
+              </a>
             );
           })
         }
@@ -187,13 +277,13 @@ const processSteps = [
     </div>
   </section>
 
-  <!-- Sección 2: Showcase 3D Exploded Interactivo (evolución moderna del bloque visual central) -->
+  <!-- Sección 2: Showcase 3D Interactivo + Timeline daisyUI v5 -->
   <section class="relative border-y border-border bg-bg py-20 sm:py-24" aria-labelledby="titulo-arquitectura">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid items-center gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-5">
+        <div class="scroll-stagger lg:col-span-5" style="--stagger-i: 0;">
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-signal">
-            Arquitectura en Capas · 3D Interactivo
+            Arquitectura en Capas · Solución Integral
           </p>
           <h2 id="titulo-arquitectura" class="heading-section mt-3 text-text">
             Evaluamos sus necesidades y diseñamos la{' '}
@@ -205,47 +295,43 @@ const processSteps = [
             internacionales de seguridad (ISO-27001) y protección de datos.
           </p>
 
-          <div class="mt-7 space-y-4">
+          <ul class="timeline timeline-vertical timeline-compact mt-7">
             {
-              processSteps.map((item) => (
-                <div class="flex items-start gap-4 rounded-2xl border border-border bg-surface/70 p-4">
-                  <span class="font-mono text-sm font-extrabold text-accent-text">{item.step}</span>
-                  <div>
-                    <h3 class="text-sm font-bold text-text">{item.title}</h3>
+              processSteps.map((item, idx) => (
+                <li class="scroll-stagger" style={`--stagger-i: ${idx + 1};`}>
+                  {idx > 0 && <hr class="bg-accent/40" />}
+                  <div class="timeline-middle">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-accent/50 bg-surface font-mono text-xs font-extrabold text-accent-text shadow-sm">
+                      {item.step}
+                    </span>
+                  </div>
+                  <div class="timeline-end timeline-box my-2 ml-3 w-full rounded-2xl border border-border bg-surface/80 p-4 shadow-none">
+                    <h3 class="text-sm font-bold text-accent-text">{item.title}</h3>
                     <p class="mt-1 text-xs leading-relaxed text-text-muted">{item.desc}</p>
                   </div>
-                </div>
+                  {idx < processSteps.length - 1 && <hr class="bg-accent/40" />}
+                </li>
               ))
             }
-          </div>
+          </ul>
         </div>
 
-        <div class="lg:col-span-7">
+        <div class="scroll-stagger lg:col-span-7" style="--stagger-i: 2;">
           <div class="relative overflow-hidden rounded-3xl border border-border bg-black shadow-2xl">
-            <ParallaxDepthImage
-              client:visible
-              src="/images/showcase-exploded-3d.webp"
-              depthSrc="/images/showcase-exploded-3d-depth.webp"
-              intensity={0.03}
-              alt="Arquitectura de ciberseguridad en 3 capas flotantes ECUADOR-IT"
-              className="aspect-[16/10] w-full"
+            <video
+              data-lazy-video
+              class="aspect-[16/10] w-full object-cover"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="/images/showcase-exploded-3d.webp"
+              aria-label="Video corporativo de soluciones y ciberseguridad ECUADOR-IT"
             >
-              <div
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25"
-              />
-              <div class="pointer-events-none absolute left-4 top-4 rounded-xl border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur-md">
-                <p class="font-mono text-[11px] font-bold text-[#63a8ff]">CAPA 01 · AUDITORÍA</p>
-              </div>
-              <div class="pointer-events-none absolute bottom-4 right-4 rounded-xl border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur-md">
-                <p class="font-mono text-[11px] font-bold text-[#ff7a52]">
-                  CAPA 03 · BLINDAJE CONTINUO
-                </p>
-              </div>
-            </ParallaxDepthImage>
+              <source src="/video/ecuador-it-video.webm" type="video/webm" />
+            </video>
           </div>
 
-          <!-- Franja de Ecosistema Tecnológico (Linux, Synology, BASH, Red Hat, Windows...) -->
           <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
             {
               techEcosystem.map((tech) => (
@@ -260,35 +346,40 @@ const processSteps = [
     </div>
   </section>
 
-  <!-- Sección 3: Productos Propios con identidad visual propia por producto -->
+  <!-- Sección 3: Productos Propios con mockups daisyUI v5 -->
   <section class="bg-surface py-20 sm:py-24" aria-labelledby="titulo-productos">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="scroll-stagger flex flex-col justify-between gap-4 sm:flex-row sm:items-end" style="--stagger-i: 0;">
         <div class="max-w-2xl">
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-signal">
             Innovación Propia
           </p>
           <h2 id="titulo-productos" class="heading-section mt-2 text-text">
-            Productos desarrollados por ECUADOR-IT
+            Productos desarrollados por <span class="text-accent-text">ECUADOR-IT</span>
           </h2>
           <p class="mt-2 text-sm text-text-muted sm:text-base">
-            Plataformas reales creadas por nuestro equipo para seguros, identidad digital y deporte.
+            Ecosistema de plataformas SaaS, ciberseguridad e inteligencia artificial creadas por
+            nuestro equipo para impulsar negocios y proyectos digitales.
           </p>
         </div>
         <a href="/productos" class="text-sm font-semibold text-accent-text hover:underline">
-          Ver todos los productos →
+          Ver todos los productos
         </a>
       </div>
 
       <div class="mt-10 grid gap-6 lg:grid-cols-3">
         {
-          productsData.map((product) => {
+          featuredProducts.map((product, idx) => {
             const visual = productVisuals[product.slug] ?? productVisuals['brok-lite'];
             return (
-              <article class="card-enterprise reveal-on-scroll group relative flex flex-col justify-between overflow-hidden rounded-3xl p-7">
+              <a
+                href={`/productos/${product.slug}`}
+                style={`--stagger-i: ${idx + 1};`}
+                class="card-enterprise bento-spotlight scroll-stagger group relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-7"
+              >
                 <div
                   aria-hidden="true"
-                  class={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b ${visual.gradient}`}
+                  class={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${visual.gradient}`}
                 />
                 <div class="relative">
                   <div class="flex items-center justify-between gap-2">
@@ -299,19 +390,99 @@ const processSteps = [
                       {product.badge}
                     </span>
                   </div>
-                  <h3 class="mt-5 text-2xl font-extrabold text-text">{product.name}</h3>
+
+                  {product.slug === 'brok-lite' && (
+                    <div class="mockup-browser mt-5 border border-border bg-bg/90 text-left shadow-sm">
+                      <div class="mockup-browser-toolbar">
+                        <div class="input border-border bg-surface text-[11px] text-text-muted">
+                          app.broklite.com
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-2 gap-2 border-t border-border bg-surface/60 p-3">
+                        <div class="rounded-lg border border-border bg-bg p-2.5">
+                          <p class="font-mono text-[10px] text-text-muted">PÓLIZAS</p>
+                          <p class="mt-0.5 text-sm font-extrabold text-accent-text">100% Online</p>
+                        </div>
+                        <div class="rounded-lg border border-border bg-bg p-2.5">
+                          <p class="font-mono text-[10px] text-text-muted">RENOVACIONES</p>
+                          <p class="mt-0.5 text-sm font-extrabold text-success">Al día</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {product.slug === 'azelion-minisoc' && (
+                    <div class="mockup-window mt-5 border border-border bg-bg/90 text-left shadow-sm">
+                      <div class="border-t border-border bg-surface/60 p-3.5">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-text-muted">
+                          <span>soc.ecuador-it.com</span>
+                          <span class="font-bold text-success">SOC 24/7 ACTIVO</span>
+                        </div>
+                        <div class="mt-2 grid grid-cols-3 gap-1.5 text-center">
+                          <div class="rounded-lg border border-border bg-bg py-2">
+                            <p class="font-mono text-[9px] text-text-muted">SSL / DNS</p>
+                            <p class="text-xs font-extrabold text-success">OK</p>
+                          </div>
+                          <div class="rounded-lg border border-border bg-bg py-2">
+                            <p class="font-mono text-[9px] text-text-muted">SHODAN</p>
+                            <p class="text-xs font-extrabold text-accent-text">Intel</p>
+                          </div>
+                          <div class="rounded-lg border border-border bg-bg py-2">
+                            <p class="font-mono text-[9px] text-text-muted">CVEs</p>
+                            <p class="text-xs font-extrabold text-signal">0 Crít.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {product.slug === 'propuesta-glow' && (
+                    <div class="mockup-browser mt-5 border border-border bg-bg/90 text-left shadow-sm">
+                      <div class="mockup-browser-toolbar">
+                        <div class="input border-border bg-surface text-[11px] text-text-muted">
+                          propuestaglow.com
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-2 gap-2 border-t border-border bg-surface/60 p-3">
+                        <div class="rounded-lg border border-border bg-bg p-2.5">
+                          <p class="font-mono text-[10px] text-text-muted">IA POR VOZ</p>
+                          <p class="mt-0.5 text-sm font-extrabold text-success">PDF Express</p>
+                        </div>
+                        <div class="rounded-lg border border-border bg-bg p-2.5">
+                          <p class="font-mono text-[10px] text-text-muted">CIERRE</p>
+                          <p class="mt-0.5 text-sm font-extrabold text-accent-text">Firma Digital</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div class="mt-5 flex items-center gap-3">
+                    {product.logoPath && (
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-bg/90 p-1.5">
+                        <img
+                          src={product.logoPath}
+                          alt={`Logo de ${product.name}`}
+                          width="40"
+                          height="40"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-full w-full object-contain"
+                        />
+                      </div>
+                    )}
+                    <h3 class="text-2xl font-extrabold text-text transition-colors group-hover:text-accent-text">
+                      {product.name}
+                    </h3>
+                  </div>
                   <p class={`mt-1 text-sm font-semibold ${visual.accent}`}>{product.tagline}</p>
                   <p class="mt-3 text-sm leading-relaxed text-text-muted">{product.summary}</p>
                 </div>
                 <div class="relative mt-7 flex items-center justify-between border-t border-border pt-4">
-                  <a
-                    href={`/productos/${product.slug}`}
-                    class="text-sm font-semibold text-accent-text hover:underline"
-                  >
-                    Conocer {product.name} →
-                  </a>
+                  <span class="text-sm font-semibold text-accent-text group-hover:underline">
+                    Conocer {product.name}
+                  </span>
                 </div>
-              </article>
+              </a>
             );
           })
         }
@@ -323,12 +494,13 @@ const processSteps = [
   <section class="border-t border-border bg-bg py-20" aria-labelledby="titulo-cta">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
       <div
-        class="relative overflow-hidden rounded-3xl border border-border bg-surface p-8 text-center shadow-2xl sm:p-14"
+        class="scroll-stagger relative overflow-hidden rounded-3xl border border-border bg-surface p-8 text-center shadow-2xl sm:p-14"
+        style="--stagger-i: 0;"
       >
         <div
           aria-hidden="true"
           class="pointer-events-none absolute inset-0 opacity-60"
-          style="background: radial-gradient(circle at 50% 0%, color-mix(in oklch, var(--color-accent), transparent 72%) 0%, transparent 65%);"
+          style="background: radial-gradient(circle at 50% 0%, color-mix(in oklch, var(--ec-accent), transparent 72%) 0%, transparent 65%);"
         />
         <div class="relative">
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
@@ -353,4 +525,70 @@ const processSteps = [
       </div>
     </div>
   </section>
+
+  <!-- Script ligero exclusivo de Landing: Máquina de escribir + Video lazy -->
+  <script is:inline>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduced) {
+        var twEls = document.querySelectorAll('[data-typewriter]');
+        twEls.forEach(function (el) {
+          var fullText = el.getAttribute('data-typewriter') || '';
+          var out = el.querySelector('[data-typewriter-output]');
+          if (!out || !fullText) return;
+          out.textContent = '';
+
+          var startTyping = function () {
+            var idx = 0;
+            var step = function () {
+              idx += 1;
+              out.textContent = fullText.slice(0, idx);
+              if (idx < fullText.length) {
+                var ch = fullText.charAt(idx - 1);
+                var delay = ch === ':' || ch === ',' ? 120 : 22;
+                window.setTimeout(step, delay);
+              }
+            };
+            step();
+          };
+
+          if ('IntersectionObserver' in window) {
+            var tio = new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (entry) {
+                  if (entry.isIntersecting) {
+                    tio.disconnect();
+                    startTyping();
+                  }
+                });
+              },
+              { threshold: 0.35 },
+            );
+            tio.observe(el);
+          } else {
+            startTyping();
+          }
+        });
+
+        var lazyVideos = document.querySelectorAll('video[data-lazy-video]');
+        if (lazyVideos.length && 'IntersectionObserver' in window) {
+          var vio = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                var video = entry.target;
+                if (entry.isIntersecting) {
+                  video.play().catch(function () {});
+                } else {
+                  video.pause();
+                }
+              });
+            },
+            { threshold: 0.25 },
+          );
+          lazyVideos.forEach(function (v) { vio.observe(v); });
+        }
+      }
+    })();
+  </script>
 </BaseLayout>

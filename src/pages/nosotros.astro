@@ -1,108 +1,248 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import TeamFlipCards from '@components/TeamFlipCards';
+import CyberMeshBackground from '@components/CyberMeshBackground';
 import { siteConfig } from '@/lib/data';
 
-const team = [
+const whyChooseUs = [
   {
-    name: 'Andrés Almeida',
-    role: 'Arquitectura, Ciberseguridad & Desarrollo',
-    summary:
-      'Especialista en seguridad de la información, infraestructura Linux/Windows y arquitectura de soluciones web y software a medida.',
+    id: 'seguridad',
+    title: 'Seguridad-IT',
+    desc: 'Cuidamos de la salud de sus sistemas operativos e infraestructuras, protegiéndolos frente a amenazas externas.',
+    accent: 'text-blue-400 bg-blue-500/15 border-blue-500/30',
   },
   {
-    name: 'Darwin Paz',
-    role: 'Diseño & Marketing Digital',
-    summary:
-      'Dirección creativa, identidad corporativa, diseño gráfico y posicionamiento visual de alto impacto para marcas y productos.',
+    id: 'web',
+    title: 'Diseño Web',
+    desc: 'Evaluamos sus necesidades y damos la solución digital adecuada para cada negocio o proyecto.',
+    accent: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30',
   },
   {
-    name: 'César Andaluz',
-    role: 'Soporte IT & Infraestructura',
-    summary:
-      'Atención técnica remota y presencial, continuidad operativa y soporte a estaciones y servidores empresariales.',
+    id: 'servidores',
+    title: 'Soporte a Servidores',
+    desc: 'Damos cobertura a todas las fases de cada proyecto: asesoría, desarrollo, formación e implementación.',
+    accent: 'text-cyan-400 bg-cyan-500/15 border-cyan-500/30',
+  },
+  {
+    id: 'software',
+    title: 'Software + Apps',
+    desc: 'Diseñamos, desarrollamos y personalizamos su software, actualizándolo y haciéndolo evolucionar en el tiempo.',
+    accent: 'text-violet-400 bg-violet-500/15 border-violet-500/30',
+  },
+  {
+    id: 'soporte',
+    title: 'Soporte 24/7 & In Situ',
+    desc: 'Asistencia técnica remota o presencial y mantenimiento preventivo y correctivo para sus equipos.',
+    accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+  },
+  {
+    id: 'garantia',
+    title: '100 % Garantizado',
+    desc: 'Soluciones competitivas con una alta relación precio-calidad, trato directo y resultados verificables.',
+    accent: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
   },
 ];
 ---
 
 <BaseLayout
   title={`Nosotros | ${siteConfig.brand.name}`}
-  description="Más de 10 años colaborando con la seguridad informática y la transformación digital de empresas e instituciones en Ecuador."
+  description="Más de 15 años colaborando con la seguridad informática y la transformación digital de empresas, PYMES, emprendedores e instituciones."
   canonicalPath="/nosotros"
 >
-  <section class="border-b border-border bg-bg py-14 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <!-- Hero Corporativo con malla interactiva CyberMeshBackground (60 FPS, PC y móvil) -->
+  <section class="relative overflow-hidden border-b border-border bg-bg py-16 sm:py-24">
+    <CyberMeshBackground client:load />
+
+    <div class="scroll-stagger relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" style="--stagger-i: 0;">
       <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
         {siteConfig.brand.tagline}
       </p>
       <h1 class="heading-display mt-3 max-w-3xl text-text">
-        Más de 10 años protegiendo y transformando organizaciones
+        Más de <span class="text-accent-text">15 años</span> impulsando la seguridad y la
+        transformación digital
       </h1>
-      <p class="mt-4 max-w-3xl text-base leading-relaxed text-text-muted sm:text-lg">
-        ECUADOR-IT es una empresa experta en Tecnologías de la Información (TI) dedicada a impulsar
-        la seguridad y la transformación digital de empresas, industrias e instituciones. Nos
-        especializamos en seguridad de la información, auditoría informática, cómputo forense,
-        ethical hacking y peritaje informático con estándares ISO-27001 y COBIT.
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-text-muted sm:text-lg">
+        <strong class="text-text">ECUADOR-IT</strong> es una empresa experta en tecnología que
+        colabora con la seguridad y la evolución digital de empresas, industrias, PYMES,
+        emprendedores e instituciones. Nos especializamos en gestión e implementación de soluciones
+        de seguridad de la información, auditoría informática, cómputo forense, ethical hacking y
+        peritaje informático alineados con <strong class="text-text">ISO-27001</strong> y{' '}
+        <strong class="text-text">COBIT</strong>.
       </p>
+
       <div class="mt-8 flex flex-wrap gap-3">
         <a
           href="/portafolio"
-          class="btn-press inline-flex items-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+          class="btn-press inline-flex items-center rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover"
         >
-          Ver Portafolio de Proyectos →
+          Ver Portafolio de Proyectos
         </a>
         <a
           href="/contacto"
-          class="btn-press inline-flex items-center rounded-md border border-border bg-surface px-6 py-3 text-sm font-semibold text-text hover:border-accent-text hover:text-accent-text"
+          class="btn-press inline-flex items-center rounded-lg border border-border bg-surface px-6 py-3 text-sm font-semibold text-text hover:border-accent-text hover:text-accent-text"
         >
           Hablar con el Equipo
         </a>
       </div>
+
+      <!-- Métricas con daisyUI stats -->
+      <div class="stats stats-vertical mt-12 w-full border border-border bg-surface/90 shadow-sm backdrop-blur-sm sm:stats-horizontal">
+        <div class="stat">
+          <div class="stat-title font-mono text-xs uppercase tracking-wider text-text-muted">
+            Trayectoria
+          </div>
+          <div class="stat-value text-3xl font-extrabold text-accent-text">+15 años</div>
+          <div class="stat-desc text-xs text-text-muted">Operando con éxito y respaldo comprobado</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title font-mono text-xs uppercase tracking-wider text-text-muted">
+            Estándares
+          </div>
+          <div class="stat-value text-3xl font-extrabold text-text">ISO 27001</div>
+          <div class="stat-desc text-xs text-text-muted">Auditoría, peritaje y gobierno TI COBIT</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title font-mono text-xs uppercase tracking-wider text-text-muted">
+            Alcance
+          </div>
+          <div class="stat-value text-3xl font-extrabold text-signal">Ecuador &amp; LATAM</div>
+          <div class="stat-desc text-xs text-text-muted">Empresas, PYMES, emprendedores y particulares</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Pilares de trabajo -->
-  <section class="bg-surface py-16">
+  <!-- ¿Por qué elegirnos? (6 pilares modernizados de la web original) -->
+  <section class="bg-surface py-20" aria-labelledby="titulo-elegirnos">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid gap-6 md:grid-cols-3">
-        <article class="rounded-2xl border border-border bg-bg p-6">
-          <p class="font-mono text-xs uppercase tracking-widest text-accent-text">01 · Enfoque</p>
-          <h2 class="mt-2 text-lg font-bold text-text">Seguridad por Diseño</h2>
-          <p class="mt-2 text-sm leading-relaxed text-text-muted">
-            Cada infraestructura, servidor o sistema se diseña aplicando principios de mínimo
-            privilegio, privacidad por diseño (LOPDP) y estándares internacionales.
-          </p>
-        </article>
-        <article class="rounded-2xl border border-border bg-bg p-6">
-          <p class="font-mono text-xs uppercase tracking-widest text-accent-text">02 · Acompañamiento</p>
-          <h2 class="mt-2 text-lg font-bold text-text">Cobertura Integral</h2>
-          <p class="mt-2 text-sm leading-relaxed text-text-muted">
-            Acompañamos todas las fases de cada proyecto: asesoría estratégica, desarrollo,
-            capacitación, implantación y soporte continuo.
-          </p>
-        </article>
-        <article class="rounded-2xl border border-border bg-bg p-6">
-          <p class="font-mono text-xs uppercase tracking-widest text-accent-text">03 · Puente Global</p>
-          <h2 class="mt-2 text-lg font-bold text-text">Calidad Ecuador – Europa</h2>
-          <p class="mt-2 text-sm leading-relaxed text-text-muted">
-            Combinamos conocimiento local en Quito con buenas prácticas de ingeniería y privacidad
-            internacionales para entregar resultados confiables y auditables en Ecuador, LATAM y el mundo.
-          </p>
-        </article>
+      <div class="scroll-stagger max-w-2xl" style="--stagger-i: 0;">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-signal">
+          Diferenciadores Clave
+        </p>
+        <h2 id="titulo-elegirnos" class="heading-section mt-2 text-text">
+          ¿Por qué elegir <span class="text-accent-text">ECUADOR-IT</span>?
+        </h2>
+        <p class="mt-2 text-sm text-text-muted sm:text-base">
+          Contamos con especialistas en ciberseguridad, consultoría y desarrollo que acompañan cada
+          etapa de tu proyecto.
+        </p>
       </div>
 
-      <!-- Equipo -->
-      <div class="mt-16">
-        <h2 class="heading-section text-text">Equipo Especialista</h2>
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
-          {
-            team.map((member) => (
-              <article class="card-enterprise p-6">
-                <h3 class="text-lg font-bold text-text">{member.name}</h3>
-                <p class="mt-1 font-mono text-xs font-semibold text-accent-text">{member.role}</p>
-                <p class="mt-3 text-sm leading-relaxed text-text-muted">{member.summary}</p>
-              </article>
-            ))
-          }
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          whyChooseUs.map((item, idx) => (
+            <article
+              style={`--stagger-i: ${(idx % 3) + 1};`}
+              class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg p-6"
+            >
+              <span
+                class={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border ${item.accent}`}
+                aria-hidden="true"
+              >
+                {item.id === 'seguridad' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="m9 12 2 2 4-4" /></svg>
+                )}
+                {item.id === 'web' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+                )}
+                {item.id === 'servidores' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" /><rect width="20" height="8" x="2" y="14" rx="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg>
+                )}
+                {item.id === 'software' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                )}
+                {item.id === 'soporte' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /></svg>
+                )}
+                {item.id === 'garantia' && (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>
+                )}
+              </span>
+              <h3 class="mt-4 text-lg font-bold text-text">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-text-muted">{item.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Nuestro Equipo: Tarjetas giratorias 3D con protección anti-screenshot (sin QR/V-Card) -->
+  <section class="border-t border-border bg-bg py-20" aria-labelledby="titulo-equipo">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="scroll-stagger mx-auto max-w-2xl text-center" style="--stagger-i: 0;">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          Liderazgo &amp; Ingeniería
+        </p>
+        <h2 id="titulo-equipo" class="heading-section mt-2 text-text">
+          Nuestro <span class="text-accent-text">Equipo</span>
+        </h2>
+        <p class="mt-2 text-sm text-text-muted sm:text-base">
+          Las personas detrás de cada auditoría, infraestructura, plataforma SaaS y diseño de
+          ECUADOR-IT. Haz clic en cada tarjeta para conocer más.
+        </p>
+      </div>
+
+      <div class="mt-12">
+        <TeamFlipCards client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- Manual de Marca + Servicio Personalizado -->
+  <section class="border-t border-border bg-surface py-16">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div
+        class="card-enterprise bento-spotlight scroll-stagger flex flex-col justify-between rounded-3xl bg-bg p-7 sm:p-8"
+        style="--stagger-i: 1;"
+      >
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+            Identidad Corporativa
+          </p>
+          <h2 class="mt-2 text-2xl font-bold text-text">Manual de Marca</h2>
+          <p class="mt-3 text-sm leading-relaxed text-text-muted">
+            En ECUADOR-IT hemos diseñado el Manual de Marca para todo aquel que necesite seguir las
+            directrices de nuestra identidad y hacer uso correcto de nuestra imagen corporativa.
+          </p>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="/tecnologia/brand-book"
+            class="btn-press inline-flex items-center rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text hover:border-accent-text hover:text-accent-text"
+          >
+            Ver Brand Book
+          </a>
+          <a
+            href="/tecnologia/descargar-logo"
+            class="btn-press inline-flex items-center rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text hover:border-accent-text hover:text-accent-text"
+          >
+            Descargar Logo
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="card-enterprise bento-spotlight scroll-stagger flex flex-col justify-between rounded-3xl bg-bg p-7 sm:p-8"
+        style="--stagger-i: 2;"
+      >
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-signal">
+            Servicio Personalizado
+          </p>
+          <h2 class="mt-2 text-2xl font-bold text-text">¿Necesitas más información?</h2>
+          <p class="mt-3 text-sm leading-relaxed text-text-muted">
+            Evaluamos sus necesidades y brindamos la solución adecuada para cada situación. Nuestro
+            equipo está a disposición para preparar una propuesta adaptada a su proyecto.
+          </p>
+        </div>
+        <div class="mt-6">
+          <a
+            href="/contacto"
+            class="btn-press inline-flex items-center rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+          >
+            Solicitar Servicios
+          </a>
         </div>
       </div>
     </div>

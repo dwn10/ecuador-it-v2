@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { productsData, siteConfig, getWhatsAppHref } from '@/lib/data';
+import { productsData, siteConfig } from '@/lib/data';
 import type { ProductItem } from '@schemas/content';
 
 export function getStaticPaths() {
@@ -15,10 +15,11 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const otherProducts = productsData.filter((p) => p.slug !== product.slug);
-const whatsappHref = getWhatsAppHref(
-  `Hola ECUADOR-IT, deseo más información o una demostración de ${product.name}.`,
-);
+const currentIndex = productsData.findIndex((p) => p.slug === product.slug);
+const prevProduct =
+  productsData[(currentIndex - 1 + productsData.length) % productsData.length];
+const nextProduct = productsData[(currentIndex + 1) % productsData.length];
+const otherProducts = productsData.filter((p) => p.slug !== product.slug).slice(0, 3);
 
 const productSchema = {
   '@context': 'https://schema.org',
@@ -27,6 +28,7 @@ const productSchema = {
   applicationCategory: product.category,
   description: product.description,
   operatingSystem: 'Web, Android, iOS',
+  ...(product.liveUrl ? { url: product.liveUrl } : {}),
   creator: {
     '@type': 'Organization',
     name: siteConfig.brand.name,
@@ -41,8 +43,18 @@ const productSchema = {
   canonicalPath={`/productos/${product.slug}`}
   jsonLd={productSchema}
 >
-  <section class="border-b border-border bg-bg py-14 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <section class="relative overflow-hidden border-b border-border bg-bg py-14 sm:py-20">
+    <!-- Emblema vectorial oficial ec-it-core.svg (100% transparente, nitidez infinita en Claro y Oscuro) -->
+    <img
+      src="/images/ec-it-core.svg"
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      decoding="async"
+      class="pointer-events-none absolute -right-6 top-1/2 h-64 w-auto -translate-y-1/2 select-none object-contain opacity-15 dark:opacity-25 sm:right-4 sm:h-80 lg:right-10 lg:h-[360px]"
+    />
+
+    <div class="scroll-stagger relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" style="--stagger-i: 0;">
       <nav aria-label="Ruta de navegación" class="mb-6 flex items-center gap-2 text-xs text-text-muted">
         <a href="/" class="hover:text-text">Inicio</a>
         <span aria-hidden="true">/</span>
@@ -60,34 +72,51 @@ const productSchema = {
         </span>
       </div>
 
-      <h1 class="heading-display mt-4 text-text">{product.name}</h1>
+      <div class="mt-4 flex items-center gap-4">
+        {
+          product.logoPath && (
+            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-border bg-surface p-2.5 shadow-sm">
+              <img
+                src={product.logoPath}
+                alt={`Logo de ${product.name}`}
+                width="64"
+                height="64"
+                decoding="async"
+                class="h-full w-full object-contain"
+              />
+            </div>
+          )
+        }
+        <h1 class="heading-display text-text">{product.name}</h1>
+      </div>
       <p class="mt-2 text-lg font-semibold text-accent-text sm:text-xl">{product.tagline}</p>
       <p class="mt-4 max-w-3xl text-base leading-relaxed text-text-muted">
         {product.description}
       </p>
 
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a
-          href="/contacto"
-          class="btn-press inline-flex items-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover"
-        >
-          Solicitar Información de {product.name}
-        </a>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-press inline-flex items-center rounded-md border border-border bg-surface px-6 py-3 text-sm font-semibold text-text hover:border-accent-text hover:text-accent-text"
-        >
-          Consultar por WhatsApp
-        </a>
-      </div>
+      {
+        product.liveUrl && (
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={product.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-press inline-flex items-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+            >
+              Visitar {product.name}
+            </a>
+          </div>
+        )
+      }
     </div>
   </section>
 
   <section class="bg-surface py-16">
     <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
-      <div class="rounded-2xl border border-border bg-bg p-6 sm:p-8 lg:col-span-2">
+      <div
+        class="bento-spotlight scroll-stagger rounded-2xl border border-border bg-bg p-6 sm:p-8 lg:col-span-2"
+        style="--stagger-i: 1;"
+      >
         <h2 class="text-xl font-bold text-text">Características Principales</h2>
         <ul class="mt-5 space-y-3 text-sm text-text-muted">
           {
@@ -101,7 +130,10 @@ const productSchema = {
         </ul>
       </div>
 
-      <aside class="rounded-2xl border border-border bg-bg p-6 sm:p-8">
+      <aside
+        class="bento-spotlight scroll-stagger rounded-2xl border border-border bg-bg p-6 sm:p-8"
+        style="--stagger-i: 2;"
+      >
         <h2 class="text-lg font-bold text-text">¿Para quién está diseñado?</h2>
         <p class="mt-3 text-sm leading-relaxed text-text-muted">{product.targetAudience}</p>
         <div class="mt-6 border-t border-border pt-5">
@@ -119,17 +151,67 @@ const productSchema = {
 
   <section class="border-t border-border bg-bg py-14">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-lg font-bold text-text">Otros productos propios</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-lg font-bold text-text">Otros productos propios</h2>
+        <a href="/productos" class="text-sm font-semibold text-accent-text hover:underline">
+          Ver catálogo completo
+        </a>
+      </div>
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
         {
-          otherProducts.map((item) => (
-            <a href={`/productos/${item.slug}`} class="card-enterprise p-5">
-              <p class="text-base font-bold text-text">{item.name}</p>
-              <p class="mt-1 text-sm text-text-muted">{item.tagline}</p>
+          otherProducts.map((item, idx) => (
+            <a
+              href={`/productos/${item.slug}`}
+              style={`--stagger-i: ${idx + 1};`}
+              class="card-enterprise bento-spotlight scroll-stagger group p-5"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-mono text-[10px] uppercase tracking-wider text-signal">{item.badge}</p>
+                {item.logoPath && (
+                  <img
+                    src={item.logoPath}
+                    alt={`Logo de ${item.name}`}
+                    width="28"
+                    height="28"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-7 w-7 rounded-md object-contain transition-transform duration-200 group-hover:scale-110"
+                  />
+                )}
+              </div>
+              <p class="mt-2 text-base font-bold text-text group-hover:text-accent-text">{item.name}</p>
+              <p class="mt-1 text-xs text-text-muted">{item.tagline}</p>
             </a>
           ))
         }
       </div>
     </div>
   </section>
+
+  <!-- Pill flotante inferior centrado: Anterior / Siguiente producto (siempre accesible en móvil y PC, sin chocar con botones laterales) -->
+  <nav
+    data-no-read="true"
+    aria-label="Cambiar de producto"
+    class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-border bg-surface/90 p-1 shadow-xl backdrop-blur-xl sm:bottom-5"
+  >
+    <a
+      href={`/productos/${prevProduct.slug}`}
+      aria-label={`Producto anterior: ${prevProduct.name}`}
+      title={`Anterior: ${prevProduct.name}`}
+      class="btn-press inline-flex h-9 w-9 items-center justify-center rounded-full bg-bg text-text transition-colors hover:bg-accent hover:text-on-accent"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+    </a>
+    <span class="px-2.5 font-mono text-[11px] font-bold tracking-wider text-text">
+      0{currentIndex + 1}<span class="text-text-muted">/0{productsData.length}</span>
+    </span>
+    <a
+      href={`/productos/${nextProduct.slug}`}
+      aria-label={`Siguiente producto: ${nextProduct.name}`}
+      title={`Siguiente: ${nextProduct.name}`}
+      class="btn-press inline-flex h-9 w-9 items-center justify-center rounded-full bg-bg text-text transition-colors hover:bg-accent hover:text-on-accent"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    </a>
+  </nav>
 </BaseLayout>

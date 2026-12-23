@@ -7,6 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://www.ecuador-it.com',
   output: 'static',
+  devToolbar: {
+    enabled: false,
+  },
   adapter: vercel({
     webAnalytics: { enabled: false },
   }),

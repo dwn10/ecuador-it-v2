@@ -4,7 +4,7 @@
 - **Nombre:** ECUADOR-IT
 - **Lema:** En tecnología su mejor aliado.
 - **Dominio:** https://www.ecuador-it.com/
-- **Experiencia:** Más de 10 años protegiendo y acompañando la transformación digital de empresas, industrias e instituciones.
+- **Experiencia:** Más de 15 años protegiendo y acompañando la transformación digital de empresas, PYMES, emprendedores e instituciones.
 - **Sede:** Quito - Norte, Pichincha, Ecuador.
 - **Contacto directo:** +593 995 284 856 (Teléfono y WhatsApp) · ecuador@ecuador-it.com
 - **Equipo:** Andrés Almeida (Arquitectura, Ciberseguridad & Desarrollo), Darwin Paz (Diseño & Marketing Digital), César Andaluz (Soporte IT & Infraestructura).
@@ -45,11 +45,23 @@
 ### 3.1 BrokLite (`/productos/brok-lite`)
 Sistema web 100 % online para asesores y brókeres de seguros: gestión de clientes, pólizas, aseguradoras, alertas de renovación e historial documental desde cualquier dispositivo.
 
-### 3.2 Ecuavoley 1.0 App (`/productos/ecuavoley-app`)
-Marcador virtual 100 % gratuito desarrollado entre Ecuador y Alemania para el deporte del EcuaVoley: ajuste de puntos, nombres de equipos, control gestual de puntuación y cambio de batida.
+### 3.2 Azelion MiniSOC (`/productos/azelion-minisoc` · https://soc.ecuador-it.com/)
+Plataforma SOC gestionada 24/7 para monitoreo continuo de puertos, SSL/TLS, DNS, uptime, reputación IP, Shodan Threat Intelligence y detección activa de vulnerabilidades CVE.
 
-### 3.3 my VK (`/productos/my-vk`)
-Tarjetas de negocio digitales interactivas con enlace único y código QR: alternativa ecológica al papel con acceso instantáneo a WhatsApp, correo, redes sociales y portafolio.
+### 3.3 Propuesta Glow (`/productos/propuesta-glow` · https://propuestaglow.com/)
+Propuestas comerciales interactivas con IA, dictado por voz, Modo Compacto Express, tabla de desglose, bóveda anti-copia, firma digital y exportación PDF corporativo.
+
+### 3.4 Sortigital (`/productos/sortigital` · https://sortigital.ecuador-it.com/)
+Plataforma online de sorteos digitales profesionales con ruleta animada, captación de leads, QR de registro para eventos y envío automático de correos.
+
+### 3.5 Lyrax (`/productos/lyrax` · https://lyrax.ecuador-it.com/)
+Colección musical inteligente para catalogar vinilos, CDs y casetes con escala profesional Goldmine e ingreso asistido por voz con IA.
+
+### 3.6 myBC (`/productos/mybc` · https://mybc.bio/)
+Tarjetas de presentación digitales 100 % gratuitas y ecológicas con enlace único, código QR y calculadora de ahorro de papel y CO2.
+
+### 3.7 UmzugEstimator KI (`/productos/umzug-estimator` · https://www.umzug-estimator.app/es)
+Software B2B con IA para empresas de mudanzas, vaciados y tasadores: cubicaje automático en m³, desglose de embalaje por habitación, plan de carga 2D en PDF hasta 16 t y peritaje con Antik-Expert.
 
 ---
 
