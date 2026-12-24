@@ -1,10 +1,16 @@
 import type { APIRoute } from 'astro';
-import { Resend } from 'resend';
+import nodemailer from 'nodemailer';
 import { ContactPayloadSchema } from '@schemas/content';
 import { siteConfig } from '@/lib/data';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 
 export const prerender = false;
+
+function getEnv(key: string): string | undefined {
+  const fromMeta = (import.meta.env as Record<string, string | undefined>)[key];
+  if (fromMeta !== undefined && fromMeta !== '') return fromMeta;
+  return process.env[key];
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -63,11 +69,17 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const apiKey = import.meta.env.RESEND_API_KEY;
-  const fromEmail = import.meta.env.RESEND_FROM_EMAIL || 'ECUADOR-IT <no-reply@ecuador-it.com>';
-  const toEmail = import.meta.env.CONTACT_TO_EMAIL || siteConfig.contact.email;
+  const deliveryMode = (getEnv('EMAIL_DELIVERY_MODE') ?? 'smtp').toLowerCase();
+  const smtpHost = getEnv('SMTP_HOST');
+  const smtpPort = Number(getEnv('SMTP_PORT') ?? '587');
+  const smtpUser = getEnv('SMTP_USERNAME');
+  const smtpPass = getEnv('SMTP_PASSWORD');
+  const smtpUseTls = (getEnv('SMTP_USE_TLS') ?? 'true').toLowerCase() === 'true';
+  const fromEmail = getEnv('SMTP_FROM_EMAIL') || 'info@ecuador-it.com';
+  const fromName = getEnv('SMTP_FROM_NAME') || 'ECUADOR-IT Ciberseguridad';
+  const toEmail = getEnv('CONTACT_TO_EMAIL') || fromEmail;
 
-  if (!apiKey) {
+  if (deliveryMode !== 'smtp' || !smtpHost || !smtpUser || !smtpPass) {
     return new Response(
       JSON.stringify({
         error:
@@ -80,7 +92,20 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   try {
-    const resend = new Resend(apiKey);
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpPort === 465,
+      requireTLS: smtpUseTls && smtpPort !== 465,
+      auth: {
+        user: smtpUser,
+        pass: smtpPass,
+      },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
+    });
+
     const html = `
       <h2>Nueva consulta desde ecuador-it.com</h2>
       <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
@@ -92,20 +117,25 @@ export const POST: APIRoute = async ({ request }) => {
       <p>${escapeHtml(message).replaceAll('\n', '<br />')}</p>
     `;
 
-    const { error } = await resend.emails.send({
-      from: fromEmail,
-      to: [toEmail],
+    const text = [
+      'Nueva consulta desde ecuador-it.com',
+      `Nombre: ${name}`,
+      `Correo: ${email}`,
+      `Teléfono: ${phone || 'No proporcionado'}`,
+      `Área de interés: ${service}`,
+      '',
+      'Mensaje:',
+      message,
+    ].join('\n');
+
+    await transporter.sendMail({
+      from: `"${fromName.replaceAll('"', '')}" <${fromEmail}>`,
+      to: toEmail,
       replyTo: email,
       subject: `[ECUADOR-IT Web] ${service} — ${name}`,
+      text,
       html,
     });
-
-    if (error) {
-      return new Response(
-        JSON.stringify({ error: 'No se pudo entregar el correo en este momento. Intenta más tarde.' }),
-        { status: 502, headers: { 'Content-Type': 'application/json' } },
-      );
-    }
 
     return new Response(
       JSON.stringify({
@@ -115,8 +145,10 @@ export const POST: APIRoute = async ({ request }) => {
     );
   } catch {
     return new Response(
-      JSON.stringify({ error: 'Ocurrió un error al enviar tu consulta. Intenta nuevamente.' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } },
+      JSON.stringify({
+        error: 'No se pudo entregar el correo en este momento. Intenta nuevamente o escríbenos por WhatsApp.',
+      }),
+      { status: 502, headers: { 'Content-Type': 'application/json' } },
     );
   }
 };

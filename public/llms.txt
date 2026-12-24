@@ -28,8 +28,6 @@
 
 ## Secciones Principales
 - [Nosotros](https://www.ecuador-it.com/nosotros)
-- [Portafolio](https://www.ecuador-it.com/portafolio)
-- [Catálogo](https://www.ecuador-it.com/tecnologia/catalogo)
 - [Brand Book](https://www.ecuador-it.com/tecnologia/brand-book)
 - [Descargar Logo](https://www.ecuador-it.com/tecnologia/descargar-logo)
 - [Contacto](https://www.ecuador-it.com/contacto)
