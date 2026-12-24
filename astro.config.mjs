@@ -4,15 +4,22 @@ import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+
 export default defineConfig({
-  site: 'https://www.ecuador-it.com',
+  site: isGitHubPages ? 'https://dwn10.github.io' : 'https://www.ecuador-it.com',
+  ...(isGitHubPages ? { base: '/ecuador-it-v2' } : {}),
   output: 'static',
   devToolbar: {
     enabled: false,
   },
-  adapter: vercel({
-    webAnalytics: { enabled: false },
-  }),
+  ...(isGitHubPages
+    ? {}
+    : {
+        adapter: vercel({
+          webAnalytics: { enabled: false },
+        }),
+      }),
   integrations: [
     react(),
     sitemap({
