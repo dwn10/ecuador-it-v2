@@ -132,9 +132,10 @@ const statementText =
 
           <p
             data-typewriter={statementText}
-            aria-label={statementText}
             class="relative text-sm font-medium leading-relaxed text-text sm:text-base md:text-lg"
           >
+            <!-- Texto accesible completo para lectores de pantalla y botón Escuchar -->
+            <span class="sr-only">{statementText}</span>
             <!-- Capa fantasma invisible que reserva la altura exacta (CLS = 0) -->
             <span aria-hidden="true" class="invisible select-none">{statementText}</span>
             <!-- Texto visible animado -->
