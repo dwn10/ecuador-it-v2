@@ -397,35 +397,25 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-bg/80 px-5 py-4 sm:px-6">
-          <a
-            href="/privacidad"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-semibold text-accent-text hover:underline"
+        <div className="flex items-center justify-end gap-2 border-t border-border bg-bg/80 px-5 py-4 sm:px-6">
+          <button
+            type="button"
+            onClick={() => setPrivacyOpen(false)}
+            className="btn-press rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-text-muted hover:text-text"
           >
-            Ver documento completo ↗
-          </a>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setPrivacyOpen(false)}
-              className="btn-press rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-text-muted hover:text-text"
-            >
-              Cerrar
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setAccepted(true);
-                setFieldErrors((prev) => ({ ...prev, accepted: undefined }));
-                setPrivacyOpen(false);
-              }}
-              className="btn-press rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-on-accent hover:bg-accent-hover"
-            >
-              He leído y aceptar
-            </button>
-          </div>
+            Cerrar
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setAccepted(true);
+              setFieldErrors((prev) => ({ ...prev, accepted: undefined }));
+              setPrivacyOpen(false);
+            }}
+            className="btn-press rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-on-accent hover:bg-accent-hover"
+          >
+            He leído y aceptar
+          </button>
         </div>
       </dialog>
 
