@@ -5,7 +5,7 @@
 - Sitio oficial: https://www.ecuador-it.com/
 - Ubicación: Quito - Norte, Pichincha, Ecuador
 - Teléfono / WhatsApp: +593 995 284 856
-- Correo: ecuador@ecuador-it.com
+- Correo: info@ecuador-it.com
 - Tipo de sitio: Web corporativa informativa (sin pasarelas de pago ni suscripción a newsletter)
 - Privacidad: Arquitectura Zero-Storage alineada con LOPDP Ecuador y estándares internacionales de protección de datos
 

@@ -1,5 +1,6 @@
 ---
 import { navigationData, productsData, siteConfig, getWhatsAppHref } from '@/lib/data';
+import ObfuscatedEmail from '@components/ObfuscatedEmail.astro';
 
 const currentYear = new Date().getFullYear();
 const whatsappHref = getWhatsAppHref();
@@ -137,9 +138,10 @@ function findProduct(slug: string) {
           </p>
           <p>
             Mail:{' '}
-            <a href={`mailto:${siteConfig.contact.email}`} class="text-text hover:text-accent-text">
-              {siteConfig.contact.email}
-            </a>
+            <ObfuscatedEmail
+              email={siteConfig.contact.email}
+              class="text-text hover:text-accent-text"
+            />
           </p>
         </address>
 

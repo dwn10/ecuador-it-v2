@@ -1,0 +1,61 @@
+---
+interface Props {
+  email?: string;
+  class?: string;
+}
+
+const { email = 'info@ecuador-it.com', class: className = '' } = Astro.props;
+
+const [user = 'info', domain = 'ecuador-it.com'] = email.split('@');
+const reversedUser = [...user].reverse().join('');
+const reversedDomain = [...domain].reverse().join('');
+const reversedFull = `${reversedDomain}@${reversedUser}`;
+const distortedCopy = `${reversedDomain.replaceAll('.', '(tod)')}(ta)${reversedUser}`;
+
+// Encode reversed parts in base64 so plain email never appears in raw HTML attributes
+const encodedU = Buffer.from(reversedUser, 'utf8').toString('base64');
+const encodedD = Buffer.from(reversedDomain, 'utf8').toString('base64');
+---
+
+<button
+  type="button"
+  data-ec-mail-u={encodedU}
+  data-ec-mail-d={encodedD}
+  data-ec-mail-copy={distortedCopy}
+  aria-label="Enviar correo electrónico a ECUADOR-IT"
+  title="Haz clic para abrir tu cliente de correo"
+  class={`ec-obf-mail inline cursor-pointer bg-transparent p-0 text-left transition-colors ${className}`}
+><span dir="rtl" style="unicode-bidi: bidi-override;" class="inline-block">{reversedFull}</span></button>
+
+<script is:inline>
+  (function () {
+    if (window.__ecMailInit) return;
+    window.__ecMailInit = true;
+
+    function decodeReversed(b64) {
+      return atob(b64).split('').reverse().join('');
+    }
+
+    document.addEventListener('click', function (event) {
+      var btn = event.target && event.target.closest ? event.target.closest('.ec-obf-mail') : null;
+      if (!btn) return;
+      var u = btn.getAttribute('data-ec-mail-u');
+      var d = btn.getAttribute('data-ec-mail-d');
+      if (!u || !d) return;
+      window.location.href = 'mai' + 'lto:' + decodeReversed(u) + '@' + decodeReversed(d);
+    });
+
+    document.addEventListener('copy', function (event) {
+      var sel = window.getSelection();
+      if (!sel || !sel.anchorNode) return;
+      var node = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+      var btn = node && node.closest ? node.closest('.ec-obf-mail') : null;
+      if (!btn) return;
+      var distorted = btn.getAttribute('data-ec-mail-copy');
+      if (distorted && event.clipboardData) {
+        event.preventDefault();
+        event.clipboardData.setData('text/plain', distorted);
+      }
+    });
+  })();
+</script>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ObfuscatedEmail from '@components/ObfuscatedEmail.astro';
 import { siteConfig } from '@/lib/data';
 ---
 
@@ -27,9 +28,7 @@ import { siteConfig } from '@/lib/data';
           <strong class="text-text">{siteConfig.brand.domain}</strong>, titularidad de{' '}
           <strong class="text-text">{siteConfig.brand.name}</strong>, con sede en{' '}
           {siteConfig.contact.location}. Contacto oficial:{' '}
-          <a href={`mailto:${siteConfig.contact.email}`} class="text-accent-text hover:underline">
-            {siteConfig.contact.email}
-          </a>{' '}
+          <ObfuscatedEmail email={siteConfig.contact.email} class="text-accent-text hover:underline" />{' '}
           y teléfono {siteConfig.contact.phoneDisplay}.
         </p>
       </section>

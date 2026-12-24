@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ContactForm from '@components/ContactForm';
+import ObfuscatedEmail from '@components/ObfuscatedEmail.astro';
 import {
   siteConfig,
   servicesData,
@@ -54,9 +55,10 @@ const whatsappHref = getWhatsAppHref();
             <div>
               <dt class="font-mono text-xs uppercase tracking-wider text-text-muted">Correo</dt>
               <dd class="mt-0.5 font-semibold text-text">
-                <a href={`mailto:${siteConfig.contact.email}`} class="hover:text-accent-text">
-                  {siteConfig.contact.email}
-                </a>
+                <ObfuscatedEmail
+                  email={siteConfig.contact.email}
+                  class="hover:text-accent-text"
+                />
               </dd>
             </div>
             <div>

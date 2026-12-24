@@ -1,5 +1,5 @@
-import { useState, type SyntheticEvent } from 'react';
-import { CheckCircle2, Loader2, Send } from 'lucide-react';
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
+import { CheckCircle2, Loader2, Send, ShieldCheck, X } from 'lucide-react';
 
 interface ContactFormProps {
   serviceOptions: string[];
@@ -30,6 +30,18 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [feedback, setFeedback] = useState('');
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (privacyOpen) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [privacyOpen]);
 
   const validateFields = (): FieldErrors => {
     const errors: FieldErrors = {};
@@ -299,22 +311,123 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
           />
           <span>
             He leído y acepto la{' '}
-            <a
-              href="/privacidad"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-accent-text hover:underline"
+            <button
+              type="button"
+              onClick={(event) => {
+                event.preventDefault();
+                setPrivacyOpen(true);
+              }}
+              className="cursor-pointer font-semibold text-accent-text underline-offset-2 hover:underline"
             >
-              Política de Privacidad ↗
-            </a>{' '}
-            (se abre en una nueva pestaña sin perder sus datos) para el tratamiento seguro de esta
-            consulta.
+              Política de Privacidad
+            </button>{' '}
+            para el tratamiento seguro de esta consulta (LOPDP y estándares internacionales).
           </span>
         </label>
         {fieldErrors.accepted && (
           <p className="mt-1 text-xs text-danger">{fieldErrors.accepted}</p>
         )}
       </div>
+
+      {/* Modal nativo <dialog> de Política de Privacidad (mantiene el formulario intacto, 0 storage) */}
+      <dialog
+        ref={dialogRef}
+        onClose={() => setPrivacyOpen(false)}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) setPrivacyOpen(false);
+        }}
+        aria-labelledby="modal-privacidad-titulo"
+        className="m-auto w-[min(92vw,40rem)] max-h-[85dvh] overflow-hidden rounded-3xl border border-border bg-surface p-0 text-text shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+      >
+        <div className="flex items-center justify-between border-b border-border bg-bg/80 px-5 py-4 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 text-accent-text">
+              <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 id="modal-privacidad-titulo" className="text-sm font-bold text-text sm:text-base">
+                Política de Privacidad
+              </h3>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                LOPDP Ecuador · Arquitectura Zero-Storage
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPrivacyOpen(false)}
+            aria-label="Cerrar Política de Privacidad"
+            className="btn-press inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:border-accent-text hover:text-text"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="max-h-[56dvh] space-y-4 overflow-y-auto px-5 py-5 text-xs leading-relaxed text-text-muted sm:px-6 sm:text-sm">
+          <div>
+            <h4 className="font-bold text-text">1. Responsable del Tratamiento</h4>
+            <p className="mt-1">
+              <strong className="text-text">ECUADOR-IT</strong> (Quito - Norte, Pichincha - Ecuador)
+              trata los datos que proporcionas voluntariamente únicamente para responder tu consulta
+              técnica o comercial.
+            </p>
+          </div>
+          <div>
+            <h4 className="font-bold text-text">2. Navegación Zero-Storage</h4>
+            <p className="mt-1">
+              No instalamos cookies de rastreo ni escribimos en almacenamiento local durante tu
+              visita. Tipografías e iconos se alojan localmente sin peticiones a terceros.
+            </p>
+          </div>
+          <div>
+            <h4 className="font-bold text-text">3. Transmisión Cifrada (HTTPS + SMTP/TLS)</h4>
+            <p className="mt-1">
+              Tu nombre, correo, teléfono opcional y requerimiento se transmiten bajo cifrado HTTPS
+              y se entregan mediante nuestro servidor corporativo SMTP con TLS exclusivamente a
+              nuestro equipo. No vendemos ni cedemos datos a terceros ni enviamos newsletters.
+            </p>
+          </div>
+          <div>
+            <h4 className="font-bold text-text">4. Tus Derechos</h4>
+            <p className="mt-1">
+              Conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador y
+              estándares internacionales, puedes solicitar acceso, rectificación o eliminación de tus
+              datos en cualquier momento.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-bg/80 px-5 py-4 sm:px-6">
+          <a
+            href="/privacidad"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-accent-text hover:underline"
+          >
+            Ver documento completo ↗
+          </a>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPrivacyOpen(false)}
+              className="btn-press rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-text-muted hover:text-text"
+            >
+              Cerrar
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAccepted(true);
+                setFieldErrors((prev) => ({ ...prev, accepted: undefined }));
+                setPrivacyOpen(false);
+              }}
+              className="btn-press rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-on-accent hover:bg-accent-hover"
+            >
+              He leído y aceptar
+            </button>
+          </div>
+        </div>
+      </dialog>
 
       {status === 'error' && feedback && (
         <p role="alert" className="rounded-md border border-danger/40 bg-surface px-3.5 py-2.5 text-xs font-medium text-danger">

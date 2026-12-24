@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ObfuscatedEmail from '@components/ObfuscatedEmail.astro';
 import { siteConfig } from '@/lib/data';
 ---
 
@@ -26,9 +27,7 @@ import { siteConfig } from '@/lib/data';
           <strong class="text-text">{siteConfig.brand.name}</strong> ({siteConfig.contact.location})
           es responsable del tratamiento de los datos que usted nos proporcione voluntariamente.
           Contacto de privacidad:{' '}
-          <a href={`mailto:${siteConfig.contact.email}`} class="text-accent-text hover:underline">
-            {siteConfig.contact.email}
-          </a>
+          <ObfuscatedEmail email={siteConfig.contact.email} class="text-accent-text hover:underline" />
           .
         </p>
       </section>
@@ -56,12 +55,13 @@ import { siteConfig } from '@/lib/data';
       </section>
 
       <section class="space-y-3 text-sm leading-relaxed text-text-muted">
-        <h2 class="text-lg font-bold text-text">3. Formulario de Contacto y Correo (Resend)</h2>
+        <h2 class="text-lg font-bold text-text">3. Formulario de Contacto y Correo Seguro (SMTP/TLS)</h2>
         <p>
           Los datos ingresados en el formulario de contacto (nombre, correo, teléfono opcional y
-          mensaje) se transmiten de forma cifrada (HTTPS) y se envían mediante{' '}
-          <strong class="text-text">Resend</strong> exclusivamente para atender su solicitud. No
-          cedemos sus datos a terceros con fines comerciales ni enviamos newsletters.
+          mensaje) se transmiten de forma cifrada (HTTPS) y se envían mediante nuestro{' '}
+          <strong class="text-text">servidor de correo corporativo SMTP con cifrado TLS</strong>{' '}
+          exclusivamente para atender su solicitud. No cedemos sus datos a terceros con fines
+          comerciales ni enviamos newsletters.
         </p>
       </section>
 
@@ -79,9 +79,7 @@ import { siteConfig } from '@/lib/data';
         <p>
           De acuerdo con la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador y los estándares internacionales de privacidad, usted puede ejercer sus derechos de acceso, rectificación, eliminación,
           oposición y portabilidad escribiendo a{' '}
-          <a href={`mailto:${siteConfig.contact.email}`} class="text-accent-text hover:underline">
-            {siteConfig.contact.email}
-          </a>
+          <ObfuscatedEmail email={siteConfig.contact.email} class="text-accent-text hover:underline" />
           .
         </p>
       </section>
