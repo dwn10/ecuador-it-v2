@@ -189,6 +189,15 @@ export default function MegaMenu({ navigation, currentPath }: MegaMenuProps) {
           )}
         </div>
 
+        <a
+          href="/productos"
+          className={`rounded-md px-3 py-2 text-sm font-semibold tracking-wide transition-colors ${
+            isActive('/productos') ? 'text-accent-text' : 'text-text hover:text-accent-text'
+          }`}
+        >
+          PRODUCTOS
+        </a>
+
         {/* Desplegable TECNOLOGÍA (3 ítems depurados, puente hover sin hueco + retardo suave) */}
         <div
           className="relative"
@@ -266,10 +275,17 @@ export default function MegaMenu({ navigation, currentPath }: MegaMenuProps) {
             <a href="/" className="rounded-md px-3 py-2 text-base font-semibold text-text hover:bg-surface-elevated">
               INICIO
             </a>
-            <div className="flex items-center justify-between rounded-md px-3 py-2 hover:bg-surface-elevated">
-              <a href="/nosotros" className="text-base font-semibold text-text">NOSOTROS</a>
-              <a href="/portafolio" className="text-xs font-semibold text-accent-text">Portafolio</a>
-            </div>
+            <a href="/nosotros" className="rounded-md px-3 py-2 text-base font-semibold text-text hover:bg-surface-elevated">
+              NOSOTROS
+            </a>
+            <a
+              href="/productos"
+              className={`rounded-md px-3 py-2 text-base font-semibold hover:bg-surface-elevated ${
+                isActive('/productos') ? 'text-accent-text' : 'text-text'
+              }`}
+            >
+              PRODUCTOS
+            </a>
             <div className="rounded-lg border border-border bg-bg p-3">
               <p className="mb-2 font-mono text-xs uppercase tracking-widest text-accent-text">
                 Servicios

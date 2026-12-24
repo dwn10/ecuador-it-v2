@@ -3,7 +3,8 @@
     { "label": "INICIO", "href": "/" },
     { "label": "NOSOTROS", "href": "/nosotros" },
     { "label": "SERVICIOS", "href": "/servicios" },
-    { "label": "TECNOLOGÍA", "href": "/tecnologia/catalogo" },
+    { "label": "PRODUCTOS", "href": "/productos" },
+    { "label": "TECNOLOGÍA", "href": "/tecnologia/brand-book" },
     { "label": "CONTACTO", "href": "/contacto" }
   ],
   "megaMenuServices": [
@@ -56,12 +57,6 @@
       "href": "/tecnologia/brand-book",
       "description": "Guía de identidad visual y lineamientos de marca",
       "icon": "book"
-    },
-    {
-      "label": "Catálogo",
-      "href": "/tecnologia/catalogo",
-      "description": "Resumen integral de soluciones y servicios TI",
-      "icon": "layers"
     },
     {
       "label": "Descargar Logo",
