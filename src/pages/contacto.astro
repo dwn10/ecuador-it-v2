@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ContactForm from '@components/ContactForm';
 import ObfuscatedEmail from '@components/ObfuscatedEmail.astro';
+import QuitoSignalMap from '@components/QuitoSignalMap';
 import {
   siteConfig,
   servicesData,
@@ -21,16 +22,40 @@ const whatsappHref = getWhatsAppHref();
   description="Contáctenos en Quito, Ecuador para asesoría en seguridad informática, servidores, desarrollo de software o diseño web."
   canonicalPath="/contacto"
 >
-  <section class="border-b border-border bg-bg py-14 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
-        Contacto Directo
-      </p>
-      <h1 class="heading-display mt-3 max-w-3xl text-text">Hablemos sobre su proyecto</h1>
-      <p class="mt-4 max-w-2xl text-base text-text-muted sm:text-lg">
-        Envíenos su consulta mediante nuestro formulario protegido o comuníquese directamente por
-        teléfono o WhatsApp con nuestro equipo en Quito.
-      </p>
+  <section class="relative overflow-hidden border-b border-border bg-bg py-14 sm:py-20">
+    <!-- Red de señales animada desde Quito hacia Ecuador, LATAM y Europa (Canvas 2D, 60 FPS) -->
+    <QuitoSignalMap client:idle />
+
+    <!-- Velo sutil en el lado izquierdo para legibilidad perfecta del texto en PC y móvil -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-bg via-bg/85 to-transparent sm:via-bg/65"
+    />
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          Contacto Directo · Quito, Ecuador &amp; LATAM
+        </p>
+        <h1 class="heading-display mt-3 text-text">
+          Hablemos sobre su <span class="text-accent-text">proyecto</span>
+        </h1>
+        <p class="mt-4 text-base text-text-muted sm:text-lg">
+          Envíenos su consulta mediante nuestro formulario protegido o comuníquese directamente por
+          teléfono o WhatsApp con nuestro equipo en Quito. Atendemos de forma remota y presencial en
+          Ecuador, LATAM y más allá.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/85 px-3 py-1 text-text backdrop-blur-md">
+            <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+            Canal Cifrado HTTPS + TLS
+          </span>
+          <span class="rounded-full border border-border bg-surface/85 px-3 py-1 text-text-muted backdrop-blur-md">
+            Quito · Remoto &amp; Presencial
+          </span>
+        </div>
+      </div>
     </div>
   </section>
 
