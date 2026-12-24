@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Square } from 'lucide-react';
 
 interface ReadAloudButtonProps {
@@ -16,6 +16,8 @@ function extractCleanSpeechText(selector: string): string {
     'svg',
     'i',
     'img',
+    'video',
+    'canvas',
     'button',
     'input',
     'nav',
@@ -31,7 +33,17 @@ function extractCleanSpeechText(selector: string): string {
 
   clone.querySelectorAll(noisySelectors.join(',')).forEach((el) => el.remove());
 
-  const rawText = clone.innerText || clone.textContent || '';
+  // Add natural pauses after block elements (detached nodes don't compute innerText layout reliably on mobile)
+  clone.querySelectorAll('h1, h2, h3, h4, h5, p, li, blockquote, dt, dd').forEach((el) => {
+    const txt = el.textContent?.trim();
+    if (txt && !/[.!?:;]$/.test(txt)) {
+      el.append('. ');
+    } else {
+      el.append(' ');
+    }
+  });
+
+  const rawText = clone.textContent || '';
   return rawText
     .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '')
     .replace(/https?:\/\/\S+/g, 'enlace')
@@ -44,13 +56,56 @@ function extractCleanSpeechText(selector: string): string {
     .trim();
 }
 
-function pickSpanishVoice(): SpeechSynthesisVoice | null {
-  const voices = window.speechSynthesis.getVoices();
+/**
+ * Splits long text into ~200-char sentence chunks.
+ * Essential for Android Chrome and iOS Safari, which silently abort utterances > 250-4000 chars.
+ */
+function splitIntoChunks(text: string, maxLen = 200): string[] {
+  const sentences = text.match(/[^.!?]+[.!?]*/g) ?? [text];
+  const chunks: string[] = [];
+  let current = '';
+
+  for (const raw of sentences) {
+    const sentence = raw.trim();
+    if (!sentence) continue;
+
+    if (current.length + sentence.length + 1 <= maxLen) {
+      current = current ? `${current} ${sentence}` : sentence;
+    } else {
+      if (current) chunks.push(current);
+      if (sentence.length <= maxLen) {
+        current = sentence;
+      } else {
+        // Hard-wrap very long sentences on word boundaries
+        const words = sentence.split(/\s+/);
+        let part = '';
+        for (const word of words) {
+          if (part.length + word.length + 1 <= maxLen) {
+            part = part ? `${part} ${word}` : word;
+          } else {
+            if (part) chunks.push(part);
+            part = word;
+          }
+        }
+        current = part;
+      }
+    }
+  }
+
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+function pickSpanishVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
   const spanish = voices.filter((v) => v.lang.toLowerCase().startsWith('es'));
   if (spanish.length === 0) return null;
 
-  const preferred = spanish.find((v) => /natural|neural|google|microsoft|helena|jorge/i.test(v.name));
-  return preferred ?? spanish[0];
+  const preferred =
+    spanish.find((v) => /natural|neural|google|microsoft|paulina|monica|helena|jorge/i.test(v.name)) ??
+    spanish.find((v) => /es[-_](ec|419|us|mx|es)/i.test(v.lang)) ??
+    spanish[0];
+
+  return preferred;
 }
 
 export default function ReadAloudButton({
@@ -59,65 +114,149 @@ export default function ReadAloudButton({
   const [state, setState] = useState<SpeechState>('idle');
   const [supported, setSupported] = useState(true);
 
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const chunksRef = useRef<string[]>([]);
+  const chunkIndexRef = useRef<number>(0);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const activeRunIdRef = useRef<number>(0);
+
   useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    if (
+      typeof window === 'undefined' ||
+      !('speechSynthesis' in window) ||
+      typeof SpeechSynthesisUtterance === 'undefined'
+    ) {
       setSupported(false);
       return;
     }
 
+    const loadVoices = () => {
+      voicesRef.current = window.speechSynthesis.getVoices();
+    };
+    loadVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
+
+    const stopOnHide = () => {
+      if (document.hidden) {
+        activeRunIdRef.current += 1;
+        window.speechSynthesis.cancel();
+        utteranceRef.current = null;
+        setState('idle');
+      }
+    };
+
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        activeRunIdRef.current += 1;
         window.speechSynthesis.cancel();
+        utteranceRef.current = null;
         setState('idle');
       }
     };
 
     window.addEventListener('keydown', handleEscape);
+    document.addEventListener('visibilitychange', stopOnHide);
+
     return () => {
+      activeRunIdRef.current += 1;
+      window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
       window.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('visibilitychange', stopOnHide);
       window.speechSynthesis.cancel();
+      utteranceRef.current = null;
     };
   }, []);
 
-  const handleTogglePlay = () => {
-    if (!supported) return;
+  const speakChunk = (index: number, runId: number) => {
+    if (runId !== activeRunIdRef.current) return;
 
-    if (state === 'speaking') {
-      window.speechSynthesis.pause();
-      setState('paused');
+    const chunks = chunksRef.current;
+    if (index >= chunks.length) {
+      utteranceRef.current = null;
+      chunkIndexRef.current = 0;
+      setState('idle');
       return;
     }
 
-    if (state === 'paused') {
-      window.speechSynthesis.resume();
-      setState('speaking');
-      return;
+    chunkIndexRef.current = index;
+    const utterance = new SpeechSynthesisUtterance(chunks[index]);
+    const availableVoices =
+      voicesRef.current.length > 0 ? voicesRef.current : window.speechSynthesis.getVoices();
+    const voice = pickSpanishVoice(availableVoices);
+
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    } else {
+      utterance.lang = 'es-ES';
     }
-
-    const cleanText = extractCleanSpeechText(targetSelector);
-    if (!cleanText) return;
-
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.lang = 'es-EC';
     utterance.rate = 1.0;
 
-    const voice = pickSpanishVoice();
-    if (voice) utterance.voice = voice;
+    // Keep strong reference to prevent mobile GC from dropping onend callbacks
+    utteranceRef.current = utterance;
 
-    utterance.onstart = () => setState('speaking');
-    utterance.onend = () => setState('idle');
-    utterance.onerror = () => {
-      window.speechSynthesis.cancel();
+    utterance.onstart = () => {
+      if (runId === activeRunIdRef.current) setState('speaking');
+    };
+
+    utterance.onend = () => {
+      if (runId !== activeRunIdRef.current) return;
+      speakChunk(index + 1, runId);
+    };
+
+    utterance.onerror = (event) => {
+      if (runId !== activeRunIdRef.current) return;
+      // Ignore intentional cancel/interrupted errors
+      if (event.error === 'canceled' || event.error === 'interrupted') return;
+      utteranceRef.current = null;
       setState('idle');
     };
 
     window.speechSynthesis.speak(utterance);
   };
 
+  const handleTogglePlay = () => {
+    if (!supported) return;
+
+    // Custom chunk-based pause/resume (works reliably on Android Chrome & iOS Safari)
+    if (state === 'speaking') {
+      activeRunIdRef.current += 1;
+      window.speechSynthesis.cancel();
+      utteranceRef.current = null;
+      setState('paused');
+      return;
+    }
+
+    if (state === 'paused' && chunksRef.current.length > 0) {
+      const runId = ++activeRunIdRef.current;
+      setState('speaking');
+      speakChunk(chunkIndexRef.current, runId);
+      return;
+    }
+
+    const cleanText = extractCleanSpeechText(targetSelector);
+    if (!cleanText) return;
+
+    chunksRef.current = splitIntoChunks(cleanText, 200);
+    chunkIndexRef.current = 0;
+    const runId = ++activeRunIdRef.current;
+
+    // Avoid calling cancel() when idle — on Android/iOS it can cancel the immediately following speak()
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+    }
+
+    setState('speaking');
+    speakChunk(0, runId);
+  };
+
   const handleStop = () => {
     if (!supported) return;
+    activeRunIdRef.current += 1;
     window.speechSynthesis.cancel();
+    utteranceRef.current = null;
+    chunksRef.current = [];
+    chunkIndexRef.current = 0;
     setState('idle');
   };
 
