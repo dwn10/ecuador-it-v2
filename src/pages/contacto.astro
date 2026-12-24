@@ -4,13 +4,11 @@ import ContactForm from '@components/ContactForm';
 import {
   siteConfig,
   servicesData,
-  productsData,
   getWhatsAppHref,
 } from '@/lib/data';
 
 const serviceOptions = [
   ...servicesData.map((s) => s.title),
-  ...productsData.map((p) => `Producto: ${p.name}`),
   'Consulta general',
 ];
 

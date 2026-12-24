@@ -149,18 +149,40 @@ export const PortfolioItemSchema = z.object({
 
 export const PortfolioDataSchema = z.array(PortfolioItemSchema).min(1);
 
+const NO_CONTROL_CHARS = /^[^\r\n\u0000-\u001F\u007F]*$/;
+
 export const ContactPayloadSchema = z.object({
-  name: z.string().trim().min(2, 'Ingrese su nombre').max(80, 'Máximo 80 caracteres'),
-  email: z.string().trim().email('Correo electrónico inválido').max(100, 'Máximo 100 caracteres'),
+  name: z
+    .string()
+    .trim()
+    .min(2, 'Ingrese su nombre completo (mínimo 2 caracteres).')
+    .max(80, 'Máximo 80 caracteres.')
+    .regex(NO_CONTROL_CHARS, 'El nombre contiene caracteres no permitidos.'),
+  email: z
+    .string()
+    .trim()
+    .email('Ingrese un correo electrónico válido.')
+    .max(100, 'Máximo 100 caracteres.')
+    .regex(NO_CONTROL_CHARS, 'Correo electrónico inválido.'),
   phone: z
     .string()
     .trim()
-    .max(20, 'Máximo 20 caracteres')
-    .regex(/^[+\d\s()-]*$/, 'Teléfono inválido')
+    .max(20, 'Máximo 20 caracteres.')
+    .regex(/^[+\d\s()-]*$/, 'Use solo números, espacios y símbolos + ( ) -.')
     .optional()
     .default(''),
-  service: z.string().trim().max(80).optional().default('Consulta general'),
-  message: z.string().trim().min(10, 'Describa brevemente su consulta').max(1500, 'Máximo 1500 caracteres'),
+  service: z
+    .string()
+    .trim()
+    .max(80, 'Área de interés inválida.')
+    .regex(NO_CONTROL_CHARS, 'Área de interés inválida.')
+    .optional()
+    .default('Consulta general'),
+  message: z
+    .string()
+    .trim()
+    .min(10, 'Describa brevemente su consulta (mínimo 10 caracteres).')
+    .max(5000, 'Máximo 5000 caracteres.'),
   website: z.string().max(120).optional().default(''),
 });
 

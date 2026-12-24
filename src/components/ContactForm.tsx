@@ -7,6 +7,18 @@ interface ContactFormProps {
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
+interface FieldErrors {
+  name?: string;
+  email?: string;
+  phone?: string;
+  message?: string;
+  accepted?: string;
+}
+
+const MAX_MESSAGE_LENGTH = 5000;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_REGEX = /^[+\d\s()-]*$/;
+
 export default function ContactForm({ serviceOptions }: ContactFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -15,12 +27,49 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState('');
   const [accepted, setAccepted] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [feedback, setFeedback] = useState('');
 
+  const validateFields = (): FieldErrors => {
+    const errors: FieldErrors = {};
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedMessage = message.trim();
+
+    if (trimmedName.length < 2 || trimmedName.length > 80) {
+      errors.name = 'Ingrese su nombre completo (entre 2 y 80 caracteres).';
+    }
+    if (!EMAIL_REGEX.test(trimmedEmail) || trimmedEmail.length > 100) {
+      errors.email = 'Ingrese un correo electrónico válido.';
+    }
+    if (trimmedPhone.length > 20 || !PHONE_REGEX.test(trimmedPhone)) {
+      errors.phone = 'Use solo números, espacios y símbolos + ( ) - (máximo 20 caracteres).';
+    }
+    if (trimmedMessage.length < 10) {
+      errors.message = 'Describa brevemente su requerimiento (mínimo 10 caracteres).';
+    } else if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
+      errors.message = `El detalle no puede superar los ${MAX_MESSAGE_LENGTH} caracteres.`;
+    }
+    if (!accepted) {
+      errors.accepted = 'Debe aceptar la Política de Privacidad para enviar la consulta.';
+    }
+
+    return errors;
+  };
+
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!accepted || status === 'submitting') return;
+    if (status === 'submitting') return;
+
+    const errors = validateFields();
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      setStatus('error');
+      setFeedback('Por favor revise los campos marcados antes de enviar.');
+      return;
+    }
 
     setStatus('submitting');
     setFeedback('');
@@ -29,7 +78,14 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, phone, service, message, website }),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          service: serviceOptions.includes(service) ? service : 'Consulta general',
+          message: message.trim(),
+          website,
+        }),
       });
 
       const data = (await response.json()) as { message?: string; error?: string };
@@ -47,6 +103,7 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
       setPhone('');
       setMessage('');
       setAccepted(false);
+      setFieldErrors({});
     } catch {
       setStatus('error');
       setFeedback('Error de conexión. También puede escribirnos directamente por WhatsApp.');
@@ -104,11 +161,21 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
             required
             minLength={2}
             maxLength={80}
+            autoComplete="name"
+            aria-invalid={Boolean(fieldErrors.name)}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
+            }}
             placeholder="Ej. María Fernanda López"
-            className="mt-2 w-full rounded-md border border-border-input bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent-text focus:outline-none"
+            className={`mt-2 w-full rounded-md border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent-text focus:outline-none ${
+              fieldErrors.name ? 'border-danger' : 'border-border-input'
+            }`}
           />
+          {fieldErrors.name && (
+            <p className="mt-1 text-xs text-danger">{fieldErrors.name}</p>
+          )}
         </div>
 
         <div>
@@ -120,11 +187,21 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
             type="email"
             required
             maxLength={100}
+            autoComplete="email"
+            aria-invalid={Boolean(fieldErrors.email)}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
+            }}
             placeholder="nombre@empresa.com"
-            className="mt-2 w-full rounded-md border border-border-input bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent-text focus:outline-none"
+            className={`mt-2 w-full rounded-md border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent-text focus:outline-none ${
+              fieldErrors.email ? 'border-danger' : 'border-border-input'
+            }`}
           />
+          {fieldErrors.email && (
+            <p className="mt-1 text-xs text-danger">{fieldErrors.email}</p>
+          )}
         </div>
       </div>
 
@@ -137,11 +214,21 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
             id="contact-phone"
             type="tel"
             maxLength={20}
+            autoComplete="tel"
+            aria-invalid={Boolean(fieldErrors.phone)}
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: undefined }));
+            }}
             placeholder="+593 999 000 000"
-            className="mt-2 w-full rounded-md border border-border-input bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent-text focus:outline-none"
+            className={`mt-2 w-full rounded-md border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent-text focus:outline-none ${
+              fieldErrors.phone ? 'border-danger' : 'border-border-input'
+            }`}
           />
+          {fieldErrors.phone && (
+            <p className="mt-1 text-xs text-danger">{fieldErrors.phone}</p>
+          )}
         </div>
 
         <div>
@@ -164,38 +251,70 @@ export default function ContactForm({ serviceOptions }: ContactFormProps) {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-text-muted">
-          Detalle de su requerimiento *
-        </label>
+        <div className="flex items-center justify-between gap-2">
+          <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-text-muted">
+            Detalle de su requerimiento *
+          </label>
+          <span
+            className={`font-mono text-[11px] ${
+              message.length >= MAX_MESSAGE_LENGTH ? 'font-semibold text-danger' : 'text-text-muted'
+            }`}
+          >
+            {message.length} / {MAX_MESSAGE_LENGTH}
+          </span>
+        </div>
         <textarea
           id="contact-message"
           required
           minLength={10}
-          maxLength={1500}
+          maxLength={MAX_MESSAGE_LENGTH}
           rows={5}
+          aria-invalid={Boolean(fieldErrors.message)}
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            if (fieldErrors.message) setFieldErrors((prev) => ({ ...prev, message: undefined }));
+          }}
           placeholder="Cuéntenos brevemente sobre su infraestructura, auditoría o proyecto..."
-          className="mt-2 w-full rounded-md border border-border-input bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent-text focus:outline-none"
+          className={`mt-2 w-full rounded-md border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent-text focus:outline-none ${
+            fieldErrors.message ? 'border-danger' : 'border-border-input'
+          }`}
         />
+        {fieldErrors.message && (
+          <p className="mt-1 text-xs text-danger">{fieldErrors.message}</p>
+        )}
       </div>
 
-      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-text-muted">
-        <input
-          type="checkbox"
-          required
-          checked={accepted}
-          onChange={(e) => setAccepted(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-border-input accent-accent"
-        />
-        <span>
-          He leído y acepto la{' '}
-          <a href="/privacidad" className="font-semibold text-accent-text hover:underline">
-            Política de Privacidad
-          </a>{' '}
-          para el tratamiento seguro de esta consulta (LOPDP y estándares internacionales).
-        </span>
-      </label>
+      <div>
+        <label className="flex items-start gap-2.5 text-xs leading-relaxed text-text-muted">
+          <input
+            type="checkbox"
+            required
+            checked={accepted}
+            onChange={(e) => {
+              setAccepted(e.target.checked);
+              if (fieldErrors.accepted) setFieldErrors((prev) => ({ ...prev, accepted: undefined }));
+            }}
+            className="mt-0.5 h-4 w-4 rounded border-border-input accent-accent"
+          />
+          <span>
+            He leído y acepto la{' '}
+            <a
+              href="/privacidad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-accent-text hover:underline"
+            >
+              Política de Privacidad ↗
+            </a>{' '}
+            (se abre en una nueva pestaña sin perder sus datos) para el tratamiento seguro de esta
+            consulta.
+          </span>
+        </label>
+        {fieldErrors.accepted && (
+          <p className="mt-1 text-xs text-danger">{fieldErrors.accepted}</p>
+        )}
+      </div>
 
       {status === 'error' && feedback && (
         <p role="alert" className="rounded-md border border-danger/40 bg-surface px-3.5 py-2.5 text-xs font-medium text-danger">

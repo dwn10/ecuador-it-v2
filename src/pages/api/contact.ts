@@ -1,10 +1,31 @@
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
 import { ContactPayloadSchema } from '@schemas/content';
-import { siteConfig } from '@/lib/data';
+import { servicesData, siteConfig } from '@/lib/data';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 
 export const prerender = false;
+
+const ALLOWED_SERVICES = new Set([
+  ...servicesData.map((s) => s.title),
+  'Consulta general',
+]);
+
+const ALLOWED_ORIGINS = new Set([
+  'https://www.ecuador-it.com',
+  'https://ecuador-it.com',
+  'https://dwn10.github.io',
+]);
+
+function isAllowedOrigin(origin: string | null): boolean {
+  if (!origin) return true;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
+
+function sanitizeHeaderValue(value: string): string {
+  return value.replace(/[\r\n\u0000-\u001F\u007F]+/g, ' ').trim();
+}
 
 function getEnv(key: string): string | undefined {
   const fromMeta = (import.meta.env as Record<string, string | undefined>)[key];
@@ -22,6 +43,21 @@ function escapeHtml(value: string): string {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  if (!isAllowedOrigin(request.headers.get('origin'))) {
+    return new Response(JSON.stringify({ error: 'Origen no autorizado.' }), {
+      status: 403,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  const contentLength = Number(request.headers.get('content-length') ?? '0');
+  if (contentLength > 16_384) {
+    return new Response(JSON.stringify({ error: 'La solicitud excede el tamaño permitido.' }), {
+      status: 413,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
   const ip = getClientIp(request);
   const limit = checkRateLimit(`contact:${ip}`, 5, 15 * 60 * 1000);
 
@@ -60,6 +96,9 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const { name, email, phone, service, message, website } = parsed.data;
+  const safeService = ALLOWED_SERVICES.has(service) ? service : 'Consulta general';
+  const safeName = sanitizeHeaderValue(name);
+  const safeEmail = sanitizeHeaderValue(email);
 
   // Honeypot anti-spam silencioso: responde 200 OK sin enviar correo
   if (website.trim().length > 0) {
@@ -108,10 +147,10 @@ export const POST: APIRoute = async ({ request }) => {
 
     const html = `
       <h2>Nueva consulta desde ecuador-it.com</h2>
-      <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
-      <p><strong>Correo:</strong> ${escapeHtml(email)}</p>
+      <p><strong>Nombre:</strong> ${escapeHtml(safeName)}</p>
+      <p><strong>Correo:</strong> ${escapeHtml(safeEmail)}</p>
       <p><strong>Teléfono:</strong> ${escapeHtml(phone || 'No proporcionado')}</p>
-      <p><strong>Área de interés:</strong> ${escapeHtml(service)}</p>
+      <p><strong>Área de interés:</strong> ${escapeHtml(safeService)}</p>
       <hr />
       <p><strong>Mensaje:</strong></p>
       <p>${escapeHtml(message).replaceAll('\n', '<br />')}</p>
@@ -119,20 +158,20 @@ export const POST: APIRoute = async ({ request }) => {
 
     const text = [
       'Nueva consulta desde ecuador-it.com',
-      `Nombre: ${name}`,
-      `Correo: ${email}`,
+      `Nombre: ${safeName}`,
+      `Correo: ${safeEmail}`,
       `Teléfono: ${phone || 'No proporcionado'}`,
-      `Área de interés: ${service}`,
+      `Área de interés: ${safeService}`,
       '',
       'Mensaje:',
       message,
     ].join('\n');
 
     await transporter.sendMail({
-      from: `"${fromName.replaceAll('"', '')}" <${fromEmail}>`,
-      to: toEmail,
-      replyTo: email,
-      subject: `[ECUADOR-IT Web] ${service} — ${name}`,
+      from: `"${sanitizeHeaderValue(fromName).replaceAll('"', '')}" <${sanitizeHeaderValue(fromEmail)}>`,
+      to: sanitizeHeaderValue(toEmail),
+      replyTo: safeEmail,
+      subject: `[ECUADOR-IT Web] ${sanitizeHeaderValue(safeService)} — ${safeName}`,
       text,
       html,
     });
