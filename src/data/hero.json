@@ -24,9 +24,9 @@
     },
     {
       "id": "servidores",
-      "eyebrow": "ASESORÍA TÉCNICA · GNU/LINUX & WINDOWS",
+      "eyebrow": "INFRAESTRUCTURA CRÍTICA",
       "title": "Soporte a Servidores GNU/Linux y Windows",
-      "description": "Asesoría técnica para servidores en plataformas GNU/Linux y Windows: garantizamos máxima disponibilidad, rendimiento y blindaje de seguridad en su infraestructura corporativa.",
+      "description": "Asesoría técnica especializada para plataformas corporativas: máxima disponibilidad, rendimiento y blindaje continuo sin interrupciones.",
       "ctaLabel": "Ver Soporte a Servidores",
       "ctaHref": "/servicios/soporte-a-servidores",
       "secondaryCtaLabel": "Hablar con un Especialista",
