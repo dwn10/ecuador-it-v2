@@ -18,6 +18,7 @@ function extractCleanSpeechText(selector: string): string {
     'img',
     'video',
     'canvas',
+    'dialog',
     'button',
     'input',
     'nav',
