@@ -111,16 +111,25 @@ function polarPosition(index: number, total: number, offsetDeg = 0) {
     }
   </div>
 
-  <!-- Núcleo central ECUADOR-IT -->
-  <div class="pointer-events-none absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent/45 bg-surface/95 p-3 shadow-[0_0_40px_rgba(21,101,216,0.28)] backdrop-blur-xl sm:h-24 sm:w-24">
+  <!-- Núcleo central ECUADOR-IT (logo oficial dual Dark/Light) -->
+  <div class="pointer-events-none absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent/45 bg-surface/95 p-3 shadow-[0_0_40px_rgba(21,101,216,0.28)] backdrop-blur-xl sm:h-28 sm:w-28 sm:p-3.5">
     <img
-      src="/images/ec-it-core.svg"
-      alt="Núcleo ECUADOR-IT"
-      width="72"
-      height="72"
+      src="/images/logos/Logo-footer.png"
+      alt="ECUADOR-IT"
+      width="195"
+      height="112"
       loading="eager"
       decoding="async"
-      class="h-full w-full object-contain"
+      class="hidden h-full w-full object-contain dark:block"
+    />
+    <img
+      src="/images/logos/Logo-footer-light.png"
+      alt="ECUADOR-IT"
+      width="195"
+      height="112"
+      loading="eager"
+      decoding="async"
+      class="block h-full w-full object-contain dark:hidden"
     />
   </div>
 </div>
