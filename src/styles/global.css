@@ -345,6 +345,39 @@
   display: none;
 }
 
+/* --- Órbita Interactiva del Ecosistema (EcosystemOrbit, GPU-only 60 FPS) --- */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-ring-cw {
+  animation: orbit-spin 34s linear infinite;
+}
+
+.orbit-ring-ccw {
+  animation: orbit-spin 48s linear infinite reverse;
+}
+
+.orbit-counter-cw {
+  animation: orbit-spin 34s linear infinite reverse;
+}
+
+.orbit-counter-ccw {
+  animation: orbit-spin 48s linear infinite;
+}
+
+.orbit-stage:hover .orbit-ring-cw,
+.orbit-stage:hover .orbit-ring-ccw,
+.orbit-stage:hover .orbit-counter-cw,
+.orbit-stage:hover .orbit-counter-ccw {
+  animation-play-state: paused;
+}
+
 /* --- Accesibilidad obligatoria (prefers-reduced-motion) --- */
 @media (prefers-reduced-motion: reduce) {
   .scroll-stagger {
