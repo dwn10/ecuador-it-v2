@@ -257,27 +257,12 @@ export default function TeamFlipCards() {
                       ))}
                     </div>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-                      {member.linkedinUrl && (
-                        <a
-                          href={member.linkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(event) => event.stopPropagation()}
-                          aria-label={`Perfil de LinkedIn de ${member.name}`}
-                          className="btn-press inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-on-accent shadow-sm transition-colors hover:bg-accent-hover"
-                        >
-                          <LinkedInIcon className="h-3.5 w-3.5" />
-                          LinkedIn
-                        </a>
-                      )}
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest ${member.iconBoxClass}`}
-                      >
-                        <RotateCw className="h-3 w-3" aria-hidden="true" />
-                        Girar tarjeta
-                      </span>
-                    </div>
+                    <span
+                      className={`mt-6 inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest ${member.iconBoxClass}`}
+                    >
+                      <RotateCw className="h-3 w-3" aria-hidden="true" />
+                      Girar tarjeta
+                    </span>
                   </div>
                 </div>
               </div>
