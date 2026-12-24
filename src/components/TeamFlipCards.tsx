@@ -1,6 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Code2, Headset, RotateCw, Shield } from 'lucide-react';
 
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
+
 interface TeamMember {
   id: string;
   initials: string;
@@ -17,6 +30,7 @@ interface TeamMember {
   iconBoxClass: string;
   icon: 'shield' | 'code' | 'headset';
   image?: string;
+  linkedinUrl?: string;
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -24,7 +38,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: 'andres',
     initials: 'AA',
     name: 'Andrés Almeida',
-    role: 'CEO',
+    role: 'CEH',
     specialty: 'Seguridad IT & Desarrollo de Software',
     bio: 'Especialista en seguridad de la información, auditoría ISO-27001, pruebas de penetración y arquitectura de plataformas tecnológicas seguras para empresas e instituciones.',
     tags: ['Ethical Hacking', 'ISO-27001', 'Arquitectura'],
@@ -36,6 +50,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     iconBoxClass: 'border-amber-400/40 text-amber-600 dark:text-amber-400',
     icon: 'shield',
     image: '/images/team/andres-almeida.webp',
+    linkedinUrl: 'https://www.linkedin.com/in/jaime-andr%C3%A9s-almeida-baja%C3%B1a-96642238/',
   },
   {
     id: 'darwin',
@@ -53,6 +68,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     iconBoxClass: 'border-accent/40 text-accent-text',
     icon: 'code',
     image: '/images/team/darwin-paz.webp',
+    linkedinUrl: 'https://www.linkedin.com/in/d-paz-6b24a6435/',
   },
   {
     id: 'cesar',
@@ -138,9 +154,16 @@ export default function TeamFlipCards() {
           const isFlipped = Boolean(flipped[member.id]);
           return (
             <div key={member.id} className="mx-auto w-full max-w-[340px]">
-              <button
-                type="button"
+              <div
+                role="button"
+                tabIndex={0}
                 onClick={() => toggleFlip(member.id)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    toggleFlip(member.id);
+                  }
+                }}
                 aria-pressed={isFlipped}
                 aria-label={`${member.name}, ${member.role}. Pulsa para girar la tarjeta y ver su perfil.`}
                 className="perspective-1000 group relative block h-[430px] w-full cursor-pointer text-left focus-visible:outline-none sm:h-[450px]"
@@ -234,19 +257,48 @@ export default function TeamFlipCards() {
                       ))}
                     </div>
 
-                    <span
-                      className={`mt-6 inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest ${member.iconBoxClass}`}
-                    >
-                      <RotateCw className="h-3 w-3" aria-hidden="true" />
-                      Girar tarjeta
-                    </span>
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                      {member.linkedinUrl && (
+                        <a
+                          href={member.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(event) => event.stopPropagation()}
+                          aria-label={`Perfil de LinkedIn de ${member.name}`}
+                          className="btn-press inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-on-accent shadow-sm transition-colors hover:bg-accent-hover"
+                        >
+                          <LinkedInIcon className="h-3.5 w-3.5" />
+                          LinkedIn
+                        </a>
+                      )}
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest ${member.iconBoxClass}`}
+                      >
+                        <RotateCw className="h-3 w-3" aria-hidden="true" />
+                        Girar tarjeta
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </button>
+              </div>
 
-              <p className="mt-3 text-center font-mono text-[10px] font-semibold uppercase tracking-widest text-text-muted">
-                Toca o haz clic para girar
-              </p>
+              <div className="mt-3 flex items-center justify-center gap-3">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-text-muted">
+                  Toca o haz clic para girar
+                </p>
+                {member.linkedinUrl && (
+                  <a
+                    href={member.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Abrir LinkedIn de ${member.name}`}
+                    className="btn-press inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-text transition-colors hover:border-accent-text hover:text-accent-text"
+                  >
+                    <LinkedInIcon className="h-3 w-3" />
+                    LinkedIn
+                  </a>
+                )}
+              </div>
             </div>
           );
         })}
