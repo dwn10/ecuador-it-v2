@@ -1,90 +1,86 @@
-# 📐 Blueprint Oficial — `ecuador-it-v2` (Rediseño Moderno estilo Palo Alto Networks)
+# 📐 Blueprint Oficial — `ecuador-it-v2` (`https://www.ecuador-it.com/`)
 
-## 1. Stack Tecnológico Confirmado (Opción A)
-- **Framework:** **Astro** + **Tailwind CSS** + islas interactivas de **React** (TypeScript).
-- **Editabilidad:** Contenido 100 % desacoplado en archivos JSON editables (`src/data/site.json`, `navigation.json`, `hero.json`, `services.json`, `products.json`, `portfolio.json`) para que diseñadores web y desarrolladores puedan actualizar textos, servicios, productos, enlaces e imágenes sin tocar la lógica.
-- **Correo & Contacto:** Envío de formularios mediante **Resend** (`/api/contact` con Zod, Honeypot y Rate Limit). Web 100 % informativa/corporativa (sin pasarelas ni iconos de pago).
-- **Despliegue:** Compatible 1-clic con **Vercel** (y también listo para **Cloudflare Pages** si se requiere hosting comercial gratuito).
-- **Cumplimiento & Seguridad:** Zero-Storage DSGVO/TDDDG, formulario con Honeypot/validación y enlace seguro a Google Maps (sin carga automática de trackers de terceros).
+*Última actualización: 2026-12-25*
+
+## 1. Stack Tecnológico Confirmado
+- **Framework:** **Astro 5** (`output: 'static'`) + **React 19** (TypeScript) + **Tailwind CSS v4** + **daisyUI 5.8.3** + `@fontsource/figtree`.
+- **Editabilidad:** Contenido 100 % desacoplado en `src/data/*.json` (`site.json`, `navigation.json`, `hero.json`, `services.json`, `products.json`, `portfolio.json`) validado con **Zod**.
+- **Correo & Contacto:** Envío mediante **servidor SMTP corporativo propio con TLS** (`mail.ecuador-it.com:587`, cuenta oficial **`info@ecuador-it.com`**). Web 100 % informativa/corporativa (sin pasarelas de pago ni newsletter).
+- **Despliegue Producción:** **Hostinger** sobre la web antigua (`https://www.ecuador-it.com/`).
+- **Demo de Revisión:** **GitHub Pages** (`https://dwn10.github.io/ecuador-it-v2/`) vía GitHub Actions.
+- **Privacidad & Seguridad:** Arquitectura Zero-Storage (LOPDP Ecuador y estándares internacionales), correo ofuscado anti-bots (`ObfuscatedEmail.astro`), modal nativo `<dialog>` de privacidad en formulario y enlaces externos sin carga automática de trackers.
 
 ---
 
 ## 2. Identidad & Dirección Visual
-- **Marca:** ECUADOR-IT (`https://www.ecuador-it.com/`) — *"En tecnología su mejor aliado."*
-- **Estilo:** Estética corporativa de ciberseguridad e ingeniería inspirada en **Palo Alto Networks** (dark/light contrastado, tipografía limpia, mega-menú estructurado, tarjetas con bordes precisos y acentos en azul corporativo ECUADOR-IT).
+- **Marca:** **ECUADOR-IT** (`https://www.ecuador-it.com/`) — *"En tecnología su mejor aliado."* · **+15 años** de trayectoria.
+- **Estética:** Ciberseguridad e ingeniería corporativa moderna en Modo Oscuro y Modo Claro (WCAG 2.2 AA/AAA), con escenas **WebGL 3D Parallax**, ondas topográficas (`TopoWaveBackdrop`), órbita interactiva de productos (`EcosystemOrbit`), mapa de señales desde Quito (`QuitoSignalMap`) y tarjetas giratorias 3D del equipo.
 
 ---
 
-## 3. Arquitectura de Navegación (Header & Mega-Menú)
-- **Logo:** `ECUADOR-IT` (enlace a `/`)
+## 3. Arquitectura de Navegación (PC y Móvil Unificados)
+- **Logo:** `ECUADOR-IT` dual Claro/Oscuro (enlace a `/`)
 - **Menú Principal:**
   1. **INICIO** (`/`)
-  2. **NOSOTROS** (`/nosotros` + subsección/enlace directo a **Portafolio** `/portafolio`)
-  3. **SERVICIOS** *(Mega-menú limpio de 2 columnas — **SIN** la tarjeta "Páginas Web desde \$399 / CATÁLOGO")*:
-     - **Seguridad Informática** — *Ethical Hacking, Auditoría Informática, Pruebas Pentesting, Peritaje Informático, Cómputo Forense, ISO-27001, COBIT*
-     - **Soporte a Servidores** — *Plataformas Linux y Windows*
-     - **Soporte Técnico** — *Remoto o Presencial*
-     - **Hosting | Diseño Web** — *Para su negocio o proyecto*
-     - **Desarrollo de Sistemas** — *Software a medida*
-     - **Diseño Gráfico** — *Ilustración | Logo | Impresión Digital*
-  4. **TECNOLOGÍA** *(Desplegable depurado — **SIN** "Apps demos" ni "Crea tu tienda Online")*:
-     - **Brand Book**
-     - **Catálogo**
-     - **Descargar Logo**
-  5. **CONTACTO** (`/contacto`)
+  2. **NOSOTROS** (`/nosotros`)
+  3. **SERVICIOS** *(Mega-menú de 2 columnas con puente hover sin cierre accidental)*:
+     - **Seguridad Informática** (`/servicios/seguridad-informatica`) — *Ethical Hacking, Auditoría Informática, Pentesting OWASP, Peritaje, Cómputo Forense, ISO-27001/27002, COBIT*
+     - **Soporte a Servidores** (`/servicios/soporte-a-servidores`) — *GNU/Linux y Windows, Zimbra MTA, DNS, Squid, Hardening, Lynis*
+     - **Soporte Técnico** (`/servicios/soporte-tecnico`) — *Remoto cifrado o presencial, equipos, redes y recuperación de datos*
+     - **Hosting | Diseño Web** (`/servicios/hosting-disenio-web`) — *Mobile-First, SEO/AEO/IA y Hosting SSD escalable*
+     - **Desarrollo de Sistemas** (`/servicios/desarrollo-de-sistemas`) — *Software empresarial a medida, SaaS y Apps Android/Web*
+     - **Diseño Gráfico** (`/servicios/disenio-grafico`) — *Branding, logotipos, redes sociales, ilustración e impresión digital*
+  4. **PRODUCTOS** (`/productos`)
+  5. **TECNOLOGÍA** *(Desplegable depurado)*:
+     - **Brand Book** (`/tecnologia/brand-book`)
+     - **Descargar Logo** (`/tecnologia/descargar-logo`)
+  6. **CONTACTO** (`/contacto`, botón azul corporativo) + **ThemeToggle** (Claro/Oscuro)
 
 ---
 
-## 4. Hero Principal (5 Pilares / Carrusel Interactivo)
-1. **ETHICAL HACKING — SEGURIDAD INFORMÁTICA:** *Asesoramiento en seguridad lógica y física. Auditoría Informática | Pruebas Pentesting | Peritaje Informático | ISO-27001 | COBIT*
-2. **SOPORTE A SERVIDORES:** *Asesoría técnica para servidores en plataformas Linux y Windows.*
-3. **DESARROLLO DE SISTEMAS:** *Realizamos desarrollo de software a su medida.*
-4. **DESARROLLO Y DISEÑO WEB:** *Diseñamos páginas web para su negocio o proyecto.*
-5. **¿NECESITA AYUDA INMEDIATA? — SOPORTE TÉCNICO:** *Soluciones con soporte remoto o presencial.*
+## 4. Hero Principal (5 Pilares 3D WebGL Parallax)
+1. **Protección Activa (`01`):** Seguridad Informática de Nivel Empresarial (Ethical Hacking · ISO-27001 · COBIT)
+2. **GNU/Linux & Windows (`02`):** Soporte a Servidores GNU/Linux y Windows — *Asesoría técnica especializada para plataformas corporativas*
+3. **Software a Medida (`03`):** Desarrollo de Sistemas a Su Medida
+4. **Web + Hosting + SEO (`04`):** Desarrollo y Diseño Web Corporativo
+5. **Respuesta Rápida (`05`):** Soporte Técnico Remoto o Presencial
+
+Debajo del Hero: banda de declaración con efecto **máquina de escribir (0 CLS)** orientada a **empresas, PYMES, emprendedores y particulares**, totalmente legible por el botón flotante **Escuchar**.
 
 ---
 
-## 5. Footer Corporativo Completo (Referencia Visual Oficial)
-
-### Barra Superior del Footer
-- **Bloque de Atención:** *"¿NECESITAS AYUDA? CONTÁCTENOS"* → **`+593 995 284 856`** (`tel:+593995284856`) *(sin newsletter).*
-
-### 4 Columnas Principales + Productos Propios Destacados (cada uno con su página en `/productos/[slug]`)
-1. **Nosotros:** Empresa · Aportes | Media · Testimonios · Portafolio  
-   → **Producto destacado:** **BrokLite** (*Sistema para Asesores de Seguros* → `/productos/brok-lite`)
-2. **Servicios:** Diseño web & Hosting · Soporte técnico remoto · Marketing | SEO · Diseño gráfico  
-   → **Producto destacado:** **Ecuavoley 1.0 App** (*Marcador Virtual* → `/productos/ecuavoley-app`)
-3. **Seguridad:** Soporte a servidores Linux · Ethical hacking · Cómputo forense · Peritaje informático  
-   → **Producto destacado:** **my VK** (*Digital Business Card* → `/productos/my-vk`)
-4. **Dirección & Contacto:**
-   - Logo blanco `ECUADOR-IT`
-   - **Ubicación:** Quito - Norte, Pichincha - Ecuador
-   - **Phone:** `+593 995 284 856`
-   - **Mail:** `ecuador@ecuador-it.com`
-   - **Mapa / Ver Dirección:** Tarjeta interactiva con clic explícito a Google Maps (*DSGVO-friendly*, sin trackers automáticos).
-
-### Barra Inferior Legal, WhatsApp, Chatbot IA & Redes Sociales
-- **Botón Modo Claro / Oscuro (`02c-el-dark-hell`):** En el Header, con transición fluida (*View Transitions API*) y soporte anti-FOUC.
-- **Lectura en Voz Alta (`07b-el-alta-voz`, estilo `ArteQ-IT`):** Botón TTS en la landing page (Web Speech API nativa/DSGVO, sin ruido de iconos, Play/Pausa/Stop).
-- **Nieve Estacional (1–31 de diciembre · Alto Rendimiento):** Nuevo diseño *Cyber-Snow* en `<canvas>` único con 3 capas parallax (PC `≤ 45` partículas / móvil `≤ 18`), adaptado a Claro/Oscuro, pausa automática al cambiar de pestaña y respeto a `prefers-reduced-motion`.
-- **Chatbot IA (estilo `https://arteq-it.com/`):** Asistente interactivo conectado a los datos de servicios/productos de ECUADOR-IT (`/api/chat` con Rate Limit y aviso de IA).
-- **Botón flotante de WhatsApp:** Acceso directo a `+593 995 284 856` (coordinado con el Chatbot para no solaparse en móvil).
-- **Redes Sociales:** Iconos accesibles en Footer y Contacto (configurables desde `src/data/site.json`).
-- **Copyright con año dinámico automático:**  
-  `Copyright © {new Date().getFullYear()} ECUADOR-IT.COM - Todos los Derechos reservados.` *(con enlace a `https://www.ecuador-it.com/`)*.
-- **Enlaces Legales:** `Aviso Legal` (`/terminos-condiciones`) · `Privacy Policy` (`/privacidad`).
+## 5. Ecosistema de 7 Productos Propios (`/productos` y `/productos/[slug]`)
+Con **Órbita Interactiva (`EcosystemOrbit`)** en el Hero, fondo Parallax y pill flotante **`‹ 01/07 ›`**:
+1. **BrokLite** (`https://sys-nova.com/broklite/`) — Destacado en Landing
+2. **Azelion MiniSOC** (`https://soc.ecuador-it.com/`) — Destacado en Landing y Footer
+3. **Propuesta Glow** (`https://propuestaglow.com/`) — Destacado en Landing
+4. **Sortigital** (`https://sortigital.ecuador-it.com/`)
+5. **Lyrax** (`https://lyrax.ecuador-it.com/`)
+6. **myBC** (`https://mybc.bio/`) — Destacado en Footer
+7. **UmzugEstimator KI** (`https://www.umzug-estimator.app/es`) — Destacado en Footer
 
 ---
 
-## 6. Exclusiones Explícitas (No Migrar)
-- ❌ Newsletter (*"Suscríbase para recibir ofertas especiales"*).
-- ❌ Métodos o pasarelas de pago (PayPal, tarjetas, etc. — web 100 % informativa/corporativa).
-- ❌ Tarjeta promocional `Páginas Web desde $399 / CATÁLOGO` en el mega-menú.
-- ❌ `Apps demos` y `Crea tu tienda Online` en el menú `TECNOLOGÍA`.
-- ❌ Páginas basura/pruebas de WordPress (`/restaurante-test/`, `/carrito/`, `/finalizar-compra/`, `/tienda/`, `/marketing-online-old-2/`, apuntes duplicados).
+## 6. Equipo Directivo (`/nosotros`)
+Tarjetas giratorias 3D (`TeamFlipCards.tsx`) con acento tricolor 🇪🇨, fotografías reales `.webp` y protección anti-screenshot:
+- **Andrés Almeida** — **CEH** · *Seguridad IT & Desarrollo de Software* (ámbar + botón LinkedIn)
+- **Darwin Paz** — **Co-fundador** · *Marketing & Desarrollo de Software* (azul + botón LinkedIn)
+- **César Andaluz** — **Supervisor de Soporte** · *Sistemas & Consultoría* (rojo)
 
 ---
 
-## 7. SEO, AEO & Migración WordPress
-- **Fuente de datos reales extraída:** `C:\Users\Student\Documents\DEV\ecuador-it-v2\migracion_wp\`
-- **Mejoras técnicas en v2:** Títulos SEO únicos y limpios, `robots.txt`, `sitemap.xml`, `llms.txt`, Schema.org (`Organization`, `ITService`, `FAQPage`) y redirecciones `301` para conservar la autoridad del dominio `ecuador-it.com`.
+## 7. Footer Corporativo Oficial
+- **Barra superior:** *"¿NECESITAS AYUDA? CONTÁCTENOS"* → **`+593 995 284 856`** (sin newsletter).
+- **Fondo:** `TopoWaveBackdrop.astro` (izquierda/ancho completo) + emblema vectorial `ec-it-core.svg` (derecha).
+- **3 Productos Destacados con logos `.webp`:** **myBC**, **Azelion MiniSOC** y **UmzugEstimator KI**.
+- **Contacto:** Logo oficial no cliqueable, *Quito - Norte, Pichincha - Ecuador*, botón **WhatsApp**, correo ofuscado **`info@ecuador-it.com`**, tarjeta de mapa con clic explícito e **iconos SVG locales de Redes Sociales** (LinkedIn → Andrés Almeida, Facebook, Instagram, X).
+- **Barra inferior legal:** `Copyright © {año} ECUADOR-IT.COM - Todos los Derechos reservados.` · **Aviso Legal** (`/terminos-condiciones`) · **Política de Privacidad** (`/privacidad`).
+- **Controles flotantes:** Botón **Escuchar** siempre accesible (chunked para móviles), **ScrollToTop**, **Nieve estacional** (1–31 dic) y **Asistente IA** (visible al llegar al footer).
+
+---
+
+## 8. Exclusiones Confirmadas (No Migrar)
+- ❌ Newsletter y formularios de suscripción masiva.
+- ❌ Pasarelas o iconos de pago (sitio 100 % informativo).
+- ❌ `Ecuavoley 1.0 App` y `my VK` (reemplazados por el catálogo actual de 7 productos).
+- ❌ `Catálogo` bajo Tecnología, tarjeta *"Páginas Web desde \$399"*, *"Apps demos"*, *"Crea tu tienda Online"* y páginas basura de WordPress/WooCommerce.

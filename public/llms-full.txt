@@ -42,7 +42,7 @@
 
 ## 3. Productos Propios
 
-### 3.1 BrokLite (`/productos/brok-lite`)
+### 3.1 BrokLite (`/productos/brok-lite` · https://sys-nova.com/broklite/)
 Sistema web 100 % online para asesores y brókeres de seguros: gestión de clientes, pólizas, aseguradoras, alertas de renovación e historial documental desde cualquier dispositivo.
 
 ### 3.2 Azelion MiniSOC (`/productos/azelion-minisoc` · https://soc.ecuador-it.com/)
@@ -65,18 +65,9 @@ Software B2B con IA para empresas de mudanzas, vaciados y tasadores: cubicaje au
 
 ---
 
-## 4. Casos de Portafolio (`/portafolio`)
-- **Sys-Nova:** Portal web empresarial administrable, responsive y SEO.
-- **Turismo Libre:** Plataforma web turística adaptable a móviles.
-- **BrokLite:** Plataforma SaaS online para asesores de seguros.
-- **my VK:** Plataforma de tarjetas digitales con QR dinámico.
-- **Ecuavoley 1.0 App:** Aplicación móvil de marcador digital.
-- **Jamaki:** App móvil de pedidos (Ionic + Node.js).
-
----
-
-## 5. Arquitectura Técnica y Cumplimiento Legal
-- **Stack:** Astro 5 (`output: 'static'`), React 19, Tailwind CSS v4, TypeScript estricto y validación Zod.
-- **Privacidad Zero-Storage (LOPDP Ecuador y estándares internacionales):** Sin cookies de rastreo, sin escritura en `localStorage` en primera visita, tipografía `Figtree` auto-alojada (`@fontsource/figtree`), sin iframes automáticos de Google Maps, lectura en voz alta 100 % local (Web Speech API) y escenas 3D WebGL sin peticiones externas.
-- **Seguridad HTTP:** `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, Rate Limiting `429` y Honeypot anti-spam en `/api/contact` (Resend) y `/api/chat`.
+## 4. Arquitectura Técnica y Cumplimiento Legal
+- **Stack:** Astro 5 (`output: 'static'`), React 19, Tailwind CSS v4, daisyUI v5, TypeScript estricto y validación Zod.
+- **Privacidad Zero-Storage (LOPDP Ecuador y estándares internacionales):** Sin cookies de rastreo, sin escritura en `localStorage` en primera visita, tipografía `Figtree` auto-alojada (`@fontsource/figtree`), sin iframes automáticos de Google Maps, correo ofuscado anti-bots (`info@ecuador-it.com`), lectura en voz alta 100 % local (Web Speech API) y escenas 3D WebGL sin peticiones externas.
+- **Seguridad HTTP & Correo:** `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, Rate Limiting `429`, protección anti-CRLF y Honeypot anti-spam en `/api/contact` (SMTP propio con cifrado TLS hacia `info@ecuador-it.com`) y `/api/chat`.
+- **Despliegue:** Producción en Hostinger (`https://www.ecuador-it.com/`).
 - **Divulgación responsable:** https://www.ecuador-it.com/.well-known/security.txt
