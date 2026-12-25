@@ -79,6 +79,7 @@ ecuador-it-v2/
 │   │   └── api/contact.ts & chat.ts          # Endpoints backend (SMTP TLS y Asistente IA)
 │   └── styles/global.css                     # Tokens --ec-*, daisyUI themes, spotlight, scroll-stagger, keyframes
 ├── Project.md                      # Plano arquitectónico actualizado
+├── MANUAL.md                       # Manual operativo, de edición y análisis ejecutivo
 ├── PROYECTO_ECUADOR_IT_V2.md       # Blueprint funcional y de marca
 ├── Branding.md                     # Guía visual y tokens WCAG 2.2 AA/AAA
 ├── AGENTS.md                       # Arquitectura técnica, diagramas y reglas para agentes/devs
@@ -142,4 +143,4 @@ npm run build
 ## 🌐 Despliegue
 
 - **Demo continua (GitHub Pages):** cada `push` a `main` dispara `.github/workflows/deploy-pages.yml` → publica la versión estática en `https://dwn10.github.io/ecuador-it-v2/` (en demo estática el formulario muestra aviso amigable con acceso directo a WhatsApp).
-- **Producción (Hostinger — `https://www.ecuador-it.com/`):** se desplegará sobre el alojamiento actual de Hostinger (ver plan de migración `.htaccess` / PHP o Node.js en [TODO.md](TODO.md) y [Project.md](Project.md)).
+- **Producción (Hostinger — `https://www.ecuador-it.com/`):** se desplegará sobre el alojamiento actual de Hostinger (ver plan de migración `.htaccess` / PHP o Node.js en [Project.md](Project.md) y [MANUAL.md](MANUAL.md)).
