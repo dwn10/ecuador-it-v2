@@ -24,17 +24,17 @@
     {
       "id": "facebook",
       "label": "Facebook",
-      "url": "https://www.facebook.com/ecuadorit"
+      "url": "https://www.facebook.com/ecuador.it0/"
     },
     {
       "id": "instagram",
       "label": "Instagram",
-      "url": "https://www.instagram.com/ecuadorit"
+      "url": "https://www.instagram.com/ecuadorit/"
     },
     {
-      "id": "x",
-      "label": "X",
-      "url": "https://x.com/ecuadorit"
+      "id": "youtube",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/watch?v=VB3_bNI_JOQ&ab_channel=ECUADORIT"
     }
   ],
   "aiNotice": "Asistente virtual impulsado por IA para consultas informativas sobre servicios y productos de ECUADOR-IT. No compartas contraseñas ni datos confidenciales.",

@@ -52,7 +52,9 @@
 - [x] **`/terminos-condiciones` y `/privacidad`**: Revisadas con `13-el-legislador` (Ecuador LOPDP & LATAM, sin parafernalia europea, diseño unificado).
 - [x] **Limpieza final de `Portafolio`**: Eliminados `src/pages/portafolio.astro` y `src/data/portfolio.json` para no diluir el sitemap.
 - [x] **Auditoría & Optimización SEO / AEO / GEO (`10-el-seo` + `10b-el-geo-seo`)**: Schemas `ProfessionalService`, `WebSite`, `AboutPage` + `Person` (E-E-A-T con LinkedIn), `BreadcrumbList`, `ContactPage` y `robots.txt` explícito para crawlers IA apuntando a `https://www.ecuador-it.com/`.
-- [ ] **Redes sociales en `src/data/site.json`**: Confirmar URLs definitivas de Facebook, Instagram y X (LinkedIn ya actualizado).
+- [x] **Asistente IA (`ChatWidget.tsx` + `/api/chat`)**: Diseño pulido estilo ArteQ-IT sin barra de botones, soporte dual **Gemini (`gemini-3.5-flash-lite`) y Groq**, respuesta automática en el idioma del usuario (ES/EN/DE), blindaje anti Prompt-Injection / Jailbreak y sincronización automática con `products.json`.
+- [x] **Documentación completa (`07-el-narrador`)**: `README.md`, `Project.md`, `PROYECTO_ECUADOR_IT_V2.md`, `MANUAL.md`, `AGENTS.md` y `public/llms-full.txt` 100 % sincronizados.
+- [x] **Redes sociales en `src/data/site.json`**: Confirmadas y actualizadas las 4 oficiales (LinkedIn, Facebook, Instagram y YouTube con icono SVG local).
 
 ---
 
