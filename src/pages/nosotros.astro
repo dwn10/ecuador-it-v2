@@ -42,12 +42,47 @@ const whyChooseUs = [
     accent: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
   },
 ];
+
+const aboutSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `Nosotros | ${siteConfig.brand.name}`,
+    url: `${siteConfig.brand.domain}/nosotros`,
+    description:
+      'Más de 15 años de trayectoria en seguridad informática, auditoría ISO-27001, servidores, desarrollo de software y transformación digital en Ecuador y LATAM.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Andrés Almeida',
+    jobTitle: 'CEH · Seguridad IT & Desarrollo de Software',
+    worksFor: { '@type': 'Organization', name: siteConfig.brand.name, url: siteConfig.brand.domain },
+    sameAs: ['https://www.linkedin.com/in/jaime-andr%C3%A9s-almeida-baja%C3%B1a-96642238/'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Darwin Paz',
+    jobTitle: 'Co-fundador · Marketing & Desarrollo de Software',
+    worksFor: { '@type': 'Organization', name: siteConfig.brand.name, url: siteConfig.brand.domain },
+    sameAs: ['https://www.linkedin.com/in/d-paz-6b24a6435/'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'César Andaluz',
+    jobTitle: 'Supervisor de Soporte · Sistemas & Consultoría',
+    worksFor: { '@type': 'Organization', name: siteConfig.brand.name, url: siteConfig.brand.domain },
+  },
+];
 ---
 
 <BaseLayout
   title={`Nosotros | ${siteConfig.brand.name}`}
   description="Más de 15 años colaborando con la seguridad informática y la transformación digital de empresas, PYMES, emprendedores e instituciones."
   canonicalPath="/nosotros"
+  jsonLd={aboutSchemas}
 >
   <!-- Hero Corporativo con malla interactiva CyberMeshBackground (60 FPS, PC y móvil) -->
   <section class="relative overflow-hidden border-b border-border bg-bg py-16 sm:py-24">

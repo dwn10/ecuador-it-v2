@@ -100,12 +100,27 @@ const processSteps = [
 ];
 const statementText =
   'Especialistas en ciberseguridad, ingeniería tecnológica y soporte remoto o presencial: soluciones a medida para empresas, PYMES, emprendedores y particulares.';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.brand.name,
+  url: `${siteConfig.brand.domain}/`,
+  inLanguage: 'es-EC',
+  description: siteConfig.brand.description,
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.brand.name,
+    url: siteConfig.brand.domain,
+  },
+};
 ---
 
 <BaseLayout
   title={`${siteConfig.brand.name} — Ciberseguridad, Servidores y Desarrollo a Medida`}
   description={siteConfig.brand.description}
   canonicalPath="/"
+  jsonLd={websiteSchema}
 >
   <!-- Hero Cinematográfico WebGL 3D (5 Pilares) -->
   <HeroCarousel client:load hero={heroData} />

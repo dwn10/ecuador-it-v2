@@ -15,12 +15,22 @@ const serviceOptions = [
 ];
 
 const whatsappHref = getWhatsAppHref();
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: `Contacto | ${siteConfig.brand.name}`,
+  url: `${siteConfig.brand.domain}/contacto`,
+  description:
+    'Canales oficiales de contacto en Quito, Ecuador para asesoría en seguridad informática, servidores, desarrollo de software y diseño web.',
+};
 ---
 
 <BaseLayout
   title={`Contacto | ${siteConfig.brand.name}`}
   description="Contáctenos en Quito, Ecuador para asesoría en seguridad informática, servidores, desarrollo de software o diseño web."
   canonicalPath="/contacto"
+  jsonLd={contactSchema}
 >
   <section class="relative overflow-hidden border-b border-border bg-bg py-14 sm:py-20">
     <!-- Red de señales animada desde Quito hacia Ecuador, LATAM y Europa (Canvas 2D, 60 FPS) -->

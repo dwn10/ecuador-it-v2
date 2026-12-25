@@ -112,7 +112,7 @@ export default function MegaMenu({ navigation, currentPath }: MegaMenuProps) {
         <a
           href="/nosotros"
           className={`rounded-md px-3 py-2 text-sm font-semibold tracking-wide transition-colors ${
-            isActive('/nosotros') || isActive('/portafolio')
+            isActive('/nosotros')
               ? 'text-accent-text'
               : 'text-text hover:text-accent-text'
           }`}

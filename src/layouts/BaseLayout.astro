@@ -34,12 +34,30 @@ const ogImageUrl = `${siteBase}/og-preview.jpg`;
 
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService'],
   name: siteConfig.brand.name,
   url: siteConfig.brand.domain,
+  logo: `${siteConfig.brand.domain}/images/logos/EC-IT-favicon.png`,
+  image: `${siteConfig.brand.domain}/og-preview.jpg`,
   description: siteConfig.brand.description,
   email: siteConfig.contact.email,
   telephone: siteConfig.contact.phoneDisplay,
+  areaServed: [
+    { '@type': 'Country', name: 'Ecuador' },
+    { '@type': 'Place', name: 'América Latina' },
+  ],
+  knowsAbout: [
+    'Ciberseguridad',
+    'Ethical Hacking',
+    'Auditoría Informática',
+    'ISO/IEC 27001',
+    'COBIT',
+    'Cómputo Forense',
+    'Peritaje Informático',
+    'Servidores GNU/Linux y Windows',
+    'Desarrollo de Software a Medida',
+    'Diseño Web Corporativo y Hosting',
+  ],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Quito',

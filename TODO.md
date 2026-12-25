@@ -45,24 +45,23 @@
 
 ---
 
-## ⏳ Pendiente — 1. Últimas Páginas y Limpieza
-- [ ] **Sección Tecnología (`/tecnologia/*`)**:
-  - [ ] `/tecnologia/brand-book` (pulir presentación visual del manual de marca).
-  - [ ] `/tecnologia/descargar-logo` (validar descargas y vistas previas finales).
-- [ ] **`/terminos-condiciones`**: Pulir diseño (a juego con `/privacidad`) y validar datos finales de titularidad.
-- [ ] **Limpieza final de `Portafolio`**: Decidir si se elimina definitivamente `src/pages/portafolio.astro` y los enlaces residuales en footer / slide 03 del Hero.
+## ⏳ Pendiente — 1. Últimos Detalles Antes del Paso a Producción
+- [x] **Sección Tecnología (`/tecnologia/*`)**:
+  - [x] `/tecnologia/brand-book` (PDF oficial integrado `2,73 MB`, los 5 colores exactos, historia/simbología del logo `ZOTA = 10` / Raymond Tomlinson, tipografías `SPARTAKUS` & `Decker / Negrita` y zona `1x`).
+  - [x] `/tecnologia/descargar-logo` (2 variantes verticales oficiales: Fondo Oscuro y Fondo Claro).
+- [x] **`/terminos-condiciones` y `/privacidad`**: Revisadas con `13-el-legislador` (Ecuador LOPDP & LATAM, sin parafernalia europea, diseño unificado).
+- [x] **Limpieza final de `Portafolio`**: Eliminados `src/pages/portafolio.astro` y `src/data/portfolio.json` para no diluir el sitemap.
+- [x] **Auditoría & Optimización SEO / AEO / GEO (`10-el-seo` + `10b-el-geo-seo`)**: Schemas `ProfessionalService`, `WebSite`, `AboutPage` + `Person` (E-E-A-T con LinkedIn), `BreadcrumbList`, `ContactPage` y `robots.txt` explícito para crawlers IA apuntando a `https://www.ecuador-it.com/`.
 - [ ] **Redes sociales en `src/data/site.json`**: Confirmar URLs definitivas de Facebook, Instagram y X (LinkedIn ya actualizado).
 
 ---
 
-## ⏳ Pendiente — 2. Adaptación y Despliegue a Producción en Hostinger (`www.ecuador-it.com`)
-- [ ] **Definir modalidad de Hostinger** (Hosting Compartido Web/PHP en `public_html/` vs. Hostinger Node.js / VPS):
-  - [ ] **Si es Hosting Compartido (Apache / LiteSpeed + PHP):**
-    - [ ] Crear `public/.htaccess` migrando las **6 Security Headers (Grado A/A+)** y las **redirecciones `301`** de WordPress antiguo desde `vercel.json` (incluyendo forzar `https://www.ecuador-it.com/`).
-    - [ ] Crear endpoints PHP ligeros y blindados en Hostinger (`public/api/contact.php` con SMTP TLS a `mail.ecuador-it.com:587` y `public/api/chat.php` si se activa IA), manteniendo secretos fuera de `public_html/` o en `.env` bloqueado por `.htaccess`.
-    - [ ] Ajustar `astro.config.mjs` para build estático puro de producción (sin `@astrojs/vercel`).
-  - [ ] **Si es Hostinger Node.js / VPS:**
-    - [ ] Reemplazar `@astrojs/vercel` por `@astrojs/node` (`mode: 'standalone'`) y configurar variables de entorno SMTP + IA en el panel de Hostinger.
-- [ ] **Backup completo de la web antigua de WordPress** (archivos + base de datos) en Hostinger antes de reemplazar `public_html/`.
+## ⏳ Pendiente — 2. Despliegue Final en Hostinger (Modalidad PHP Confirmada)
+- [ ] **Preparar paquete Hostinger PHP (`public_html/`):**
+  - [ ] Crear `public/.htaccess` con las **6 Security Headers (Grado A/A+)**, forzado HTTPS a `https://www.ecuador-it.com/` y las **redirecciones `301`** de WordPress antiguo.
+  - [ ] Crear micro-endpoint PHP seguro (`public/api/contact.php` con SMTP TLS a `mail.ecuador-it.com:587`, Rate Limit, Honeypot, anti-CRLF y credenciales fuera de `public_html/`) y opcional `public/api/chat.php`.
+  - [ ] Ajustar `astro.config.mjs` para build estático puro en producción (sin `@astrojs/vercel`).
+- [ ] **Backup completo del WordPress antiguo** (archivos + base de datos) en Hostinger antes de sustituir `public_html/`.
+- [ ] **Blindaje de artefactos (`37-el-anti-ingeniero-inverso`)**: Evaluar ofuscación/endurecimiento de bundles JS/TS compilados (`dist/_astro/*.js`) antes de subir a Hostinger sin afectar SEO/SSR ni rendimiento.
 - [ ] **QA Final pre-despliegue (`astro check && astro build`, `sweep.py`, `contrast.py`)** en PC y móvil (Modo Claro y Oscuro).
-- [ ] **Subir build a Hostinger**, probar formulario de contacto real (`info@ecuador-it.com`), verificar redirecciones `301`, SSL y Security Headers A+ en `https://www.ecuador-it.com/`.
+- [ ] **Subir `dist/` a Hostinger**, probar formulario de contacto real (`info@ecuador-it.com`), verificar redirecciones `301`, SSL y Security Headers A+ en `https://www.ecuador-it.com/`.

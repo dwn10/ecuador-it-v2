@@ -92,7 +92,19 @@ const faqSchema =
       }
     : null;
 
-const jsonLd = faqSchema ? [serviceSchema, faqSchema] : [serviceSchema];
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteConfig.brand.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${siteConfig.brand.domain}/servicios` },
+    { '@type': 'ListItem', position: 3, name: service.title, item: `${siteConfig.brand.domain}/servicios/${service.slug}` },
+  ],
+};
+
+const jsonLd = faqSchema
+  ? [serviceSchema, breadcrumbSchema, faqSchema]
+  : [serviceSchema, breadcrumbSchema];
 ---
 
 <BaseLayout

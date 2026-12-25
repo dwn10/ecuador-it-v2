@@ -156,18 +156,6 @@ export const ProductSchema = z.object({
 
 export const ProductsDataSchema = z.array(ProductSchema).min(1);
 
-export const PortfolioItemSchema = z.object({
-  id: z.string().min(1).max(60),
-  title: z.string().min(1).max(80),
-  category: z.string().min(1).max(60),
-  serviceSlug: z.string().min(1).max(80),
-  summary: z.string().min(1).max(260),
-  technologies: z.array(z.string().min(1).max(40)).min(1),
-  href: z.string().max(160).optional(),
-});
-
-export const PortfolioDataSchema = z.array(PortfolioItemSchema).min(1);
-
 const NO_CONTROL_CHARS = /^[^\r\n\u0000-\u001F\u007F]*$/;
 
 export const ContactPayloadSchema = z.object({
@@ -210,5 +198,4 @@ export type NavigationData = z.infer<typeof NavigationSchema>;
 export type HeroData = z.infer<typeof HeroDataSchema>;
 export type ServiceItem = z.infer<typeof ServiceSchema>;
 export type ProductItem = z.infer<typeof ProductSchema>;
-export type PortfolioItem = z.infer<typeof PortfolioItemSchema>;
 export type ContactPayload = z.infer<typeof ContactPayloadSchema>;
