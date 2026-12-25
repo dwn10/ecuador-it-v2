@@ -37,7 +37,7 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
           ASTRO_TELEMETRY_DISABLED: '1'
-        run: npx astro build && node scripts/prefix-gh-pages.mjs
+        run: npx astro build && node scripts/prefix-gh-pages.mjs && rm -rf dist/api dist/.htaccess
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
