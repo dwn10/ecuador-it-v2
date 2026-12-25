@@ -1,80 +1,97 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import CyberMeshBackground from '@components/CyberMeshBackground';
+import TopoWaveBackdrop from '@components/TopoWaveBackdrop.astro';
 import { siteConfig } from '@/lib/data';
 
 const assets = [
   {
-    title: 'Logotipo Horizontal — Fondo Oscuro (PNG)',
-    desc: 'Versión oficial horizontal en blanco y azul para cabeceras oscuras, presentaciones y pantallas.',
-    file: '/images/logos/Logo-header-dark.png',
-    bgClass: 'bg-black',
-  },
-  {
-    title: 'Logotipo Horizontal — Fondo Claro (PNG)',
-    desc: 'Versión original horizontal en azul corporativo para documentos, papelería y fondos claros.',
-    file: '/images/logos/Logo-header.png',
-    bgClass: 'bg-white',
-  },
-  {
-    title: 'Logotipo Vertical / Footer — Fondo Oscuro (PNG)',
-    desc: 'Versión apilada con mapa digital de Ecuador en blanco para firmas, pies de página y banners.',
+    title: 'Logotipo Vertical — Fondo Oscuro (PNG)',
+    desc: 'Versión oficial apilada con mapa digital de Ecuador para fondos oscuros, presentaciones, firmas y pantallas.',
     file: '/images/logos/Logo-footer.png',
     bgClass: 'bg-[#141414]',
+    badge: 'PNG · Fondo Oscuro',
   },
   {
-    title: 'Isotipo / Favicon Oficial (PNG 512×512)',
-    desc: 'Emblema cuadrado oficial con mapa de Ecuador y candado de ciberseguridad para apps y avatares.',
-    file: '/images/logos/EC-IT-favicon.png',
-    bgClass: 'bg-surface-elevated',
+    title: 'Logotipo Vertical — Fondo Claro (PNG)',
+    desc: 'Versión oficial apilada adaptada para fondos claros, documentos, propuestas impresas y papelería corporativa.',
+    file: '/images/logos/Logo-footer-light.png',
+    bgClass: 'bg-white',
+    badge: 'PNG · Fondo Claro',
   },
 ];
 ---
 
 <BaseLayout
   title={`Descargar Logo | ${siteConfig.brand.name}`}
-  description="Descargue las variantes oficiales del logotipo corporativo e isotipo de ECUADOR-IT."
+  description="Descargue las variantes oficiales del logotipo corporativo e isotipo de ECUADOR-IT en formatos PNG y SVG."
   canonicalPath="/tecnologia/descargar-logo"
 >
-  <section class="border-b border-border bg-bg py-14 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
-        Tecnología · Kit de Prensa y Marca
-      </p>
-      <h1 class="heading-display mt-3 text-text">Descargar Logotipo ECUADOR-IT</h1>
-      <p class="mt-4 max-w-2xl text-base text-text-muted sm:text-lg">
-        Aquí puede descargar nuestro logotipo oficial en sus diferentes variantes. Al descargar los
-        archivos acepta respetar nuestro{' '}
-        <a href="/tecnologia/brand-book" class="text-accent-text hover:underline">Brand Book</a> y
-        los{' '}
-        <a href="/terminos-condiciones" class="text-accent-text hover:underline">
-          Términos y Condiciones
-        </a>
-        .
-      </p>
+  <section class="relative overflow-hidden border-b border-border bg-bg py-14 sm:py-20">
+    <CyberMeshBackground client:idle />
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          Tecnología · Kit de Prensa y Marca
+        </p>
+        <h1 class="heading-display mt-3 text-text">
+          Descargar Logotipo <span class="text-accent-text">ECUADOR-IT</span>
+        </h1>
+        <p class="mt-4 text-base text-text-muted sm:text-lg">
+          Aquí puede descargar nuestro logotipo oficial en sus variantes para fondos oscuros, claros
+          y formato vectorial. Al descargar los archivos acepta respetar nuestro{' '}
+          <a href="/tecnologia/brand-book" class="font-semibold text-accent-text hover:underline">
+            Brand Book
+          </a>{' '}
+          y los{' '}
+          <a href="/terminos-condiciones" class="font-semibold text-accent-text hover:underline">
+            Términos de Uso
+          </a>
+          .
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="bg-surface py-16">
-    <div class="mx-auto grid max-w-5xl gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:px-8">
+  <section class="relative overflow-hidden bg-surface py-16 sm:py-20">
+    <TopoWaveBackdrop />
+
+    <div class="relative z-10 mx-auto grid max-w-4xl gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:px-8">
       {
-        assets.map((asset) => (
-          <article class="card-enterprise flex flex-col justify-between p-6">
+        assets.map((asset, idx) => (
+          <article
+            style={`--stagger-i: ${(idx % 3) + 1};`}
+            class="card-enterprise bento-spotlight scroll-stagger flex flex-col justify-between rounded-3xl bg-bg/90 p-6 backdrop-blur-md"
+          >
             <div>
-              <div
-                class={`flex h-40 items-center justify-center rounded-xl border border-border p-6 ${asset.bgClass}`}
-              >
-                <img src={asset.file} alt={asset.title} class="max-h-24 w-auto object-contain" />
+              <div class="mb-3 flex items-center justify-end">
+                <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent-text">
+                  {asset.badge}
+                </span>
               </div>
-              <h2 class="mt-5 text-lg font-bold text-text">{asset.title}</h2>
-              <p class="mt-2 text-sm text-text-muted">{asset.desc}</p>
+              <div
+                class={`flex h-40 items-center justify-center rounded-2xl border border-border p-6 ${asset.bgClass}`}
+              >
+                <img
+                  src={asset.file}
+                  alt={asset.title}
+                  loading="lazy"
+                  decoding="async"
+                  class="max-h-24 w-auto object-contain"
+                />
+              </div>
+              <h2 class="mt-5 text-base font-bold text-accent-text">{asset.title}</h2>
+              <p class="mt-2 text-xs leading-relaxed text-text-muted sm:text-sm">{asset.desc}</p>
             </div>
             <div class="mt-6">
               <a
                 href={asset.file}
                 download
-                class="btn-press inline-flex w-full items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+                class="btn-press inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover"
               >
-                Descargar PNG
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
+                Descargar archivo
               </a>
             </div>
           </article>

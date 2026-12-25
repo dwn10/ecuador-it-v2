@@ -23,14 +23,14 @@ function rewriteContent(content, ext) {
   let out = content;
 
   if (ext === '.html' || ext === '.webmanifest') {
-    // Prefix HTML attributes href="/...", src="/...", poster="/..." (skip // and already-prefixed)
+    // Prefix HTML attributes href="/...", src="/...", poster="/...", data="/..." (skip // and already-prefixed)
     out = out.replace(
-      /(href|src|poster)="\/(?!\/|ecuador-it-v2(?:\/|"|\?))/g,
+      /(href|src|poster|data)="\/(?!\/|ecuador-it-v2(?:\/|"|\?))/g,
       `$1="${BASE}/`,
     );
-    // Prefix JSON-serialized props inside Astro island attributes (images, video, internal routes)
+    // Prefix JSON-serialized props inside Astro island attributes (images, video, docs, internal routes)
     out = out.replace(
-      /&quot;\/(images|video|servicios|productos|tecnologia|nosotros|portafolio|contacto|privacidad|terminos-condiciones|favicon|icon-|apple-touch-icon|site\.webmanifest|og-preview)/g,
+      /&quot;\/(images|video|docs|servicios|productos|tecnologia|nosotros|portafolio|contacto|privacidad|terminos-condiciones|favicon|icon-|apple-touch-icon|site\.webmanifest|og-preview)/g,
       `&quot;${BASE}/$1`,
     );
     out = out.replace(/"\/(icon-192\.png|icon-512\.png)"/g, `"${BASE}/$1"`);
@@ -40,7 +40,7 @@ function rewriteContent(content, ext) {
   if (ext === '.js') {
     // Prefix internal routes & static asset strings inside React islands
     out = out.replace(
-      /(["'`])\/(images|video|servicios|productos|tecnologia|nosotros|portafolio|contacto|privacidad|terminos-condiciones)(\/|["'`])/g,
+      /(["'`])\/(images|video|docs|servicios|productos|tecnologia|nosotros|portafolio|contacto|privacidad|terminos-condiciones)(\/|["'`])/g,
       `$1${BASE}/$2$3`,
     );
     out = out.replace(/href:"\/"/g, `href:"${BASE}/"`);

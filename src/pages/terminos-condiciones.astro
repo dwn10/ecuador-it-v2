@@ -1,63 +1,178 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ObfuscatedEmail from '@components/ObfuscatedEmail.astro';
+import CyberMeshBackground from '@components/CyberMeshBackground';
+import TopoWaveBackdrop from '@components/TopoWaveBackdrop.astro';
 import { siteConfig } from '@/lib/data';
 ---
 
 <BaseLayout
-  title={`Aviso Legal y Términos | ${siteConfig.brand.name}`}
-  description="Aviso legal, condiciones de uso y propiedad intelectual del sitio web oficial de ECUADOR-IT."
+  title={`Aviso Legal y Términos de Uso | ${siteConfig.brand.name}`}
+  description="Aviso legal, condiciones de uso, propiedad intelectual y alcance informativo del portal oficial de ECUADOR-IT."
   canonicalPath="/terminos-condiciones"
 >
-  <article class="bg-bg py-14 sm:py-20">
-    <div class="mx-auto max-w-4xl space-y-8 px-4 sm:px-6 lg:px-8">
-      <header class="border-b border-border pb-6">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
-          Marco Legal
-        </p>
-        <h1 class="heading-display mt-2 text-text">Aviso Legal y Términos de Uso</h1>
-        <p class="mt-2 text-sm text-text-muted">
-          Última actualización: diciembre de 2026 · Sitio web informativo de {siteConfig.brand.name}.
-        </p>
-      </header>
+  <!-- Hero Legal con fondo interactivo CyberMesh -->
+  <section class="relative overflow-hidden border-b border-border bg-bg py-14 sm:py-20">
+    <CyberMeshBackground client:idle />
 
-      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
-        <h2 class="text-lg font-bold text-text">1. Titular del Sitio Web</h2>
-        <p>
-          El presente aviso legal regula el acceso y uso del portal informativo{' '}
+    <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          Marco Legal · Ecuador &amp; LATAM
+        </p>
+        <h1 class="heading-display mt-3 text-text">
+          Aviso Legal y <span class="text-accent-text">Términos de Uso</span>
+        </h1>
+        <p class="mt-4 text-sm leading-relaxed text-text-muted sm:text-base">
+          Reglas claras y directas sobre el uso del portal corporativo de{' '}
+          <strong class="text-text">{siteConfig.brand.name}</strong>, propiedad intelectual y
+          alcance de nuestros servicios digitales.
+        </p>
+        <p class="mt-2 font-mono text-xs text-text-muted">
+          Portal corporativo informativo · Última actualización: diciembre de 2026
+        </p>
+      </div>
+
+      <!-- Indicadores clave (daisyUI stats) -->
+      <div class="stats stats-vertical mt-10 w-full border border-border bg-surface/85 shadow-sm backdrop-blur-md sm:stats-horizontal">
+        <div class="stat">
+          <div class="stat-title font-mono text-xs uppercase tracking-wider text-text-muted">
+            Naturaleza
+          </div>
+          <div class="stat-value text-2xl font-extrabold text-accent-text">100% Informativo</div>
+          <div class="stat-desc text-xs text-text-muted">Sin pagos en línea ni cobros automáticos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title font-mono text-xs uppercase tracking-wider text-text-muted">
+            Propiedad Intelectual
+          </div>
+          <div class="stat-value text-2xl font-extrabold text-text">Derechos Reservados</div>
+          <div class="stat-desc text-xs text-text-muted">Marcas, diseño y código protegidos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-title font-mono text-xs uppercase tracking-wider text-text-muted">
+            Jurisdicción
+          </div>
+          <div class="stat-value text-2xl font-extrabold text-signal">Ecuador</div>
+          <div class="stat-desc text-xs text-text-muted">Quito, Pichincha · República del Ecuador</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secciones claras y directas en tarjetas -->
+  <article class="relative overflow-hidden bg-surface py-16 sm:py-20">
+    <TopoWaveBackdrop />
+
+    <div class="relative z-10 mx-auto max-w-5xl space-y-6 px-4 sm:px-6 lg:px-8">
+      <section
+        style="--stagger-i: 0;"
+        class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-8"
+      >
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-accent/35 bg-accent/10 font-mono text-xs font-bold text-accent-text">
+            01
+          </span>
+          <h2 class="text-lg font-bold text-accent-text sm:text-xl">Titular del Sitio Web</h2>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-text-muted">
+          El presente aviso regula el acceso y uso del portal{' '}
           <strong class="text-text">{siteConfig.brand.domain}</strong>, titularidad de{' '}
           <strong class="text-text">{siteConfig.brand.name}</strong>, con sede en{' '}
           {siteConfig.contact.location}. Contacto oficial:{' '}
-          <ObfuscatedEmail email={siteConfig.contact.email} class="text-accent-text hover:underline" />{' '}
-          y teléfono {siteConfig.contact.phoneDisplay}.
+          <ObfuscatedEmail email={siteConfig.contact.email} class="font-semibold text-accent-text hover:underline" />{' '}
+          y teléfono/WhatsApp <strong class="text-text">{siteConfig.contact.phoneDisplay}</strong>.
         </p>
       </section>
 
-      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
-        <h2 class="text-lg font-bold text-text">2. Naturaleza Informativa del Portal</h2>
-        <p>
+      <section
+        style="--stagger-i: 1;"
+        class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-8"
+      >
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-accent/35 bg-accent/10 font-mono text-xs font-bold text-accent-text">
+            02
+          </span>
+          <h2 class="text-lg font-bold text-accent-text sm:text-xl">Naturaleza Informativa del Portal</h2>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-text-muted">
           Este sitio web tiene carácter estrictamente informativo y corporativo. No procesa compras
-          en línea ni recopila datos bancarios o de pago. Toda contratación de servicios TI,
-          ciberseguridad o desarrollo de software se formaliza mediante propuesta y acuerdo directo
-          con el cliente.
+          en línea ni recopila datos bancarios o tarjetas. Toda contratación de servicios TI,
+          ciberseguridad, servidores o desarrollo de software se formaliza mediante propuesta
+          técnica y acuerdo directo con el cliente.
         </p>
       </section>
 
-      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
-        <h2 class="text-lg font-bold text-text">3. Propiedad Intelectual</h2>
-        <p>
+      <section
+        style="--stagger-i: 2;"
+        class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-8"
+      >
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-accent/35 bg-accent/10 font-mono text-xs font-bold text-accent-text">
+            03
+          </span>
+          <h2 class="text-lg font-bold text-accent-text sm:text-xl">Propiedad Intelectual y Reserva de Código</h2>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-text-muted">
           Los textos, logotipos, arquitectura visual, código fuente y marcas de productos propios
-          (incluyendo BrokLite, Azelion MiniSOC, Propuesta Glow, Sortigital, Lyrax, myBC y UmzugEstimator KI) pertenecen a ECUADOR-IT o a sus
-          respectivos titulares. Queda prohibida su reproducción no autorizada fuera de los usos
-          permitidos en la sección de Kit de Marca.
+          (<strong class="text-text">BrokLite</strong>, <strong class="text-text">Azelion MiniSOC</strong>,{' '}
+          <strong class="text-text">Propuesta Glow</strong>, <strong class="text-text">Sortigital</strong>,{' '}
+          <strong class="text-text">Lyrax</strong>, <strong class="text-text">myBC</strong> y{' '}
+          <strong class="text-text">UmzugEstimator KI</strong>) pertenecen a ECUADOR-IT o a sus
+          respectivos titulares. El acceso al portal no cede derechos de propiedad intelectual ni
+          autoriza copia, descompilación o ingeniería inversa fuera de los usos permitidos en el
+          Kit de Marca.
         </p>
       </section>
 
-      <section class="space-y-3 text-sm leading-relaxed text-text-muted">
-        <h2 class="text-lg font-bold text-text">4. Uso del Asistente Virtual (IA)</h2>
-        <p>
-          Las respuestas generadas por el asistente virtual integrado tienen fines orientativos e
-          informativos y no constituyen oferta vinculante ni asesoría legal o pericial formal.
+      <section
+        style="--stagger-i: 3;"
+        class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-8"
+      >
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-signal/35 bg-signal/10 font-mono text-xs font-bold text-signal">
+            04
+          </span>
+          <h2 class="text-lg font-bold text-accent-text sm:text-xl">Uso del Asistente Virtual (IA)</h2>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-text-muted">
+          Las respuestas generadas por el asistente virtual integrado se ofrecen «tal cual» con
+          fines orientativos e informativos. Pueden contener imprecisiones y no constituyen oferta
+          comercial vinculante, dictamen legal ni peritaje informático formal.
+        </p>
+      </section>
+
+      <section
+        style="--stagger-i: 4;"
+        class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-8"
+      >
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-accent/35 bg-accent/10 font-mono text-xs font-bold text-accent-text">
+            05
+          </span>
+          <h2 class="text-lg font-bold text-accent-text sm:text-xl">Enlaces a Plataformas Propias y Terceros</h2>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-text-muted">
+          Cada plataforma SaaS enlazada desde nuestro catálogo opera de manera independiente bajo
+          sus propios términos de servicio y políticas de privacidad. Los enlaces externos (como
+          Google Maps o redes sociales) se abren únicamente bajo tu clic explícito.
+        </p>
+      </section>
+
+      <section
+        style="--stagger-i: 5;"
+        class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-8"
+      >
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-success/35 bg-success/10 font-mono text-xs font-bold text-success">
+            06
+          </span>
+          <h2 class="text-lg font-bold text-accent-text sm:text-xl">Legislación Aplicable</h2>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-text-muted">
+          El uso de este sitio web y cualquier controversia relacionada se rigen por las leyes
+          vigentes de la <strong class="text-text">República del Ecuador</strong>, con jurisdicción
+          en la ciudad de Quito, Pichincha.
         </p>
       </section>
     </div>

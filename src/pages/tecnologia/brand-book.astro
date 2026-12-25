@@ -1,52 +1,160 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import CyberMeshBackground from '@components/CyberMeshBackground';
+import TopoWaveBackdrop from '@components/TopoWaveBackdrop.astro';
 import { siteConfig } from '@/lib/data';
 
+const pdfHref = '/docs/ecuador-it-brand-book.pdf';
+
 const swatches = [
-  { name: 'Negro Enterprise', token: '--color-bg (Dark)', hex: '#000000' },
-  { name: 'Carbón Técnico', token: '--color-surface (Dark)', hex: '#141414' },
-  { name: 'Azul ECUADOR-IT', token: '--color-accent (Dark)', hex: '#1565D8' },
-  { name: 'Azul Corporativo', token: '--color-accent (Light)', hex: '#0B5ED7' },
-  { name: 'Señal Ciberseguridad', token: '--color-signal (Dark)', hex: '#FF7A52' },
-  { name: 'Slate Texto Claro', token: '--color-text (Light)', hex: '#0F172A' },
+  {
+    name: 'Azul Corporativo ECUADOR-IT',
+    hex: '#00406E',
+    rgb: 'RGB 0, 64, 110',
+    cmyk: 'CMYK 100, 64, 9, 44',
+  },
+  {
+    name: 'Celeste Tecnológico',
+    hex: '#58C2F0',
+    rgb: 'RGB 89, 194, 239',
+    cmyk: 'CMYK 62, 2, 0, 0',
+  },
+  {
+    name: 'Carmesí Institucional',
+    hex: '#880015',
+    rgb: 'RGB 136, 0, 21',
+    cmyk: 'CMYK 9, 100, 95, 44',
+  },
 ];
 ---
 
 <BaseLayout
   title={`Brand Book | ${siteConfig.brand.name}`}
-  description="Manual de identidad visual, paleta cromática oficial, tipografía Figtree y lineamientos de marca de ECUADOR-IT."
+  description="Manual de identidad visual oficial (PDF interactivo), paleta cromática, tipografía y lineamientos de marca de ECUADOR-IT."
   canonicalPath="/tecnologia/brand-book"
 >
-  <section class="border-b border-border bg-bg py-14 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
-        Tecnología · Identidad Visual
-      </p>
-      <h1 class="heading-display mt-3 text-text">Brand Book ECUADOR-IT</h1>
-      <p class="mt-4 max-w-2xl text-base text-text-muted sm:text-lg">
-        La creatividad sin estrategia se llama arte; la creatividad con estrategia construye marcas
-        confiables. Esta guía define los estándares visuales oficiales de ECUADOR-IT.
-      </p>
+  <!-- Hero con CyberMeshBackground -->
+  <section class="relative overflow-hidden border-b border-border bg-bg py-14 sm:py-20">
+    <CyberMeshBackground client:idle />
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          Tecnología · Identidad Visual Oficial
+        </p>
+        <h1 class="heading-display mt-3 text-text">
+          Brand Book <span class="text-accent-text">ECUADOR-IT</span>
+        </h1>
+        <p class="mt-4 text-base text-text-muted sm:text-lg">
+          La creatividad sin estrategia se llama arte; la creatividad con estrategia construye
+          marcas confiables. Consulta o descarga nuestro Manual de Marca oficial directamente sin
+          plugins externos.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a
+            href={pdfHref}
+            download="ECUADOR-IT-Brand-Book.pdf"
+            class="btn-press inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
+            Descargar Brand Book (PDF)
+          </a>
+          <a
+            href={pdfHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-press inline-flex items-center gap-2 rounded-lg border border-border bg-surface/90 px-5 py-3 text-sm font-semibold text-text backdrop-blur-md hover:border-accent-text hover:text-accent-text"
+          >
+            Abrir en pantalla completa ↗
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="bg-surface py-16">
-    <div class="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+  <!-- Visor Nativo Integrado del Brand Book PDF (0 plugins externos, 0 trackers) -->
+  <section class="border-b border-border bg-bg py-12 sm:py-16" aria-labelledby="titulo-visor-pdf">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="scroll-stagger overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl" style="--stagger-i: 0;">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg/90 px-5 py-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-signal" aria-hidden="true" />
+            <span class="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true" />
+            <span class="h-2.5 w-2.5 rounded-full bg-success" aria-hidden="true" />
+            <h2 id="titulo-visor-pdf" class="ml-2 font-mono text-xs font-semibold uppercase tracking-wider text-text">
+              EC-IT-Brand-Book.pdf
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              href={pdfHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-[11px] font-semibold text-text-muted transition-colors hover:border-accent-text hover:text-accent-text"
+            >
+              Pantalla completa ↗
+            </a>
+            <a
+              href={pdfHref}
+              download="ECUADOR-IT-Brand-Book.pdf"
+              class="rounded-md bg-accent px-3 py-1.5 font-mono text-[11px] font-semibold text-on-accent transition-colors hover:bg-accent-hover"
+            >
+              Descargar
+            </a>
+          </div>
+        </div>
+
+        <!-- Aviso amigable para móviles donde algunos navegadores abren mejor el PDF en visor nativo -->
+        <div class="flex items-center justify-between gap-3 border-b border-border bg-accent/10 px-5 py-2.5 text-xs text-text sm:hidden">
+          <span>En móvil puedes deslizar o abrir el PDF a pantalla completa.</span>
+          <a href={pdfHref} target="_blank" rel="noopener noreferrer" class="shrink-0 font-semibold text-accent-text underline">
+            Abrir ↗
+          </a>
+        </div>
+
+        <div class="relative bg-black/5 dark:bg-black">
+          <iframe
+            src={`${pdfHref}#view=FitH&navpanes=0`}
+            title="Visor oficial del Brand Book de ECUADOR-IT"
+            loading="lazy"
+            class="h-[68vh] min-h-[480px] w-full sm:h-[78vh] sm:min-h-[680px]"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paleta Cromática y Lineamientos Técnicos con TopoWaveBackdrop -->
+  <section class="relative overflow-hidden bg-surface py-16 sm:py-20">
+    <TopoWaveBackdrop />
+
+    <div class="relative z-10 mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
       <div>
-        <h2 class="heading-section text-text">Paleta Cromática Oficial (WCAG 2.2 AA/AAA)</h2>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          Sistema de Color
+        </p>
+        <h2 class="heading-section mt-2 text-text">
+          Paleta Cromática Oficial <span class="text-accent-text">ECUADOR-IT</span>
+        </h2>
+        <div class="mt-6 grid gap-5 sm:grid-cols-3">
           {
-            swatches.map((s) => (
-              <div class="rounded-xl border border-border bg-bg p-4">
+            swatches.map((s, idx) => (
+              <div
+                style={`--stagger-i: ${idx + 1};`}
+                class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-5 backdrop-blur-md"
+              >
                 <div
-                  class="h-16 w-full rounded-lg border border-border"
+                  class="h-24 w-full rounded-2xl border border-border shadow-inner"
                   style={`background-color: ${s.hex};`}
                   aria-hidden="true"
                 />
-                <p class="mt-3 text-sm font-bold text-text">{s.name}</p>
-                <p class="font-mono text-xs text-text-muted">
-                  {s.hex} · {s.token}
-                </p>
+                <p class="mt-4 text-base font-bold text-accent-text">{s.name}</p>
+                <div class="mt-2 space-y-1 font-mono text-xs text-text-muted">
+                  <p><strong class="text-text">HEX:</strong> {s.hex}</p>
+                  <p>{s.rgb}</p>
+                  <p>{s.cmyk}</p>
+                </div>
               </div>
             ))
           }
@@ -54,25 +162,32 @@ const swatches = [
       </div>
 
       <div class="grid gap-6 md:grid-cols-2">
-        <div class="rounded-2xl border border-border bg-bg p-6">
-          <h2 class="text-xl font-bold text-text">Tipografía Oficial: Figtree</h2>
+        <div
+          style="--stagger-i: 0;"
+          class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-7"
+        >
+          <h2 class="text-xl font-bold text-accent-text">Tipografía &amp; Slogan Oficial</h2>
           <p class="mt-2 text-sm leading-relaxed text-text-muted">
-            Utilizamos <strong>Figtree</strong> servida localmente (<em>self-hosted</em>, sin
-            Google Fonts externo) para garantizar claridad geométrica en pantallas de cualquier
-            resolución y cumplimiento total de privacidad DSGVO/TDDDG.
+            La identidad de marca emplea <strong class="text-text">SPARTAKUS</strong> para el
+            logotipo y <strong class="text-text">Decker / Negrita</strong> para el slogan oficial{' '}
+            <em>«En Tecnología su mejor aliado»</em>.
           </p>
         </div>
-        <div class="rounded-2xl border border-border bg-bg p-6">
-          <h2 class="text-xl font-bold text-text">Uso del Logotipo</h2>
+        <div
+          style="--stagger-i: 1;"
+          class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-7"
+        >
+          <h2 class="text-xl font-bold text-accent-text">Uso del Logotipo y Área de Respeto</h2>
           <p class="mt-2 text-sm leading-relaxed text-text-muted">
-            Mantenga siempre un área de respeto equivalente a la altura de la letra «E», no altere
-            las proporciones y descargue únicamente las variantes oficiales.
+            Mantenga siempre un margen de respeto mínimo de <strong class="text-text">1x</strong>{' '}
+            alrededor de los cuatro lados del logotipo, no altere sus proporciones y utilice
+            únicamente las versiones oficiales.
           </p>
           <a
             href="/tecnologia/descargar-logo"
-            class="mt-4 inline-flex text-sm font-semibold text-accent-text hover:underline"
+            class="btn-press mt-4 inline-flex items-center rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-on-accent hover:bg-accent-hover"
           >
-            Ir a Descargar Logo →
+            Ir a Descargar Logo
           </a>
         </div>
       </div>

@@ -70,8 +70,8 @@
       "title": "Nosotros",
       "links": [
         { "label": "Empresa", "href": "/nosotros" },
-        { "label": "Portafolio", "href": "/portafolio" },
         { "label": "Productos Propios", "href": "/productos" },
+        { "label": "Brand Book", "href": "/tecnologia/brand-book" },
         { "label": "Contacto", "href": "/contacto" }
       ],
       "featuredProductSlug": "mybc"
