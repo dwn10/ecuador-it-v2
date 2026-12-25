@@ -1,0 +1,76 @@
+# ==============================================================================
+# ECUADOR-IT v2 — Hostinger Apache / LiteSpeed (.htaccess)
+# Producción: https://www.ecuador-it.com/
+# ==============================================================================
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Forzar HTTPS + dominio canónico www.ecuador-it.com
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^ecuador-it\.com$ [NC]
+  RewriteRule ^ https://www.ecuador-it.com%{REQUEST_URI} [R=301,L]
+
+  # 2. Bloquear acceso web a archivos sensibles / ocultos (excepto .well-known)
+  RewriteRule ^\.well-known/ - [L]
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule \.(env|ini|log|sh|sql|bak|md)$ - [F,L]
+
+  # 3. Enrutamiento limpio para endpoints PHP (/api/contact y /api/chat)
+  RewriteRule ^api/contact/?$ api/contact.php [L,QSA]
+  RewriteRule ^api/chat/?$ api/chat.php [L,QSA]
+
+  # 4. Redirecciones 301 desde el WordPress anterior (preservación SEO)
+  RewriteRule ^catalogo-de-servicios/?$ /servicios [R=301,L]
+  RewriteRule ^ecuador-it-portafolio-2022/?$ /productos [R=301,L]
+  RewriteRule ^portafolio/?$ /productos [R=301,L]
+  RewriteRule ^brok-lite/?$ /productos/brok-lite [R=301,L]
+  RewriteRule ^ecuavoley-app/?$ /productos [R=301,L]
+  RewriteRule ^my-vk/?$ /productos/mybc [R=301,L]
+  RewriteRule ^myvk-presentacion/?$ /productos/mybc [R=301,L]
+  RewriteRule ^libro-de-marca/?$ /tecnologia/brand-book [R=301,L]
+  RewriteRule ^descargar-logo-2/?$ /tecnologia/descargar-logo [R=301,L]
+  RewriteRule ^seguridad-informatica/?$ /servicios/seguridad-informatica [R=301,L]
+  RewriteRule ^soporte-a-servidores/?$ /servicios/soporte-a-servidores [R=301,L]
+  RewriteRule ^soporte-tecnico/?$ /servicios/soporte-tecnico [R=301,L]
+  RewriteRule ^hosting-disenio-web/?$ /servicios/hosting-disenio-web [R=301,L]
+  RewriteRule ^desarrollo-de-sistemas/?$ /servicios/desarrollo-de-sistemas [R=301,L]
+  RewriteRule ^disenio-e-ilustracion/?$ /servicios/disenio-grafico [R=301,L]
+  RewriteRule ^politica-privacidad/?$ /privacidad [R=301,L]
+</IfModule>
+
+# 5. Las 6 Cabeceras de Seguridad HTTP (SecurityHeaders.com Grado A/A+)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
+  Header always unset X-Powered-By
+  Header always unset Server
+</IfModule>
+
+# 6. Compresión Gzip/Deflate para máximo rendimiento
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# 7. Caché inteligente de activos inmutables (_astro, imágenes, fuentes, video)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType video/webm "access plus 1 month"
+  ExpiresByType application/pdf "access plus 1 week"
+</IfModule>

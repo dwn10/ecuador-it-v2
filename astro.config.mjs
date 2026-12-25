@@ -5,6 +5,8 @@ import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
 const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+const isHostinger = process.env.HOSTINGER_BUILD === 'true';
+const isStaticOnly = isGitHubPages || isHostinger;
 
 export default defineConfig({
   site: isGitHubPages ? 'https://dwn10.github.io' : 'https://www.ecuador-it.com',
@@ -13,7 +15,7 @@ export default defineConfig({
   devToolbar: {
     enabled: false,
   },
-  ...(isGitHubPages
+  ...(isStaticOnly
     ? {}
     : {
         adapter: vercel({
@@ -28,5 +30,14 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      sourcemap: false,
+    },
+    esbuild: isStaticOnly
+      ? {
+          drop: ['console', 'debugger'],
+          legalComments: 'none',
+        }
+      : undefined,
   },
 });

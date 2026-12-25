@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "build:hostinger": "node scripts/build-hostinger.mjs",
+    "harden:hostinger": "npx -y bla-agents@latest harden dist/_astro",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro"

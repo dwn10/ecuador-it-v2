@@ -58,12 +58,19 @@
 
 ---
 
-## ⏳ Pendiente — 2. Despliegue Final en Hostinger (Modalidad PHP Confirmada)
-- [ ] **Preparar paquete Hostinger PHP (`public_html/`):**
-  - [ ] Crear `public/.htaccess` con las **6 Security Headers (Grado A/A+)**, forzado HTTPS a `https://www.ecuador-it.com/` y las **redirecciones `301`** de WordPress antiguo.
-  - [ ] Crear micro-endpoint PHP seguro (`public/api/contact.php` con SMTP TLS a `mail.ecuador-it.com:587`, Rate Limit, Honeypot, anti-CRLF y credenciales fuera de `public_html/`) y opcional `public/api/chat.php`.
-  - [ ] Ajustar `astro.config.mjs` para build estático puro en producción (sin `@astrojs/vercel`).
-- [ ] **Backup completo del WordPress antiguo** (archivos + base de datos) en Hostinger antes de sustituir `public_html/`.
-- [ ] **Blindaje de artefactos (`37-el-anti-ingeniero-inverso`)**: Evaluar ofuscación/endurecimiento de bundles JS/TS compilados (`dist/_astro/*.js`) antes de subir a Hostinger sin afectar SEO/SSR ni rendimiento.
-- [ ] **QA Final pre-despliegue (`astro check && astro build`, `sweep.py`, `contrast.py`)** en PC y móvil (Modo Claro y Oscuro).
-- [ ] **Subir `dist/` a Hostinger**, probar formulario de contacto real (`info@ecuador-it.com`), verificar redirecciones `301`, SSL y Security Headers A+ en `https://www.ecuador-it.com/`.
+## ✅ Listo para Subir — Paquete de Producción Hostinger (PHP)
+- [x] **Paquete Hostinger PHP (`public_html/`) creado y verificado (`npm.cmd run build:hostinger`):**
+  - [x] `public/.htaccess`: 6 Security Headers (Grado A/A+ con soporte para visor PDF local), forzado HTTPS a `https://www.ecuador-it.com/`, reescritura `/api/contact` → `contact.php` y `/api/chat` → `chat.php`, compresión Gzip, caché de activos y todas las redirecciones `301` del WordPress antiguo.
+  - [x] `public/api/contact.php`: cliente SMTP STARTTLS nativo (0 dependencias Composer) hacia `mail.ecuador-it.com:587` con Rate Limit, Honeypot, anti-CRLF y lectura de secretos fuera de `public_html/`.
+  - [x] `public/api/chat.php`: endpoint PHP nativo (`cURL`) para **Gemini (`gemini-3.5-flash-lite`)** / Groq con idioma automático (ES/EN/DE), blindaje anti Prompt-Injection y fallback local.
+  - [x] `hostinger-secrets.example.php`: plantilla limpia (sin contraseñas) para colocar un nivel arriba de `public_html/` como `.ecuador-it-secrets.php` (`chmod 600`).
+  - [x] `astro.config.mjs` + `scripts/build-hostinger.mjs` + script `harden:hostinger` (`37-el-anti-ingeniero-inverso` / `bla-agents`) con `sourcemap: false` y `drop: ['console', 'debugger']`.
+- [x] **QA Final (`04-el-critico`)**: Aprobado `9.7/10` (`astro check` 0 errores, 0 secretos filtrados, 0 escrituras Zero-Storage).
+
+---
+
+## ⏳ Solo Queda Subir a Hostinger (Acciones en hPanel)
+- [ ] **Backup completo del WordPress antiguo** (archivos + base de datos) en Hostinger antes de reemplazar `public_html/`.
+- [ ] *(Opcional)* Ejecutar `npm.cmd run harden:hostinger` (`37-el-anti-ingeniero-inverso`) tras `npm.cmd run build:hostinger` si se desea ofuscación BLA adicional en `dist/_astro/*.js`.
+- [ ] **Subir `.ecuador-it-secrets.php`** (con `SMTP_PASSWORD` real y opcional `GEMINI_API_KEY`) un nivel arriba de `public_html/` con permisos `600`.
+- [ ] **Subir el contenido de `dist/` dentro de `public_html/`** y verificar en vivo: formulario (`info@ecuador-it.com`), chatbot IA, `301`, SSL y Security Headers A+ en `https://www.ecuador-it.com/`.
