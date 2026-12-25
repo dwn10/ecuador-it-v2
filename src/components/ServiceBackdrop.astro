@@ -1,0 +1,102 @@
+---
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
+  {
+    slug === 'seguridad-informatica' && (
+      <>
+        <!-- Escaneo cibernético + retícula HUD sutil sobre el Hero 3D -->
+        <div class="service-scan-line absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-transparent via-[#63a8ff]/18 to-transparent" />
+        <svg
+          class="absolute -right-12 top-1/2 hidden h-[420px] w-[420px] -translate-y-1/2 text-[#63a8ff] opacity-20 lg:block"
+          viewBox="0 0 400 400"
+          fill="none"
+        >
+          <circle cx="200" cy="200" r="165" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8" />
+          <circle cx="200" cy="200" r="115" stroke="currentColor" stroke-width="1" opacity="0.7" />
+          <path d="M200 18 v24 M200 358 v24 M18 200 h24 M358 200 h24" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </>
+    )
+  }
+
+  {
+    slug === 'soporte-a-servidores' && (
+      <>
+        <!-- Rejilla técnica de infraestructura + pulso cyan sobre el Hero 3D -->
+        <div
+          class="absolute inset-0 opacity-[0.09]"
+          style="background-image: linear-gradient(to right, rgba(99,168,255,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(99,168,255,0.45) 1px, transparent 1px); background-size: 48px 48px;"
+        />
+        <div class="absolute -right-16 top-6 h-72 w-72 rounded-full bg-cyan-400/18 blur-3xl" />
+      </>
+    )
+  }
+
+  {
+    slug === 'soporte-tecnico' && (
+      <>
+        <!-- Ondas de señal de respuesta rápida sobre el Hero 3D -->
+        <div class="absolute right-10 top-1/2 hidden h-64 w-64 -translate-y-1/2 sm:block lg:right-20">
+          <span class="service-ripple absolute inset-0 rounded-full border border-[#2bd97c]/45" />
+          <span
+            class="service-ripple absolute inset-0 rounded-full border border-[#63a8ff]/40"
+            style="animation-delay: 1.4s;"
+          />
+        </div>
+        <div class="absolute -right-16 top-0 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
+      </>
+    )
+  }
+
+  {
+    slug === 'hosting-disenio-web' && (
+      <>
+        <!-- Retícula editorial de puntos + brillo índigo sobre el Hero 3D -->
+        <div
+          class="absolute inset-0 opacity-[0.12]"
+          style="background-image: radial-gradient(circle, rgba(99,168,255,0.75) 1px, transparent 1px); background-size: 28px 28px;"
+        />
+        <div class="absolute right-0 top-0 h-72 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
+      </>
+    )
+  }
+
+  {
+    slug === 'desarrollo-de-sistemas' && (
+      <>
+        <!-- Constelación vectorial de nodos API sobre el Hero 3D -->
+        <svg
+          class="absolute right-0 top-0 hidden h-full w-full max-w-2xl text-[#63a8ff] opacity-20 md:block"
+          viewBox="0 0 600 400"
+          fill="none"
+        >
+          <path d="M80 80 L240 130 L390 70 L520 170 L360 280 L190 250 Z" stroke="currentColor" stroke-width="1.2" />
+          <path d="M240 130 L360 280 M240 130 L190 250 M390 70 L360 280" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="80" cy="80" r="4" fill="currentColor" />
+          <circle cx="240" cy="130" r="5" fill="currentColor" />
+          <circle cx="390" cy="70" r="4" fill="currentColor" />
+          <circle cx="520" cy="170" r="5" fill="currentColor" />
+          <circle cx="360" cy="280" r="4" fill="currentColor" />
+          <circle cx="190" cy="250" r="4" fill="currentColor" />
+        </svg>
+        <div class="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl" />
+      </>
+    )
+  }
+
+  {
+    slug === 'disenio-grafico' && (
+      <>
+        <!-- Orbes cromáticos creativos sobre el Hero 3D -->
+        <div class="absolute right-12 top-8 h-72 w-72 rounded-full bg-amber-400/18 blur-3xl" />
+        <div class="absolute bottom-0 right-1/4 h-64 w-72 rounded-full bg-[#ff7a52]/16 blur-3xl" />
+      </>
+    )
+  }
+</div>

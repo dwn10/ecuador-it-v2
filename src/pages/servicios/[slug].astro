@@ -1,25 +1,69 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ParallaxDepthImage from '@components/ParallaxDepthImage';
+import ServiceBackdrop from '@components/ServiceBackdrop.astro';
+import TopoWaveBackdrop from '@components/TopoWaveBackdrop.astro';
 import { servicesData, siteConfig, getWhatsAppHref } from '@/lib/data';
 import type { ServiceItem } from '@schemas/content';
 
 export function getStaticPaths() {
-  return servicesData.map((service) => ({
+  return servicesData.map((service, index) => ({
     params: { slug: service.slug },
-    props: { service },
+    props: {
+      service,
+      currentIndex: index,
+      prevService: servicesData[(index - 1 + servicesData.length) % servicesData.length],
+      nextService: servicesData[(index + 1) % servicesData.length],
+    },
   }));
 }
 
 interface Props {
   service: ServiceItem;
+  currentIndex: number;
+  prevService: ServiceItem;
+  nextService: ServiceItem;
 }
 
-const { service } = Astro.props;
+const { service, currentIndex, prevService, nextService } = Astro.props;
+const totalServices = servicesData.length;
 const otherServices = servicesData.filter((s) => s.slug !== service.slug);
 const whatsappHref = getWhatsAppHref(
   `Hola ECUADOR-IT, deseo más información sobre el servicio de ${service.title}.`,
 );
+
+const moduleAccentMap: Record<string, { iconBox: string; badge: string; dot: string }> = {
+  accent: {
+    iconBox: 'border-accent/35 bg-accent/10 text-accent-text',
+    badge: 'border-accent/30 bg-accent/10 text-accent-text',
+    dot: 'bg-accent-text',
+  },
+  signal: {
+    iconBox: 'border-signal/35 bg-signal/10 text-signal',
+    badge: 'border-signal/30 bg-signal/10 text-signal',
+    dot: 'bg-signal',
+  },
+  success: {
+    iconBox: 'border-success/35 bg-success/10 text-success',
+    badge: 'border-success/30 bg-success/10 text-success',
+    dot: 'bg-success',
+  },
+  cyan: {
+    iconBox: 'border-cyan-500/35 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
+    badge: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
+    dot: 'bg-cyan-500',
+  },
+  violet: {
+    iconBox: 'border-violet-500/35 bg-violet-500/10 text-violet-600 dark:text-violet-400',
+    badge: 'border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400',
+    dot: 'bg-violet-500',
+  },
+  amber: {
+    iconBox: 'border-amber-500/35 bg-amber-500/10 text-amber-600 dark:text-amber-400',
+    badge: 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400',
+    dot: 'bg-amber-500',
+  },
+};
 
 const serviceSchema = {
   '@context': 'https://schema.org',
@@ -57,6 +101,7 @@ const jsonLd = faqSchema ? [serviceSchema, faqSchema] : [serviceSchema];
   canonicalPath={`/servicios/${service.slug}`}
   jsonLd={jsonLd}
 >
+  <!-- Hero 3D Parallax del Servicio -->
   <section class="relative overflow-hidden border-b border-border bg-black py-16 text-white sm:py-24">
     <div class="absolute inset-0">
       <ParallaxDepthImage
@@ -74,7 +119,10 @@ const jsonLd = faqSchema ? [serviceSchema, faqSchema] : [serviceSchema];
       />
     </div>
 
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Efecto ambiental temático al comienzo (GPU-only, 0 KB JS) -->
+    <ServiceBackdrop slug={service.slug} />
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <nav aria-label="Ruta de navegación" class="mb-6 flex items-center gap-2 text-xs text-white/70">
         <a href="/" class="hover:text-white">Inicio</a>
         <span aria-hidden="true">/</span>
@@ -83,10 +131,20 @@ const jsonLd = faqSchema ? [serviceSchema, faqSchema] : [serviceSchema];
         <span class="text-[#63a8ff]">{service.title}</span>
       </nav>
 
-      <span class="rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-[#63a8ff] backdrop-blur-md">
-        {service.category}
-      </span>
-      <h1 class="heading-display mt-4 max-w-4xl text-white">{service.title}</h1>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-[#63a8ff] backdrop-blur-md">
+          {service.category}
+        </span>
+        {
+          service.subtitle && (
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/80 backdrop-blur-md">
+              {service.subtitle}
+            </span>
+          )
+        }
+      </div>
+
+      <h1 class="heading-display mt-4 max-w-4xl text-[#63a8ff]">{service.title}</h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
         {service.fullDesc}
       </p>
@@ -107,14 +165,125 @@ const jsonLd = faqSchema ? [serviceSchema, faqSchema] : [serviceSchema];
           Consultar por WhatsApp
         </a>
       </div>
+
+      {
+        service.stats && service.stats.length > 0 && (
+          <div class="stats stats-vertical mt-12 w-full border border-white/15 bg-black/60 text-white shadow-xl backdrop-blur-md sm:stats-horizontal">
+            {service.stats.map((stat) => (
+              <div class="stat">
+                <div class="stat-title font-mono text-xs uppercase tracking-wider text-white/65">
+                  {stat.label}
+                </div>
+                <div
+                  class={`stat-value text-2xl font-extrabold ${
+                    stat.accent === 'signal'
+                      ? 'text-[#ff7a52]'
+                      : stat.accent === 'text'
+                        ? 'text-white'
+                        : 'text-[#63a8ff]'
+                  }`}
+                >
+                  {stat.value}
+                </div>
+                <div class="stat-desc text-xs text-white/70">{stat.desc}</div>
+              </div>
+            ))}
+          </div>
+        )
+      }
     </div>
   </section>
 
-  <!-- Alcance y Entregables -->
-  <section class="bg-surface py-16">
-    <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-      <div class="rounded-2xl border border-border bg-bg p-6 sm:p-8" id="forense">
-        <h2 class="text-xl font-bold text-text">Áreas de Cobertura</h2>
+  <!-- Módulos Especializados (Bento Grid limpio con Spotlight y .scroll-stagger) -->
+  {
+    service.modules && service.modules.length > 0 && (
+      <section class="border-b border-border bg-bg py-16 sm:py-20" aria-labelledby="titulo-modulos">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="scroll-stagger max-w-3xl" style="--stagger-i: 0;">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+              Especialidades de {service.title}
+            </p>
+            <h2 id="titulo-modulos" class="heading-section mt-2 text-text">
+              Cobertura técnica <span class="text-accent-text">integral</span>
+            </h2>
+            <p class="mt-2 text-sm text-text-muted sm:text-base">
+              Evaluamos sus necesidades reales y aplicamos controles, pruebas y metodologías
+              adaptadas a cada entorno operativo.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {service.modules.map((mod, idx) => {
+              const style = moduleAccentMap[mod.accent ?? 'accent'] ?? moduleAccentMap.accent;
+              return (
+                <article
+                  id={mod.id}
+                  style={`--stagger-i: ${(idx % 3) + 1};`}
+                  class="card-enterprise bento-spotlight scroll-stagger flex scroll-mt-24 flex-col rounded-3xl bg-surface p-6 sm:p-7"
+                >
+                  <div class="flex items-center justify-between gap-3">
+                    <span
+                      class={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border ${style.iconBox}`}
+                      aria-hidden="true"
+                    >
+                      {mod.icon === 'clipboard' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg>
+                      )}
+                      {mod.icon === 'code' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                      )}
+                      {mod.icon === 'terminal' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5" /><line x1="12" x2="20" y1="19" y2="19" /></svg>
+                      )}
+                      {mod.icon === 'shield' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /><path d="m9 12 2 2 4-4" /></svg>
+                      )}
+                      {mod.icon === 'search' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                      )}
+                      {mod.icon === 'scale' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="M7 21h10" /><path d="M12 3v18" /><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg>
+                      )}
+                      {!['clipboard', 'code', 'terminal', 'shield', 'search', 'scale'].includes(mod.icon) && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /></svg>
+                      )}
+                    </span>
+                    <span class={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${style.badge}`}>
+                      {mod.badge}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-4 text-lg font-bold text-accent-text">{mod.title}</h3>
+                  <ul class="mt-4 space-y-2.5 text-xs leading-relaxed text-text-muted sm:text-sm">
+                    {mod.items.map((item) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Alcance, Entregables, FAQs y Servicio Personalizado con fondo topográfico estandarizado -->
+  <section class="relative overflow-hidden bg-surface py-16 sm:py-20">
+    <TopoWaveBackdrop />
+
+    <div class="relative z-10 mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div
+        style="--stagger-i: 0;"
+        class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-8"
+      >
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+          Alcance Operativo
+        </p>
+        <h2 class="mt-2 text-xl font-bold text-text">Áreas de Cobertura</h2>
         <ul class="mt-5 space-y-3 text-sm text-text-muted">
           {
             service.highlights.map((item) => (
@@ -127,8 +296,14 @@ const jsonLd = faqSchema ? [serviceSchema, faqSchema] : [serviceSchema];
         </ul>
       </div>
 
-      <div class="rounded-2xl border border-border bg-bg p-6 sm:p-8" id="peritaje">
-        <h2 class="text-xl font-bold text-text">Entregables y Resultados</h2>
+      <div
+        style="--stagger-i: 1;"
+        class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-8"
+      >
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-signal">
+          Valor Concreto
+        </p>
+        <h2 class="mt-2 text-xl font-bold text-text">Entregables y Resultados</h2>
         <ul class="mt-5 space-y-3 text-sm text-text-muted">
           {
             service.deliverables.map((item) => (
@@ -142,44 +317,116 @@ const jsonLd = faqSchema ? [serviceSchema, faqSchema] : [serviceSchema];
       </div>
     </div>
 
+    <!-- Preguntas Frecuentes (daisyUI collapse-plus) -->
     {
       service.faqs.length > 0 && (
-        <div class="mx-auto mt-14 max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 class="heading-section text-text">Preguntas Frecuentes</h2>
+        <div class="scroll-stagger relative z-10 mx-auto mt-16 max-w-4xl px-4 sm:px-6 lg:px-8" style="--stagger-i: 2;">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
+            Dudas Clave
+          </p>
+          <h2 class="heading-section mt-2 text-text">Preguntas Frecuentes</h2>
           <div class="mt-6 space-y-3">
-            {service.faqs.map((faq) => (
-              <details class="group rounded-xl border border-border bg-bg p-5">
-                <summary class="cursor-pointer list-none font-semibold text-text">
-                  <span class="flex items-center justify-between gap-4">
-                    <span>{faq.question}</span>
-                    <span class="font-mono text-accent-text group-open:rotate-45 transition-transform">+</span>
-                  </span>
-                </summary>
-                <p class="mt-3 text-sm leading-relaxed text-text-muted">{faq.answer}</p>
-              </details>
+            {service.faqs.map((faq, idx) => (
+              <div class="collapse collapse-plus rounded-2xl border border-border bg-bg/90 backdrop-blur-md">
+                <input
+                  type="radio"
+                  name={`faq-${service.slug}`}
+                  checked={idx === 0}
+                  aria-label={faq.question}
+                />
+                <div class="collapse-title text-sm font-semibold text-accent-text sm:text-base">
+                  {faq.question}
+                </div>
+                <div class="collapse-content text-sm leading-relaxed text-text-muted">
+                  <p>{faq.answer}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       )
     }
+
+    <!-- CTA Servicio Personalizado (rescatado y modernizado de la web original) -->
+    <div class="scroll-stagger relative z-10 mx-auto mt-16 max-w-5xl px-4 sm:px-6 lg:px-8" style="--stagger-i: 3;">
+      <div class="card-enterprise bento-spotlight flex flex-col items-start justify-between gap-6 rounded-3xl bg-bg/90 p-7 backdrop-blur-md sm:flex-row sm:items-center sm:p-9">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-signal">
+            Servicio Personalizado
+          </p>
+          <h2 class="mt-2 text-xl font-bold text-accent-text sm:text-2xl">
+            ¿Necesita una propuesta adaptada a su empresa?
+          </h2>
+          <p class="mt-2 text-sm text-text-muted">
+            Evaluamos sus necesidades y diseñamos la solución adecuada para cada escenario, con
+            acompañamiento directo en Quito, Ecuador y LATAM.
+          </p>
+        </div>
+        <a
+          href="/contacto"
+          class="btn-press shrink-0 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+        >
+          Solicitar Servicios
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- Otros Servicios -->
-  <section class="border-t border-border bg-bg py-14">
+  <section class="border-t border-border bg-bg py-14 pb-24 sm:pb-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-lg font-bold text-text">Otros servicios de ECUADOR-IT</h2>
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-lg font-bold text-text">
+          Otros servicios de <span class="text-accent-text">ECUADOR-IT</span>
+        </h2>
+        <a href="/servicios" class="text-xs font-semibold text-accent-text hover:underline">
+          Ver todos los servicios
+        </a>
+      </div>
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {
           otherServices.map((item) => (
             <a
               href={`/servicios/${item.slug}`}
-              class="card-enterprise p-4 text-sm font-semibold text-text hover:text-accent-text"
+              class="card-enterprise bento-spotlight rounded-2xl bg-surface p-4 text-sm font-semibold text-text transition-colors hover:text-accent-text"
             >
-              {item.title} →
+              <p class="font-mono text-[10px] uppercase tracking-wider text-text-muted">
+                {item.category}
+              </p>
+              <p class="mt-1">{item.title}</p>
             </a>
           ))
         }
       </div>
     </div>
   </section>
+
+  <!-- Navegador flotante inferior entre servicios (igual que /productos/[slug]) -->
+  <nav
+    data-no-read="true"
+    aria-label="Cambiar de servicio"
+    class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2 sm:bottom-5"
+  >
+    <div class="inline-flex items-center gap-1 rounded-full border border-border bg-surface/90 p-1 shadow-xl backdrop-blur-xl">
+      <a
+        href={`/servicios/${prevService.slug}`}
+        title={`Anterior: ${prevService.title}`}
+        aria-label={`Servicio anterior: ${prevService.title}`}
+        class="btn-press inline-flex h-8 w-8 items-center justify-center rounded-full text-text transition-colors hover:bg-bg hover:text-accent-text"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </a>
+      <span class="px-2 font-mono text-[11px] font-bold tracking-wider text-text">
+        {String(currentIndex + 1).padStart(2, '0')}/{String(totalServices).padStart(2, '0')}
+      </span>
+      <a
+        href={`/servicios/${nextService.slug}`}
+        title={`Siguiente: ${nextService.title}`}
+        aria-label={`Siguiente servicio: ${nextService.title}`}
+        class="btn-press inline-flex h-8 w-8 items-center justify-center rounded-full text-text transition-colors hover:bg-bg hover:text-accent-text"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    </div>
+  </nav>
 </BaseLayout>

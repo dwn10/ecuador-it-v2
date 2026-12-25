@@ -378,6 +378,37 @@
   animation-play-state: paused;
 }
 
+/* --- Efectos ambientales por servicio (ServiceBackdrop, GPU-only 0 KB JS) --- */
+@keyframes service-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(520%);
+  }
+}
+
+.service-scan-line {
+  animation: service-scan 7s linear infinite;
+  will-change: transform;
+}
+
+@keyframes service-ripple {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.service-ripple {
+  animation: service-ripple 3.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
 /* --- Accesibilidad obligatoria (prefers-reduced-motion) --- */
 @media (prefers-reduced-motion: reduce) {
   .scroll-stagger {

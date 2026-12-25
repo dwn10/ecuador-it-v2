@@ -1,6 +1,7 @@
 ---
 import { navigationData, productsData, siteConfig, getWhatsAppHref } from '@/lib/data';
 import ObfuscatedEmail from '@components/ObfuscatedEmail.astro';
+import TopoWaveBackdrop from '@components/TopoWaveBackdrop.astro';
 
 const currentYear = new Date().getFullYear();
 const whatsappHref = getWhatsAppHref();
@@ -31,8 +32,9 @@ function findProduct(slug: string) {
     </div>
   </div>
 
-  <!-- 4 Columnas Principales + Productos Propios Destacados (con banner de circuitos/candado de fondo) -->
+  <!-- 4 Columnas Principales + Productos Propios Destacados (ondas topográficas + emblema de circuitos) -->
   <div class="relative overflow-hidden">
+    <TopoWaveBackdrop />
     <img
       src="/images/ec-it-core.svg"
       alt=""
@@ -41,7 +43,7 @@ function findProduct(slug: string) {
       decoding="async"
       class="pointer-events-none absolute -right-8 bottom-4 h-80 w-auto select-none object-contain opacity-[0.14] dark:opacity-25 lg:bottom-auto lg:right-4 lg:top-1/2 lg:h-[460px] lg:-translate-y-1/2 xl:h-[520px]"
     />
-    <div class="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       {
         navigationData.footerColumns.map((col) => {

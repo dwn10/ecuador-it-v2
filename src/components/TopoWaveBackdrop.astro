@@ -1,0 +1,47 @@
+---
+/**
+ * Fondo estandarizado de líneas topográficas / ondas vectoriales finas (SVG inline).
+ * 0 KB JS, 0 peticiones externas, adaptable a Modo Claro y Modo Oscuro sin cortes.
+ */
+---
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 overflow-hidden"
+  style="mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);"
+>
+  <!-- Halos ambientales ultra-suaves (azul corporativo + coral) -->
+  <div class="absolute -left-24 top-16 h-80 w-80 rounded-full bg-accent/10 blur-3xl dark:bg-accent/16" />
+  <div class="absolute -right-24 bottom-16 h-80 w-80 rounded-full bg-signal/8 blur-3xl dark:bg-signal/14" />
+
+  <!-- Ondas y curvas topográficas vectoriales finas -->
+  <svg
+    class="h-full w-full text-accent-text opacity-[0.14] dark:opacity-[0.18]"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    fill="none"
+  >
+    <g stroke="currentColor" stroke-width="1">
+      <path d="M-120 120 C 220 40, 480 260, 820 180 C 1100 110, 1280 220, 1560 140" opacity="0.55" />
+      <path d="M-120 165 C 240 85, 500 305, 840 225 C 1120 155, 1300 265, 1560 185" opacity="0.7" />
+      <path d="M-120 210 C 260 130, 520 350, 860 270 C 1140 200, 1320 310, 1560 230" opacity="0.85" />
+      <path d="M-120 255 C 280 175, 540 395, 880 315 C 1160 245, 1340 355, 1560 275" opacity="0.6" />
+
+      <path d="M-120 470 C 180 560, 460 390, 780 480 C 1060 560, 1260 410, 1560 500" opacity="0.5" />
+      <path d="M-120 515 C 200 605, 480 435, 800 525 C 1080 605, 1280 455, 1560 545" opacity="0.75" />
+      <path d="M-120 560 C 220 650, 500 480, 820 570 C 1100 650, 1300 500, 1560 590" opacity="0.9" />
+      <path d="M-120 605 C 240 695, 520 525, 840 615 C 1120 695, 1320 545, 1560 635" opacity="0.65" />
+
+      <path d="M-120 760 C 260 690, 560 860, 920 770 C 1180 705, 1340 820, 1560 760" opacity="0.55" />
+      <path d="M-120 805 C 280 735, 580 905, 940 815 C 1200 750, 1360 865, 1560 805" opacity="0.4" />
+    </g>
+
+    <!-- Anillos topográficos sutiles en extremos -->
+    <g stroke="currentColor" stroke-width="0.9" opacity="0.45">
+      <ellipse cx="140" cy="340" rx="180" ry="74" transform="rotate(-12 140 340)" />
+      <ellipse cx="140" cy="340" rx="125" ry="50" transform="rotate(-12 140 340)" />
+      <ellipse cx="1310" cy="640" rx="210" ry="86" transform="rotate(14 1310 640)" />
+      <ellipse cx="1310" cy="640" rx="145" ry="58" transform="rotate(14 1310 640)" />
+    </g>
+  </svg>
+</div>

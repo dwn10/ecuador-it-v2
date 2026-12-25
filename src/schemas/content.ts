@@ -99,13 +99,32 @@ export const FaqItemSchema = z.object({
   answer: z.string().min(10).max(500),
 });
 
+export const ServiceModuleSchema = z.object({
+  id: z.string().min(1).max(40).optional(),
+  title: z.string().min(1).max(80),
+  badge: z.string().min(1).max(40),
+  icon: z.string().min(1).max(40),
+  accent: z.enum(['accent', 'signal', 'success', 'cyan', 'violet', 'amber']).optional().default('accent'),
+  items: z.array(z.string().min(1).max(140)).min(1),
+});
+
+export const ServiceStatSchema = z.object({
+  label: z.string().min(1).max(40),
+  value: z.string().min(1).max(32),
+  desc: z.string().min(1).max(90),
+  accent: z.enum(['accent', 'text', 'signal']).optional().default('accent'),
+});
+
 export const ServiceSchema = z.object({
   slug: z.string().min(1).max(80),
   title: z.string().min(1).max(80),
+  subtitle: z.string().min(1).max(140).optional(),
   shortDesc: z.string().min(1).max(200),
   fullDesc: z.string().min(1).max(800),
   icon: z.string().min(1).max(40),
   category: z.string().min(1).max(40),
+  stats: z.array(ServiceStatSchema).optional(),
+  modules: z.array(ServiceModuleSchema).optional(),
   highlights: z.array(z.string().min(1).max(120)).min(1),
   deliverables: z.array(z.string().min(1).max(140)).min(1),
   seoTitle: z.string().min(1).max(80),

@@ -2,179 +2,619 @@
   {
     "slug": "seguridad-informatica",
     "title": "Seguridad Informática",
+    "subtitle": "Asesoramiento en seguridad lógica y física · ISO-27001 · OWASP · Cómputo Forense",
     "shortDesc": "Ethical Hacking, Auditoría Informática, Pruebas Pentesting, Peritaje Informático, Cómputo Forense, ISO-27001 y COBIT.",
-    "fullDesc": "Establecemos y ejecutamos procedimientos seguros y buenas prácticas internacionales que garantizan la protección integral de sus sistemas de información, control de accesos y continuidad del negocio frente a las amenazas cibernéticas actuales.",
+    "fullDesc": "Establecemos y ejecutamos procedimientos seguros y buenas prácticas internacionales que garantizan la protección integral sobre sus sistemas de información y el control de accesos, manteniendo protegidos los datos de su organización frente a las amenazas informáticas actuales.",
     "icon": "shield",
     "category": "Ciberseguridad",
+    "stats": [
+      {
+        "label": "Pruebas Ofensivas",
+        "value": "OWASP & CEH",
+        "desc": "Pentesting autorizado, XSS, SQLi y control de accesos",
+        "accent": "accent"
+      },
+      {
+        "label": "Cumplimiento",
+        "value": "ISO 27001 / 27002",
+        "desc": "Políticas, controles de seguridad y gobierno TI COBIT",
+        "accent": "text"
+      },
+      {
+        "label": "Evidencia Digital",
+        "value": "Forense & Peritaje",
+        "desc": "Cadena de custodia, imágenes offline y análisis RAM",
+        "accent": "signal"
+      }
+    ],
+    "modules": [
+      {
+        "id": "auditoria",
+        "title": "Auditoría Informática",
+        "badge": "Diagnóstico TIC",
+        "icon": "clipboard",
+        "accent": "accent",
+        "items": [
+          "Auditoría informática integral de infraestructura",
+          "Auditoría de la gestión de TICs",
+          "Auditoría de los datos y trazabilidad",
+          "Auditoría de seguridad lógica",
+          "Auditoría de seguridad física"
+        ]
+      },
+      {
+        "id": "aplicaciones",
+        "title": "Seguridad en Aplicaciones",
+        "badge": "AppSec & Hardening",
+        "icon": "code",
+        "accent": "cyan",
+        "items": [
+          "Auditorías de código fuente",
+          "Análisis de seguridad en aplicaciones móviles",
+          "Análisis de vulnerabilidades web con OWASP",
+          "Instalación y endurecimiento de Certificados SSL/TLS",
+          "Hardening de servidores GNU/Linux"
+        ]
+      },
+      {
+        "id": "ethical-hacking",
+        "title": "Ethical Hacking",
+        "badge": "Red Team · Pentesting",
+        "icon": "terminal",
+        "accent": "signal",
+        "items": [
+          "Test de penetración (Pentesting) controlado y autorizado",
+          "Test de vulnerabilidades OWASP: XSS y SQL Injection",
+          "Detección de brechas antes de que sean explotadas",
+          "Pruebas de concepto (PoC) y plan de remediación"
+        ]
+      },
+      {
+        "id": "normativa",
+        "title": "Seguridad de la Información",
+        "badge": "ISO 27001 · 27002",
+        "icon": "shield",
+        "accent": "violet",
+        "items": [
+          "Asesoramiento en ISO/IEC 27001",
+          "Diseño de políticas de seguridad de la información",
+          "Implementación de controles ISO/IEC 27002 y marco COBIT",
+          "Asesoramiento en soluciones de seguridad de la información"
+        ]
+      },
+      {
+        "id": "forense",
+        "title": "Cómputo Forense",
+        "badge": "Evidencia Digital",
+        "icon": "search",
+        "accent": "amber",
+        "items": [
+          "Recopilación técnica de la información",
+          "Establecimiento y preservación de cadena de custodia",
+          "Recuperación de archivos borrados",
+          "Generación y montaje de imágenes para análisis offline o pasivo",
+          "Recuperación y análisis de datos de memoria RAM"
+        ]
+      },
+      {
+        "id": "peritaje",
+        "title": "Peritaje Informático",
+        "badge": "Soporte Pericial",
+        "icon": "scale",
+        "accent": "success",
+        "items": [
+          "Análisis pericial de incidentes y evidencias digitales",
+          "Verificación de integridad, autenticidad y trazabilidad",
+          "Elaboración de informes técnicos periciales claros",
+          "Acompañamiento especializado adaptado a cada caso"
+        ]
+      }
+    ],
     "highlights": [
-      "Ethical Hacking y Pruebas de Penetración (Pentesting)",
+      "Ethical Hacking y Pruebas de Penetración (Pentesting OWASP)",
       "Auditoría Informática de gestión TIC, datos, seguridad lógica y física",
+      "Seguridad en aplicaciones web, móviles, código fuente y hardening GNU/Linux",
       "Peritaje Informático y Cómputo Forense con cadena de custodia",
-      "Consultoría y alineamiento ISO-27001 y gobierno TI COBIT"
+      "Consultoría y alineamiento ISO/IEC 27001, ISO 27002 y COBIT"
     ],
     "deliverables": [
-      "Informe ejecutivo y técnico de vulnerabilidades priorizadas",
-      "Pruebas de concepto (PoC) y plan de remediación accionable",
-      "Políticas de seguridad lógica, física y control de accesos",
+      "Informe ejecutivo y técnico de vulnerabilidades priorizadas por criticidad",
+      "Pruebas de concepto (PoC) verificables y plan de remediación accionable",
+      "Políticas de seguridad lógica, física, control de accesos y normativa ISO",
+      "Informes forenses y periciales con cadena de custodia documentada",
       "Re-test de verificación tras aplicar las correcciones"
     ],
     "seoTitle": "Seguridad Informática y Ethical Hacking | ECUADOR-IT",
-    "seoDescription": "Auditoría informática, Pentesting, Ethical Hacking, Cómputo Forense, Peritaje e ISO-27001 en Ecuador con ECUADOR-IT.",
+    "seoDescription": "Auditoría informática, Pentesting OWASP, Ethical Hacking, Cómputo Forense, Peritaje e ISO-27001/27002 en Ecuador con ECUADOR-IT.",
     "heroImage": "/images/hero-quantum-shield.webp",
     "heroDepth": "/images/hero-quantum-shield-depth.webp",
     "faqs": [
       {
         "question": "¿En qué consiste una prueba de Ethical Hacking (Pentesting)?",
-        "answer": "Simulamos ataques controlados y autorizados sobre su infraestructura, aplicaciones web o redes para identificar brechas reales antes de que sean explotadas por atacantes externos."
+        "answer": "Simulamos ataques controlados y autorizados sobre su infraestructura, aplicaciones web, móviles o redes bajo metodología OWASP (XSS, SQL Injection, control de accesos) para identificar brechas reales antes de que sean explotadas por atacantes externos."
       },
       {
-        "question": "¿Acompañan procesos de certificación ISO-27001 y marco COBIT?",
-        "answer": "Sí, evaluamos el nivel de madurez actual de su organización, definimos controles técnicos y documentales y acompañamos la implementación paso a paso."
+        "question": "¿Acompañan procesos de certificación ISO-27001, controles ISO-27002 y marco COBIT?",
+        "answer": "Sí, evaluamos el nivel de madurez actual de su organización, diseñamos políticas de seguridad de la información, definimos controles técnicos y documentales y acompañamos la implementación paso a paso."
+      },
+      {
+        "question": "¿Cómo funciona el servicio de Cómputo Forense y Peritaje Informático?",
+        "answer": "Realizamos la recopilación de evidencia digital preservando la cadena de custodia, generamos imágenes forenses para análisis offline/pasivo, recuperamos archivos borrados o datos en memoria RAM y emitimos informes técnicos claros."
       }
     ]
   },
   {
     "slug": "soporte-a-servidores",
     "title": "Soporte a Servidores",
+    "subtitle": "Asesoría técnica para servidores en plataformas GNU/Linux y Windows",
     "shortDesc": "Asesoría técnica, administración y endurecimiento para servidores en plataformas GNU/Linux y Windows.",
-    "fullDesc": "El servidor es el corazón operativo de su empresa. Aseguramos la máxima fiabilidad, rendimiento y protección en servicios centrales como correo electrónico, aplicaciones empresariales, bases de datos, web y archivos.",
+    "fullDesc": "El servidor es el corazón operativo de su empresa. Aseguramos la máxima fiabilidad, rendimiento y protección en servicios centrales como correo electrónico, aplicaciones empresariales, bases de datos, web y archivos, con soluciones óptimas y costos controlados.",
     "icon": "server",
     "category": "Infraestructura",
+    "stats": [
+      {
+        "label": "Plataformas",
+        "value": "GNU/Linux & Win",
+        "desc": "Administración remota y presencial On-Premise o Cloud",
+        "accent": "accent"
+      },
+      {
+        "label": "Seguridad",
+        "value": "Hardening & Lynis",
+        "desc": "Endurecimiento, SSL/TLS y auditoría preventiva",
+        "accent": "text"
+      },
+      {
+        "label": "Continuidad",
+        "value": "Alta Disponibilidad",
+        "desc": "Correo Zimbra, DNS, proxy, respaldos y monitoreo",
+        "accent": "signal"
+      }
+    ],
+    "modules": [
+      {
+        "id": "gnu-linux",
+        "title": "Soporte Técnico GNU/Linux",
+        "badge": "Servidores Linux",
+        "icon": "terminal",
+        "accent": "accent",
+        "items": [
+          "Instalación y configuración de servidores GNU/Linux",
+          "Instalación y configuración de Zimbra MTA (correo corporativo)",
+          "Instalación y configuración de DNS",
+          "Proxy transparente con Squid y control de tráfico"
+        ]
+      },
+      {
+        "id": "hardening-servidores",
+        "title": "Seguridad & Auditoría",
+        "badge": "Hardening · Lynis",
+        "icon": "shield",
+        "accent": "cyan",
+        "items": [
+          "Instalación y renovación de Certificados SSL/TLS",
+          "Hardening integral de servidores GNU/Linux y Windows",
+          "Test de seguridad y auditoría preventiva con Lynis",
+          "Prevención de fallos de seguridad y accesos no autorizados"
+        ]
+      },
+      {
+        "id": "arquitectura-servidores",
+        "title": "Productividad & Continuidad",
+        "badge": "Hardware & Cloud",
+        "icon": "clipboard",
+        "accent": "success",
+        "items": [
+          "Asesoría en adquisición de hardware, software y accesorios",
+          "Optimización de rendimiento y eliminación de cuellos de botella",
+          "Políticas automatizadas de respaldos y recuperación ante desastres",
+          "Migraciones controladas sin detener la operación del negocio"
+        ]
+      }
+    ],
     "highlights": [
       "Administración avanzada de servidores GNU/Linux y Windows Server",
-      "Hardening de seguridad, parches y prevención de fallos críticos",
-      "Optimización de rendimiento, monitoreo y políticas de respaldo",
-      "Migraciones controladas sin interrupción del negocio"
+      "Configuración de Zimbra MTA, DNS, Proxy Squid y certificados SSL/TLS",
+      "Hardening de seguridad, test con Lynis y parches críticos",
+      "Optimización de rendimiento, monitoreo y políticas de respaldo"
     ],
     "deliverables": [
-      "Diagnóstico de salud, cuellos de botella y seguridad del servidor",
+      "Diagnóstico de salud, cuellos de botella y seguridad (Lynis)",
       "Configuración de respaldos automatizados y plan de recuperación",
       "Documentación técnica de arquitectura y accesos seguros"
     ],
-    "seoTitle": "Soporte a Servidores Linux y Windows | ECUADOR-IT",
-    "seoDescription": "Administración, hardening y asesoría técnica para servidores GNU/Linux y Windows en empresas ecuatorianas.",
+    "seoTitle": "Soporte a Servidores GNU/Linux y Windows | ECUADOR-IT",
+    "seoDescription": "Administración, Zimbra MTA, DNS, Proxy Squid, hardening y auditoría Lynis para servidores GNU/Linux y Windows con ECUADOR-IT.",
     "heroImage": "/images/hero-02-servidores.webp",
     "heroDepth": "/images/hero-02-servidores-depth.webp",
     "faqs": [
       {
         "question": "¿Trabajan con servidores locales (On-Premise) y en la nube?",
-        "answer": "Sí, administramos tanto servidores físicos y virtualizados en sus instalaciones como instancias cloud en Linux y Windows."
+        "answer": "Sí, administramos tanto servidores físicos y virtualizados en sus instalaciones como instancias cloud en plataformas GNU/Linux y Windows Server."
+      },
+      {
+        "question": "¿Pueden optimizar un servidor lento o migrar correo corporativo sin perder datos?",
+        "answer": "Sí, diagnosticamos cuellos de botella en disco, red o servicios (correo Zimbra, bases de datos, web) y ejecutamos actualizaciones o migraciones controladas con respaldo previo."
       }
     ]
   },
   {
     "slug": "soporte-tecnico",
     "title": "Soporte Técnico",
+    "subtitle": "Soluciones rápidas con soporte remoto cifrado o asistencia presencial",
     "shortDesc": "Soluciones rápidas y seguras con soporte técnico remoto o presencial para equipos y redes empresariales.",
-    "fullDesc": "Resolvemos incidentes diarios de TI de manera ágil y segura mediante herramientas de asistencia remota cifrada o intervención presencial, protegiendo sus sistemas operativos contra malware, fallos y tiempos muertos.",
+    "fullDesc": "Resolvemos incidentes diarios de TI de manera ágil y segura mediante asistencia remota cifrada o intervención presencial in situ, protegiendo sus equipos, redes y datos frente a fallos, malware y tiempos muertos.",
     "icon": "headset",
     "category": "Operaciones TI",
+    "stats": [
+      {
+        "label": "Modalidad",
+        "value": "Remoto & In Situ",
+        "desc": "Asistencia inmediata online o visita técnica en Quito",
+        "accent": "accent"
+      },
+      {
+        "label": "Protección",
+        "value": "Rescate & Backups",
+        "desc": "Recuperación de datos, antivirus y copias de seguridad",
+        "accent": "text"
+      },
+      {
+        "label": "Cobertura",
+        "value": "PYMES & Hogar",
+        "desc": "Empresas, oficinas, emprendedores y particulares",
+        "accent": "signal"
+      }
+    ],
+    "modules": [
+      {
+        "id": "soporte-remoto",
+        "title": "Asistencia Remota Segura",
+        "badge": "Respuesta Inmediata",
+        "icon": "terminal",
+        "accent": "success",
+        "items": [
+          "Soporte online inmediato con conexión cifrada autorizada",
+          "Diagnóstico y resolución rápida sin esperar traslados",
+          "Instalación y actualización de sistemas operativos y software",
+          "Instalación y actualización de antivirus y protección anti-spam"
+        ]
+      },
+      {
+        "id": "equipos-redes",
+        "title": "Equipos, Hardware & Redes",
+        "badge": "Mantenimiento In Situ",
+        "icon": "clipboard",
+        "accent": "accent",
+        "items": [
+          "Reparación de portátiles y equipos de sobremesa",
+          "Formateo limpio, puesta a punto y optimización de PC",
+          "Instalación y configuración de periféricos (impresoras, cámaras, etc.)",
+          "Instalación y configuración de redes cableadas y Wi-Fi"
+        ]
+      },
+      {
+        "id": "recuperacion-datos",
+        "title": "Recuperación & Respaldos",
+        "badge": "Continuidad",
+        "icon": "search",
+        "accent": "amber",
+        "items": [
+          "Recuperación de datos en discos duros, memorias USB y microSD",
+          "Configuración de copias de seguridad locales y en la nube",
+          "Mantenimiento preventivo de estaciones y servidores",
+          "Asesoría en actualización de hardware y estaciones de trabajo"
+        ]
+      }
+    ],
     "highlights": [
       "Asistencia remota cifrada de respuesta inmediata",
-      "Mantenimiento preventivo y correctivo in situ",
-      "Protección frente a malware, ransomware y spam",
-      "Asesoría en actualización de hardware y estaciones de trabajo"
+      "Reparación de portátiles/PC, formateo e instalación de sistemas operativos",
+      "Recuperación de datos (discos, USB, microSD) y copias de seguridad",
+      "Configuración de redes, periféricos, antivirus y mantenimiento presencial"
     ],
     "deliverables": [
       "Resolución documentada de incidentes",
       "Puesta a punto y optimización de equipos",
-      "Recomendaciones de continuidad y respaldo local"
+      "Recomendaciones de continuidad, antivirus y respaldo local"
     ],
     "seoTitle": "Soporte Técnico Remoto y Presencial | ECUADOR-IT",
-    "seoDescription": "Ayuda inmediata en soporte técnico remoto y presencial para empresas y profesionales con ECUADOR-IT.",
+    "seoDescription": "Ayuda inmediata en soporte técnico remoto cifrado y presencial para empresas, PYMES y particulares con ECUADOR-IT.",
     "heroImage": "/images/hero-05-soporte.webp",
     "heroDepth": "/images/hero-05-soporte-depth.webp",
     "faqs": [
       {
         "question": "¿Es seguro el soporte técnico remoto?",
         "answer": "Sí, cada sesión remota requiere su autorización explícita, usa transferencia cifrada de extremo a extremo y usted visualiza cada acción en tiempo real."
+      },
+      {
+        "question": "¿Qué sucede si el problema no se puede resolver de forma remota?",
+        "answer": "Coordinamos de inmediato la atención presencial de un especialista para resolver fallos físicos de hardware, redes o recuperación avanzada de datos."
       }
     ]
   },
   {
     "slug": "hosting-disenio-web",
     "title": "Hosting | Diseño Web",
+    "subtitle": "Diseño web responsive de alto rendimiento, SEO/AEO y hosting escalable",
     "shortDesc": "Diseño y desarrollo de páginas web responsive de alto rendimiento, posicionamiento SEO y hosting escalable.",
-    "fullDesc": "Construimos presencias digitales corporativas modernas, veloces y adaptables a cualquier dispositivo, preparadas para buscadores tradicionales y motores de IA, junto con hosting administrado que crece con su proyecto.",
+    "fullDesc": "Construimos presencias digitales corporativas modernas, veloces y adaptables a cualquier dispositivo, preparadas para buscadores tradicionales y motores de IA, junto con hosting administrado que crece sin migraciones traumáticas.",
     "icon": "globe",
     "category": "Web & Cloud",
+    "stats": [
+      {
+        "label": "Experiencia",
+        "value": "100% Responsive",
+        "desc": "Enfoque Mobile-First ultrarrápido en PC y móviles",
+        "accent": "accent"
+      },
+      {
+        "label": "Visibilidad",
+        "value": "SEO + AEO / IA",
+        "desc": "Optimizado para Google y motores de respuesta IA",
+        "accent": "text"
+      },
+      {
+        "label": "Infraestructura",
+        "value": "Hosting SSD + SSL",
+        "desc": "Planes escalables, correos corporativos y HTTPS",
+        "accent": "signal"
+      }
+    ],
+    "modules": [
+      {
+        "id": "diseno-web",
+        "title": "Diseño & Desarrollo Web",
+        "badge": "Mobile-First",
+        "icon": "code",
+        "accent": "accent",
+        "items": [
+          "Sitios web corporativos, landing pages y portales a medida",
+          "Diseño adaptable (Responsive) para celulares, tablets y PC",
+          "Velocidad de carga optimizada (Core Web Vitals)",
+          "Privacidad por diseño sin rastreadores invasivos"
+        ]
+      },
+      {
+        "id": "hosting-dominios",
+        "title": "Hosting Escalable & Dominios",
+        "badge": "SSD · SSL · Correo",
+        "icon": "shield",
+        "accent": "cyan",
+        "items": [
+          "Asesoría y registro de dominios (.com, .ec, .net, .org, .info)",
+          "Planes de hosting SSD escalables sin pérdida de funcionalidad",
+          "Cuentas de correo corporativo profesional con tu dominio",
+          "Certificados SSL/TLS y cabeceras HTTP de seguridad"
+        ]
+      },
+      {
+        "id": "seo-aeo",
+        "title": "SEO Técnico & Visibilidad IA",
+        "badge": "SEO · GEO · AEO",
+        "icon": "search",
+        "accent": "violet",
+        "items": [
+          "Arquitectura semántica, sitemap XML y datos estructurados JSON-LD",
+          "Optimización para buscadores tradicionales y asistentes de IA",
+          "Integración segura de formularios de contacto y WhatsApp",
+          "Soporte, actualizaciones y acompañamiento post-lanzamiento"
+        ]
+      }
+    ],
     "highlights": [
       "Diseño web corporativo Mobile-First con estándares modernos",
       "Optimización SEO técnico, Core Web Vitals y visibilidad AEO/GEO",
-      "Planes de hosting escalables, certificados SSL y alta disponibilidad",
-      "Privacidad por diseño (LOPDP y estándares internacionales) sin rastreadores invasivos"
+      "Planes de hosting SSD escalables, dominios, correos corporativos y SSL",
+      "Privacidad por diseño (LOPDP y estándares internacionales)"
     ],
     "deliverables": [
-      "Sitio web corporativo responsive y autogestionable",
-      "Configuración de dominio, SSL/TLS y seguridad HTTP",
+      "Sitio web corporativo responsive y optimizado",
+      "Configuración de dominio, correo, SSL/TLS y seguridad HTTP",
       "Optimización inicial de indexación (sitemap, metadatos, JSON-LD)"
     ],
     "seoTitle": "Hosting y Diseño Web Corporativo | ECUADOR-IT",
-    "seoDescription": "Desarrollo de páginas web modernas, SEO técnico y hosting escalable para empresas y proyectos con ECUADOR-IT.",
+    "seoDescription": "Desarrollo de páginas web modernas, SEO/AEO técnico y hosting SSD escalable para empresas y proyectos con ECUADOR-IT.",
     "heroImage": "/images/hero-04-web.webp",
     "heroDepth": "/images/hero-04-web-depth.webp",
     "faqs": [
       {
         "question": "¿Las páginas web se adaptan a celulares y tablets?",
-        "answer": "Sí, diseñamos bajo enfoque Mobile-First para garantizar una experiencia rápida y clara en teléfonos, tablets y pantallas de escritorio."
+        "answer": "Sí, diseñamos bajo enfoque Mobile-First para garantizar una experiencia rápida, legible y moderna en teléfonos, tablets y pantallas de escritorio."
+      },
+      {
+        "question": "¿Puedo escalar mi plan de hosting cuando mi proyecto crezca?",
+        "answer": "Sí, nuestros planes de hosting se amplían de forma rápida y transparente sin pérdida de funcionalidad ni migraciones complejas."
       }
     ]
   },
   {
     "slug": "desarrollo-de-sistemas",
     "title": "Desarrollo de Sistemas",
+    "subtitle": "Software a su medida · Sistemas empresariales, Webs y Apps móviles",
     "shortDesc": "Software a medida diseñado para automatizar procesos reales de su organización con arquitectura escalable.",
-    "fullDesc": "Diseñamos, desarrollamos y personalizamos aplicaciones empresariales cubriendo todas las fases del ciclo de vida: levantamiento de requerimientos, arquitectura, desarrollo seguro, formación del equipo e implantación.",
+    "fullDesc": "Diseñamos, desarrollamos y personalizamos software empresarial actualizándolo y haciéndolo evolucionar en el tiempo. Cubrimos todas las fases del proyecto: asesoría, arquitectura, desarrollo seguro, formación e implantación.",
     "icon": "code",
     "category": "Ingeniería",
+    "stats": [
+      {
+        "label": "Ciclo Completo",
+        "value": "360°",
+        "desc": "Asesoría, desarrollo, formación e implantación",
+        "accent": "accent"
+      },
+      {
+        "label": "Plataformas",
+        "value": "Web · SaaS · Apps",
+        "desc": "Sistemas corporativos, APIs y apps móviles Android",
+        "accent": "text"
+      },
+      {
+        "label": "Calidad",
+        "value": "Seguro por Diseño",
+        "desc": "Arquitectura modular, escalable y mantenible",
+        "accent": "signal"
+      }
+    ],
+    "modules": [
+      {
+        "id": "sistemas-medida",
+        "title": "Sistemas Empresariales a Medida",
+        "badge": "Software & SaaS",
+        "icon": "code",
+        "accent": "violet",
+        "items": [
+          "Diseño y desarrollo personalizado según sus procesos reales",
+          "Paneles administrativos, CRM, gestión operativa y reportes",
+          "Integración con APIs, bases de datos y plataformas existentes",
+          "Evolución continua, formación del equipo e implantación"
+        ]
+      },
+      {
+        "id": "apps-moviles",
+        "title": "Aplicaciones Móviles & Web Apps",
+        "badge": "Android · PWA",
+        "icon": "terminal",
+        "accent": "accent",
+        "items": [
+          "Desarrollo de aplicaciones individuales para Android y Web",
+          "Publicación en Google Play Store y enlace con su portal online",
+          "Interfaces modernas optimizadas para uso diario en campo",
+          "Integración de notificaciones, QR e inteligencia artificial"
+        ]
+      },
+      {
+        "id": "mantenimiento-integral",
+        "title": "Mantenimiento & Continuidad",
+        "badge": "Soporte Global",
+        "icon": "shield",
+        "accent": "success",
+        "items": [
+          "Auditoría y modernización de sistemas heredados (legacy)",
+          "Protección de sistemas operativos frente a amenazas externas",
+          "Mantenimiento global cubriendo software, hardware y sistemas",
+          "Acompañamiento cercano y soporte post-implantación"
+        ]
+      }
+    ],
     "highlights": [
-      "Desarrollo de aplicaciones web, móviles y paneles administrativos",
+      "Desarrollo de sistemas web, SaaS, apps Android y paneles administrativos",
+      "Cobertura de todas las fases: asesoría, desarrollo, formación e implantación",
       "Integración con APIs, bases de datos y sistemas existentes",
-      "Arquitectura segura por diseño y código mantenible",
-      "Acompañamiento, capacitación y evolución continua"
+      "Arquitectura segura por diseño y mantenimiento evolutivo"
     ],
     "deliverables": [
       "Especificación funcional y arquitectura técnica",
-      "Software a medida probado y desplegado",
+      "Software a medida probado, seguro y desplegado",
       "Manual de uso, capacitación y soporte post-implantación"
     ],
     "seoTitle": "Desarrollo de Sistemas y Software a Medida | ECUADOR-IT",
-    "seoDescription": "Creamos sistemas y aplicaciones a medida para empresas: asesoría, desarrollo seguro, capacitación e implantación.",
+    "seoDescription": "Creamos sistemas, plataformas SaaS y apps a medida para empresas: asesoría, desarrollo seguro, capacitación e implantación.",
     "heroImage": "/images/hero-03-sistemas.webp",
     "heroDepth": "/images/hero-03-sistemas-depth.webp",
     "faqs": [
       {
         "question": "¿Pueden personalizar o modernizar un sistema existente?",
-        "answer": "Sí, auditamos su software actual y planificamos su modernización o integración por fases sin detener su operación."
+        "answer": "Sí, auditamos su software actual y planificamos su modernización o integración por fases sin detener la operación de su empresa."
+      },
+      {
+        "question": "¿Desarrollan también aplicaciones móviles enlazadas a mi plataforma web?",
+        "answer": "Sí, desarrollamos aplicaciones móviles a medida (incluyendo publicación en Google Play Store) totalmente sincronizadas con su portal web o base de datos."
       }
     ]
   },
   {
     "slug": "disenio-grafico",
     "title": "Diseño Gráfico",
+    "subtitle": "Branding empresarial, logotipos, ilustración, redes sociales e impresión digital",
     "shortDesc": "Ilustración, identidad corporativa, logotipos, branding empresarial, catálogos e impresión digital.",
-    "fullDesc": "La percepción visual define la confianza de su marca. Creamos identidades gráficas coherentes y memorables que potencian el impacto de sus productos y servicios en medios digitales e impresos.",
+    "fullDesc": "La percepción visual define la confianza de su marca. Aplicamos diseño estratégico a su producto o empresa para maximizar su impacto publicitario y quedar grabado en la memoria de sus clientes, tanto en medios digitales como impresos.",
     "icon": "palette",
     "category": "Identidad Visual",
+    "stats": [
+      {
+        "label": "Identidad",
+        "value": "Branding 360°",
+        "desc": "Logotipos, Brand Book y papelería corporativa",
+        "accent": "accent"
+      },
+      {
+        "label": "Digital",
+        "value": "Redes Sociales",
+        "desc": "Piezas en alta calidad con entregas programadas",
+        "accent": "text"
+      },
+      {
+        "label": "Impreso",
+        "value": "Artes Finales",
+        "desc": "Catálogos, folletos, revistas, banners y señalización",
+        "accent": "signal"
+      }
+    ],
+    "modules": [
+      {
+        "id": "branding-logos",
+        "title": "Branding & Logotipos",
+        "badge": "Identidad Corporativa",
+        "icon": "shield",
+        "accent": "amber",
+        "items": [
+          "Diseño de logotipos vectoriales memorables y escalables",
+          "Manual de Marca (Brand Book), tipografía y paleta cromática",
+          "Tarjetas comerciales y papelería corporativa completa",
+          "Rediseño y modernización de marcas existentes"
+        ]
+      },
+      {
+        "id": "redes-marketing",
+        "title": "Diseño para Redes Sociales",
+        "badge": "Marketing Digital",
+        "icon": "code",
+        "accent": "accent",
+        "items": [
+          "Diseños profesionales para publicaciones en todas las redes",
+          "Imágenes en alta calidad adaptadas a cada formato",
+          "Banners digitales, campañas y marketing multimedia",
+          "Entregas ágiles, programadas y trato directo"
+        ]
+      },
+      {
+        "id": "ilustracion-impresion",
+        "title": "Ilustración & Impresión Digital",
+        "badge": "Editorial & Print",
+        "icon": "clipboard",
+        "accent": "signal",
+        "items": [
+          "Ilustración personalizada para productos y campañas",
+          "Catálogos, folletos publicitarios, revistas y carteles",
+          "Señalización comercial, rótulos y banners de gran formato",
+          "Artes finales verificados y listos para imprenta"
+        ]
+      }
+    ],
     "highlights": [
-      "Diseño de logotipos y Manual de Marca (Brand Book)",
-      "Branding empresarial, papelería y tarjetas corporativas",
-      "Ilustración profesional, catálogos, folletos y señalización",
-      "Material gráfico optimizado para medios digitales e impresión"
+      "Diseño de logotipos, Manual de Marca (Brand Book) y papelería corporativa",
+      "Piezas gráficas profesionales para redes sociales y marketing multimedia",
+      "Ilustración profesional, catálogos, folletos, revistas y señalización",
+      "Artes finales optimizados para web, redes e impresión digital"
     ],
     "deliverables": [
-      "Paquete de identidad en formatos vectoriales y digitales",
-      "Guía de uso tipográfico y cromático",
-      "Artes finales listos para imprenta o publicación digital"
+      "Paquete de identidad en formatos vectoriales (SVG/PDF) y digitales",
+      "Guía de uso tipográfico y cromático de marca",
+      "Artes finales listos para imprenta o publicación en redes"
     ],
-    "seoTitle": "Diseño Gráfico e Identidad Corporativa | ECUADOR-IT",
-    "seoDescription": "Logotipos, branding empresarial, ilustración, catálogos e impresión digital profesional con ECUADOR-IT.",
+    "seoTitle": "Diseño Gráfico, Branding e Ilustración | ECUADOR-IT",
+    "seoDescription": "Logotipos, branding empresarial, diseño para redes sociales, ilustración, catálogos e impresión digital con ECUADOR-IT.",
     "heroImage": "/images/showcase-exploded-3d.webp",
     "heroDepth": "/images/showcase-exploded-3d-depth.webp",
     "faqs": [
       {
         "question": "¿Entregan los archivos editables y listos para web e imprenta?",
-        "answer": "Sí, entregamos su identidad visual en formatos vectoriales (SVG/PDF) y rasterizados optimizados para web, redes e impresión."
+        "answer": "Sí, entregamos su identidad visual en formatos vectoriales (SVG/PDF) y rasterizados en alta resolución optimizados para web, redes sociales e imprenta."
+      },
+      {
+        "question": "¿Hacen diseños recurrentes para redes sociales y campañas?",
+        "answer": "Sí, preparamos paquetes de diseño para publicaciones, historias y banners con entregas programadas adaptadas a la identidad de su marca."
       }
     ]
   }
