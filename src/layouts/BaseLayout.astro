@@ -1,6 +1,6 @@
 ---
 import '@/styles/global.css';
-import { siteConfig, servicesData, productsData } from '@/lib/data';
+import { siteConfig, productsData } from '@/lib/data';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import SeasonalSnow from '@components/SeasonalSnow';
@@ -149,10 +149,7 @@ const schemas = jsonLd
         client:idle
         phoneDisplay={siteConfig.contact.phoneDisplay}
         aiNotice={siteConfig.aiNotice}
-        quickTopics={[
-          ...servicesData.slice(0, 3).map((s) => s.title),
-          ...productsData.slice(0, 2).map((p) => p.name),
-        ]}
+        productNames={productsData.map((p) => p.name)}
       />
       <ReadAloudButton client:idle targetSelector="#contenido-principal" />
     </div>

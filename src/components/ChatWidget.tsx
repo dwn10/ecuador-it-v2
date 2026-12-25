@@ -4,7 +4,7 @@ import { Bot, RotateCcw, Send, Sparkles, X } from 'lucide-react';
 interface ChatWidgetProps {
   phoneDisplay: string;
   aiNotice: string;
-  quickTopics: string[];
+  productNames?: string[];
 }
 
 interface ChatMessage {
@@ -21,8 +21,14 @@ const WELCOME_MESSAGE: ChatMessage = {
  * Respuesta local inteligente para entornos estáticos (como la demo de GitHub Pages)
  * o cuando el servidor no tiene clave LLM configurada.
  */
-function offlineSmartReply(query: string, phoneDisplay: string): string {
+function offlineSmartReply(
+  query: string,
+  phoneDisplay: string,
+  productNames: string[] = [],
+): string {
   const q = query.toLowerCase();
+  const count = productNames.length || 7;
+  const list = productNames.length > 0 ? productNames.join(', ') : 'BrokLite, Azelion MiniSOC, Propuesta Glow, Sortigital, Lyrax, myBC y UmzugEstimator KI';
 
   // Protección básica anti Prompt-Injection también en modo offline/estático
   if (
@@ -35,10 +41,15 @@ function offlineSmartReply(query: string, phoneDisplay: string): string {
 
   // Detección automática de idioma (EN / DE / ES)
   if (/\b(hello|hi|services|security|price|contact|website|help|server|software|please|how|what)\b/i.test(q)) {
-    return `ECUADOR-IT (+15 years) specializes in Cybersecurity (Ethical Hacking, ISO-27001, Digital Forensics), GNU/Linux & Windows Servers, IT Support, Web Design/Hosting, Custom Software and 7 SaaS products. Contact us via WhatsApp at ${phoneDisplay} or through the Contact page.`;
+    return `ECUADOR-IT (+15 years) specializes in Cybersecurity (Ethical Hacking, ISO-27001, Digital Forensics), GNU/Linux & Windows Servers, IT Support, Web Design/Hosting, Custom Software and ${count} SaaS platforms (${list}). Contact us via WhatsApp at ${phoneDisplay} or through the Contact page.`;
   }
   if (/\b(hallo|guten|sicherheit|dienstleistungen|kontakt|webseite|hilfe|preis|bitte|wie|was)\b/i.test(q)) {
-    return `ECUADOR-IT (+15 Jahre Erfahrung) bietet Cybersicherheit (Ethical Hacking, ISO-27001, IT-Forensik), GNU/Linux- & Windows-Server, IT-Support, Webdesign/Hosting, Individualsoftware und 7 eigene SaaS-Plattformen. Kontakt per WhatsApp unter ${phoneDisplay} oder über die Kontaktseite.`;
+    return `ECUADOR-IT (+15 Jahre Erfahrung) bietet Cybersicherheit (Ethical Hacking, ISO-27001, IT-Forensik), GNU/Linux- & Windows-Server, IT-Support, Webdesign/Hosting, Individualsoftware und ${count} eigene SaaS-Plattformen (${list}). Kontakt per WhatsApp unter ${phoneDisplay} oder über die Kontaktseite.`;
+  }
+
+  const matchedName = productNames.find((name) => q.includes(name.toLowerCase()));
+  if (matchedName) {
+    return `${matchedName} forma parte del ecosistema propio de plataformas de ECUADOR-IT. Puedes revisar todos sus detalles y enlace oficial en la sección Productos.`;
   }
 
   if (/seguridad|hack|pentest|iso|cobit|forense|perit|auditor|owasp/i.test(q)) {
@@ -59,8 +70,8 @@ function offlineSmartReply(query: string, phoneDisplay: string): string {
   if (/diseño|diseno|logo|brand|ilustr|redes/i.test(q)) {
     return `En Diseño Gráfico creamos logotipos, Brand Book, papelería, piezas para redes sociales, ilustración, catálogos e impresión digital profesional.`;
   }
-  if (/producto|broklite|azelion|glow|sortigital|lyrax|mybc|umzug|saas/i.test(q)) {
-    return `Nuestro ecosistema propio incluye 7 plataformas activas: BrokLite, Azelion MiniSOC, Propuesta Glow, Sortigital, Lyrax, myBC y UmzugEstimator KI. Puedes explorarlas todas en la sección Productos.`;
+  if (/producto|saas|plataforma/i.test(q)) {
+    return `Nuestro ecosistema propio incluye ${count} plataformas activas: ${list}. Puedes explorarlas todas en la sección Productos.`;
   }
   return `En ECUADOR-IT te ayudamos con Ciberseguridad, Servidores GNU/Linux y Windows, Soporte Técnico, Diseño Web/Hosting, Software a Medida y Diseño Gráfico. Escríbenos por WhatsApp al ${phoneDisplay} o en la página de Contacto.`;
 }
@@ -68,7 +79,7 @@ function offlineSmartReply(query: string, phoneDisplay: string): string {
 export default function ChatWidget({
   phoneDisplay,
   aiNotice,
-  quickTopics,
+  productNames = [],
 }: ChatWidgetProps) {
   const [atFooter, setAtFooter] = useState(false);
   const [open, setOpen] = useState(false);
@@ -76,11 +87,6 @@ export default function ChatWidget({
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  const cleanPhone = phoneDisplay.replace(/\D/g, '');
-  const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-    'Hola ECUADOR-IT, vengo desde el asistente web y deseo asesoría técnica.',
-  )}`;
 
   useEffect(() => {
     const footer = document.getElementById('site-footer');
@@ -144,12 +150,12 @@ export default function ChatWidget({
       }
 
       const data = (await res.json()) as { reply?: string };
-      const reply = data.reply || offlineSmartReply(trimmed, phoneDisplay);
+      const reply = data.reply || offlineSmartReply(trimmed, phoneDisplay, productNames);
       setMessages((prev) => [...prev, { role: 'assistant', text: reply }]);
     } catch {
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', text: offlineSmartReply(trimmed, phoneDisplay) },
+        { role: 'assistant', text: offlineSmartReply(trimmed, phoneDisplay, productNames) },
       ]);
     } finally {
       setLoading(false);
@@ -238,28 +244,6 @@ export default function ChatWidget({
               </div>
             )}
             <div ref={messagesEndRef} />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-border bg-bg/70 px-3 py-2">
-            {quickTopics.slice(0, 3).map((topic) => (
-              <button
-                key={topic}
-                type="button"
-                disabled={loading}
-                onClick={() => void sendMessage(`Información sobre ${topic}`)}
-                className="rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-medium text-text-muted transition-colors hover:border-accent-text hover:text-text disabled:opacity-50"
-              >
-                {topic}
-              </button>
-            ))}
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-auto rounded-full border border-success/40 bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success transition-colors hover:bg-success/20"
-            >
-              WhatsApp ↗
-            </a>
           </div>
 
           <form
