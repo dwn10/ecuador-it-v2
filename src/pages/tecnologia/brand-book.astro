@@ -8,22 +8,48 @@ const pdfHref = '/docs/ecuador-it-brand-book.pdf';
 
 const swatches = [
   {
-    name: 'Azul Corporativo ECUADOR-IT',
-    hex: '#00406E',
-    rgb: 'RGB 0, 64, 110',
-    cmyk: 'CMYK 100, 64, 9, 44',
+    name: 'Azul Marino (Predominante)',
+    hex: '#204B78',
+    role: 'Transmite confianza y solidez corporativa',
   },
   {
-    name: 'Celeste Tecnológico',
-    hex: '#58C2F0',
-    rgb: 'RGB 89, 194, 239',
-    cmyk: 'CMYK 62, 2, 0, 0',
+    name: 'Azul Tecnológico',
+    hex: '#2486C8',
+    role: 'Identidad digital y dinamismo',
   },
   {
     name: 'Carmesí Institucional',
     hex: '#880015',
-    rgb: 'RGB 136, 0, 21',
-    cmyk: 'CMYK 9, 100, 95, 44',
+    role: 'Acento de energía en el botón Power («O»)',
+  },
+  {
+    name: 'Cyan Digital',
+    hex: '#00FFFF',
+    role: 'Destellos de circuito y conectividad',
+  },
+  {
+    name: 'Blanco Puro',
+    hex: '#FEFEFE',
+    role: 'Claridad y contraste sobre fondos oscuros',
+  },
+];
+
+const logoAnatomy = [
+  {
+    title: 'Mapa del Ecuador = Placa Madre',
+    desc: 'El mapa actual de la República del Ecuador integrado como placa madre con micro-procesador y estela de expansión digital.',
+  },
+  {
+    title: 'Candado de Seguridad IT',
+    desc: 'Ubicado en el núcleo del mapa, simbolizando la especialidad en ciberseguridad y protección de la información.',
+  },
+  {
+    title: '10 Luces Encendidas (ZOTA = 10)',
+    desc: 'Diez nodos luminosos dentro del circuito en tributo al sobrenombre del fundador y diseñador del logotipo.',
+  },
+  {
+    title: '«A» como «@» & «O» como Encendido/Apagado',
+    desc: 'La «A» rinde tributo a Raymond Tomlinson, creador del correo electrónico; la «O» representa el interruptor Power y «IT» las Tecnologías de la Información.',
   },
 ];
 ---
@@ -132,29 +158,63 @@ const swatches = [
     <div class="relative z-10 mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
       <div>
         <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-text">
-          Sistema de Color
+          Colores Principales · Brand Book PDF
         </p>
         <h2 class="heading-section mt-2 text-text">
           Paleta Cromática Oficial <span class="text-accent-text">ECUADOR-IT</span>
         </h2>
-        <div class="mt-6 grid gap-5 sm:grid-cols-3">
+        <p class="mt-2 max-w-3xl text-sm text-text-muted">
+          El logotipo de <strong class="text-text">ECUADOR-IT</strong> emplea el{' '}
+          <strong class="text-text">Azul Marino (#204B78)</strong> como color predominante para
+          transmitir confianza, acompañado de versiones cromáticas pensadas para resaltar sobre
+          cualquier fondo o imagen.
+        </p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {
             swatches.map((s, idx) => (
               <div
-                style={`--stagger-i: ${idx + 1};`}
-                class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-5 backdrop-blur-md"
+                style={`--stagger-i: ${(idx % 5) + 1};`}
+                class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-4 backdrop-blur-md"
               >
                 <div
-                  class="h-24 w-full rounded-2xl border border-border shadow-inner"
+                  class="h-20 w-full rounded-2xl border border-border shadow-inner"
                   style={`background-color: ${s.hex};`}
                   aria-hidden="true"
                 />
-                <p class="mt-4 text-base font-bold text-accent-text">{s.name}</p>
-                <div class="mt-2 space-y-1 font-mono text-xs text-text-muted">
-                  <p><strong class="text-text">HEX:</strong> {s.hex}</p>
-                  <p>{s.rgb}</p>
-                  <p>{s.cmyk}</p>
-                </div>
+                <p class="mt-3 text-sm font-bold text-accent-text">{s.name}</p>
+                <p class="mt-1 font-mono text-xs font-semibold text-text">HEX {s.hex}</p>
+                <p class="mt-1 text-xs leading-relaxed text-text-muted">{s.role}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Identidad e Historia del Logo (del Brand Book oficial) -->
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-signal">
+          Historia y Simbología
+        </p>
+        <h2 class="heading-section mt-2 text-text">
+          Identidad del <span class="text-accent-text">Logo</span>
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm text-text-muted">
+          Diseñado originalmente por el fundador de <strong class="text-text">ECUADOR-IT</strong>,
+          cada elemento fue cuidadosamente pensado para reflejar innovación, calidad y el carácter
+          firme de la marca.
+        </p>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+          {
+            logoAnatomy.map((item, idx) => (
+              <div
+                style={`--stagger-i: ${(idx % 2) + 1};`}
+                class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md"
+              >
+                <span class="font-mono text-xs font-bold text-accent-text">
+                  0{idx + 1}
+                </span>
+                <h3 class="mt-2 text-base font-bold text-accent-text">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-text-muted">{item.desc}</p>
               </div>
             ))
           }
@@ -177,11 +237,11 @@ const swatches = [
           style="--stagger-i: 1;"
           class="card-enterprise bento-spotlight scroll-stagger rounded-3xl bg-bg/90 p-6 backdrop-blur-md sm:p-7"
         >
-          <h2 class="text-xl font-bold text-accent-text">Uso del Logotipo y Área de Respeto</h2>
+          <h2 class="text-xl font-bold text-accent-text">Dimensión y Zona de Protección (1x)</h2>
           <p class="mt-2 text-sm leading-relaxed text-text-muted">
-            Mantenga siempre un margen de respeto mínimo de <strong class="text-text">1x</strong>{' '}
-            alrededor de los cuatro lados del logotipo, no altere sus proporciones y utilice
-            únicamente las versiones oficiales.
+            Para una correcta visualización, respete siempre una zona de protección mínima de{' '}
+            <strong class="text-text">1x</strong> alrededor de los cuatro lados del logotipo,
+            evitando interferencias con textos, imágenes o bordes.
           </p>
           <a
             href="/tecnologia/descargar-logo"
