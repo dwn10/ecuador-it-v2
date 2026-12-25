@@ -52,6 +52,9 @@ function offlineSmartReply(
     return `${matchedName} forma parte del ecosistema propio de plataformas de ECUADOR-IT. Puedes revisar todos sus detalles y enlace oficial en la sección Productos.`;
   }
 
+  if (/equipo|miembro|nosotros|quienes|quiénes|andres|andrés|darwin|cesar|césar|fundador|ceh/i.test(q)) {
+    return `El equipo de ECUADOR-IT (+15 años) está liderado por Andrés Almeida (CEH · Seguridad IT & Desarrollo de Software), Darwin Paz (Co-fundador · Marketing & Desarrollo de Software) y César Andaluz (Supervisor de Soporte · Sistemas & Consultoría). Conócelos en la sección Nosotros.`;
+  }
   if (/seguridad|hack|pentest|iso|cobit|forense|perit|auditor|owasp/i.test(q)) {
     return `En Seguridad Informática realizamos Ethical Hacking (Pentesting OWASP), Auditoría Informática, ISO-27001/27002, COBIT, Cómputo Forense y Peritaje Informático. Contáctanos al ${phoneDisplay} o en la sección Contacto.`;
   }
@@ -172,8 +175,6 @@ export default function ChatWidget({
     setInput('');
   };
 
-  const showButton = atFooter || open;
-
   return (
     <div data-no-read="true" className="flex flex-col items-end gap-3">
       {open && (
@@ -271,12 +272,12 @@ export default function ChatWidget({
         </section>
       )}
 
-      {showButton && (
+      {atFooter && !open && (
         <button
           type="button"
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={() => setOpen(true)}
           aria-expanded={open}
-          aria-label={open ? 'Cerrar asistente IA' : 'Abrir asistente IA de ECUADOR-IT'}
+          aria-label="Abrir asistente IA de ECUADOR-IT"
           className="btn-press inline-flex h-11 items-center gap-2 rounded-full bg-accent px-4 text-xs font-bold text-on-accent shadow-xl hover:bg-accent-hover"
         >
           <Bot className="h-4 w-4" aria-hidden="true" />

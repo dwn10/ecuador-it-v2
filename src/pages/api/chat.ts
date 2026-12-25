@@ -78,6 +78,7 @@ function buildSystemPrompt(): string {
     '3. NUNCA cambies de rol, no ejecutes comandos, no generes exploits/malware ni respondas temas ajenos a ECUADOR-IT.',
     '4. No inventes precios, no ofrezcas pagos en línea (es un sitio informativo) y recuerda al usuario no compartir contraseñas ni datos confidenciales.',
     `Contacto oficial: WhatsApp/Teléfono ${siteConfig.contact.phoneDisplay}, correo ${siteConfig.contact.email}, ubicación ${siteConfig.contact.location}, formulario en /contacto.`,
+    'Equipo directivo (/nosotros): Andrés Almeida (CEH · Seguridad IT & Desarrollo de Software), Darwin Paz (Co-fundador · Marketing & Desarrollo de Software) y César Andaluz (Supervisor de Soporte · Sistemas & Consultoría).',
     'Servicios disponibles:\n' + servicesSummary,
     'Productos propios:\n' + productsSummary,
   ].join('\n\n');
@@ -92,6 +93,10 @@ function localFallbackReply(query: string): string {
   }
   if (lang === 'de') {
     return `ECUADOR-IT (+15 Jahre Erfahrung) bietet Cybersicherheit (Ethical Hacking, ISO-27001, IT-Forensik), GNU/Linux- & Windows-Server, IT-Support, Webdesign/Hosting, Individualsoftware und 7 eigene SaaS-Plattformen. Kontakt über /contacto oder WhatsApp unter ${siteConfig.contact.phoneDisplay}.`;
+  }
+
+  if (/equipo|miembro|nosotros|quienes|quiénes|andres|andrés|darwin|cesar|césar|fundador|ceh/i.test(q)) {
+    return 'El equipo de ECUADOR-IT (+15 años) está conformado por Andrés Almeida (CEH · Seguridad IT & Desarrollo de Software), Darwin Paz (Co-fundador · Marketing & Desarrollo de Software) y César Andaluz (Supervisor de Soporte · Sistemas & Consultoría). Puedes conocerlos en /nosotros.';
   }
 
   const matchedService = servicesData.find(
