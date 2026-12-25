@@ -123,8 +123,8 @@ Al desplegar en el **Hostinger ya contratado** y usar **correo SMTP propio**, el
 
 ### C. FinOps de Tokens IA (`/api/chat` opcional)
 
-Si se activa el asistente virtual en producción con un modelo económico (ej. `gemini-2.5-flash-lite` o Groq Llama 8B/70B):
+Si se activa el asistente virtual en producción con un modelo económico (ej. `gemini-3.5-flash-lite` o Groq Llama):
 - Consumo medio estimado por conversación (5 turnos): $\approx 1.800\text{ tokens de entrada} + 600\text{ tokens de salida}$.
-- Con un coste de referencia de $\$0{,}10 / 1\text{M}$ entrada y $\$0{,}40 / 1\text{M}$ salida, el coste por conversación es:
-  $$\text{Coste}_{\text{conv}} = \frac{1.800}{10^6}\times 0{,}10 + \frac{600}{10^6}\times 0{,}40 = \$0{,}00042 \text{ por conversación}$$
-- Incluso con **1.000 conversaciones mensuales**, el coste total en IA sería inferior a **\$0,50 / mes** (y $\$0$ dentro de capas gratuitas), protegido además por el Rate Limit por IP.
+- Con un coste de referencia de $\$0{,}28 / 1\text{M}$ entrada y $\$2{,}32 / 1\text{M}$ salida (`gemini-3.5-flash-lite`), el coste por conversación es:
+  $$\text{Coste}_{\text{conv}} = \frac{1.800}{10^6}\times 0{,}28 + \frac{600}{10^6}\times 2{,}32 = \$0{,}0019 \text{ por conversación}$$
+- Incluso con **1.000 conversaciones mensuales**, el coste total en IA sería de apenas **\$1,90 / mes** (y $\$0$ dentro de capas gratuitas), protegido además por el Rate Limit por IP.
