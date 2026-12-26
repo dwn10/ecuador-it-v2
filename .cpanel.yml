@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/ecuadorit/it.ecuador-it.com/
+    - /bin/rsync -a --exclude='.git' --exclude='.github' --exclude='.cpanel.yml' --exclude='.htaccess' ./ $DEPLOYPATH
