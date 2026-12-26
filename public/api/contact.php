@@ -130,7 +130,20 @@ if (!in_array($service, $allowedServices, true)) {
     $service = 'Consulta general';
 }
 
-// 5. Cargar secretos desde archivo privado fuera de public_html/
+// 5. Configuración SMTP directa (el administrador de cPanel puede completar SMTP_PASSWORD aquí
+//    directamente en el servidor; NUNCA subir la contraseña real a GitHub).
+//    Si queda vacío aquí, intentará leer automáticamente ../.ecuador-it-secrets.php o variables de entorno.
+$SMTP_CONFIG = [
+    'SMTP_HOST' => 'mail.ecuador-it.com',
+    'SMTP_PORT' => '587',
+    'SMTP_USERNAME' => 'info@ecuador-it.com',
+    'SMTP_PASSWORD' => '', // <-- Completar SOLO en cPanel (public_html/api/contact.php)
+    'SMTP_USE_TLS' => 'true',
+    'SMTP_FROM_EMAIL' => 'info@ecuador-it.com',
+    'SMTP_FROM_NAME' => 'ECUADOR-IT Ciberseguridad',
+    'CONTACT_TO_EMAIL' => 'info@ecuador-it.com',
+];
+
 $secrets = [];
 $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
 $candidatePaths = array_filter([
@@ -147,7 +160,10 @@ foreach ($candidatePaths as $path) {
     }
 }
 
-$getSecret = static function (string $key, string $default = '') use ($secrets): string {
+$getSecret = static function (string $key, string $default = '') use ($SMTP_CONFIG, $secrets): string {
+    if (isset($SMTP_CONFIG[$key]) && is_string($SMTP_CONFIG[$key]) && $SMTP_CONFIG[$key] !== '') {
+        return $SMTP_CONFIG[$key];
+    }
     if (isset($secrets[$key]) && is_string($secrets[$key]) && $secrets[$key] !== '') {
         return $secrets[$key];
     }
