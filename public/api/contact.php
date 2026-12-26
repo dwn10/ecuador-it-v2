@@ -29,6 +29,7 @@ $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowedOrigins = [
     'https://www.ecuador-it.com',
     'https://ecuador-it.com',
+    'https://it.ecuador-it.com',
 ];
 if ($origin !== '' && !in_array($origin, $allowedOrigins, true)) {
     jsonResponse(403, ['error' => 'Origen no autorizado.']);

@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://www.ecuador-it.com', 'https://ecuador-it.com'];
+$allowedOrigins = ['https://www.ecuador-it.com', 'https://ecuador-it.com', 'https://it.ecuador-it.com'];
 if ($origin !== '' && !in_array($origin, $allowedOrigins, true)) {
     chatJson(403, ['error' => 'Origen no autorizado.']);
 }
