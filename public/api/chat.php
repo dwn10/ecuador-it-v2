@@ -128,7 +128,7 @@ $systemPrompt = implode("\n\n", [
     'Contacto oficial: WhatsApp/Teléfono +593 995 284 856, correo info@ecuador-it.com, Quito - Norte, Pichincha - Ecuador, formulario en /contacto.',
     'Equipo directivo (/nosotros): Andrés Almeida (CEH · Seguridad IT & Desarrollo de Software), Darwin Paz (Co-fundador · Marketing & Desarrollo de Software) y César Andaluz (Supervisor de Soporte · Sistemas & Consultoría).',
     'Servicios: Seguridad Informática (Ethical Hacking, Pentesting OWASP, ISO-27001/27002, COBIT, Cómputo Forense, Peritaje), Soporte a Servidores (GNU/Linux, Windows, Zimbra MTA, DNS, Squid, Hardening, Lynis), Soporte Técnico (remoto cifrado o presencial), Hosting | Diseño Web (Mobile-First, SEO/AEO, SSL), Desarrollo de Sistemas (software a medida, SaaS, Apps Android) y Diseño Gráfico (Brand Book, logotipos, redes, impresión).',
-    'Productos propios: BrokLite, Azelion MiniSOC, Propuesta Glow, Sortigital, Lyrax, myBC y UmzugEstimator KI (todos en /productos).',
+    'Productos propios: BrokLite, Azelion MiniSOC, Vulnix (auditorías OpenVAS CEHPC), Propuesta Glow, Sortigital, Lyrax, myBC y UmzugEstimator KI (todos en /productos).',
 ]);
 
 $provider = strtolower($getSecret('LLM_PROVIDER', 'gemini'));
@@ -214,9 +214,9 @@ if (function_exists('curl_init')) {
 if ($reply === null) {
     $lang = detectLang($message);
     $reply = match ($lang) {
-        'en' => 'ECUADOR-IT (+15 years) specializes in Cybersecurity (Ethical Hacking, ISO-27001, Digital Forensics), GNU/Linux & Windows Servers, IT Support, Web Design/Hosting, Custom Software and 7 SaaS products. Contact us at /contacto or WhatsApp +593 995 284 856.',
-        'de' => 'ECUADOR-IT (+15 Jahre Erfahrung) bietet Cybersicherheit (Ethical Hacking, ISO-27001, IT-Forensik), GNU/Linux- & Windows-Server, IT-Support, Webdesign/Hosting, Individualsoftware und 7 eigene SaaS-Plattformen. Kontakt: /contacto oder WhatsApp +593 995 284 856.',
-        default => 'En ECUADOR-IT (+15 años) te apoyamos con Seguridad Informática, Servidores GNU/Linux y Windows, Soporte Técnico, Diseño Web/Hosting, Software a Medida, Diseño Gráfico y 7 plataformas propias. Contáctanos en /contacto o por WhatsApp al +593 995 284 856.',
+        'en' => 'ECUADOR-IT (+15 years) specializes in Cybersecurity (Ethical Hacking, ISO-27001, Digital Forensics), GNU/Linux & Windows Servers, IT Support, Web Design/Hosting, Custom Software and 8 SaaS products including Azelion MiniSOC and Vulnix. Contact us at /contacto or WhatsApp +593 995 284 856.',
+        'de' => 'ECUADOR-IT (+15 Jahre Erfahrung) bietet Cybersicherheit (Ethical Hacking, ISO-27001, IT-Forensik), GNU/Linux- & Windows-Server, IT-Support, Webdesign/Hosting, Individualsoftware und 8 eigene SaaS-Plattformen inkl. Azelion MiniSOC und Vulnix. Kontakt: /contacto oder WhatsApp +593 995 284 856.',
+        default => 'En ECUADOR-IT (+15 años) te apoyamos con Seguridad Informática, Servidores GNU/Linux y Windows, Soporte Técnico, Diseño Web/Hosting, Software a Medida, Diseño Gráfico y 8 plataformas propias (incluyendo Azelion MiniSOC y Vulnix). Contáctanos en /contacto o por WhatsApp al +593 995 284 856.',
     };
 }
 

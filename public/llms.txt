@@ -25,6 +25,7 @@
 - [Lyrax](https://www.ecuador-it.com/productos/lyrax) (https://lyrax.ecuador-it.com/): Colección musical inteligente con escala Goldmine e IA por voz.
 - [myBC](https://www.ecuador-it.com/productos/mybc) (https://mybc.bio/): Tarjetas de presentación digitales gratuitas y ecológicas con QR.
 - [UmzugEstimator KI](https://www.ecuador-it.com/productos/umzug-estimator) (https://www.umzug-estimator.app/es): Software B2B con IA para cubicaje en m³, plan de carga 2D y Antik-Expert.
+- [Vulnix](https://www.ecuador-it.com/productos/vulnix) (https://vulnix.ecuador-it.com/): Plataforma SaaS de auditorías y gestión de vulnerabilidades con OpenVAS (CEHPC · LOPDP).
 
 ## Secciones Principales
 - [Nosotros](https://www.ecuador-it.com/nosotros)

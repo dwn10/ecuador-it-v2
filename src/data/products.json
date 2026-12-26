@@ -159,5 +159,28 @@
     "liveUrl": "https://www.umzug-estimator.app/es",
     "logoPath": "/images/logos/umzug-estimator-logo.webp",
     "featuredOnHome": false
+  },
+  {
+    "slug": "vulnix",
+    "name": "Vulnix",
+    "tagline": "Auditorías y Gestión de Vulnerabilidades con OpenVAS (CEHPC · LOPDP)",
+    "category": "Ciberseguridad · Auditoría",
+    "summary": "Plataforma SaaS de auditorías de seguridad perimetral y gestión de vulnerabilidades con tecnología OpenVAS supervisada por especialistas de ECUADOR-IT, bajo certificación CEHPC y LOPDP.",
+    "description": "Vulnix ofrece un flujo autogestionado, auditable y 100 % seguro para evaluar la seguridad perimetral de empresas, banca, cooperativas, comercio, salud, educación e instituciones públicas. Incluye registro institucional con verificación tributaria y PIN corporativo, validación real de titularidad de activos (DNS TXT, archivo web o carta firmada), escaneo controlado en OpenVAS supervisado por nuestro SOC, Demo Gratuito (1 IP) e informes PDF ejecutivos y técnicos con severidades CVSS/CVE y plan de remediación.",
+    "features": [
+      "Registro institucional con validación tributaria, PIN corporativo y constancia legal LOPDP",
+      "Verificación de titularidad de IPs y dominios (DNS TXT, archivo web o carta autorizada)",
+      "Escaneo controlado con OpenVAS supervisado por el equipo SOC (incluye Demo Gratuito 1 IP)",
+      "Informes ejecutivos y técnicos en PDF con tendencias comparativas y severidades CVSS/CVE",
+      "Plan de remediación accionable diseñado para banca, fintech, empresas y sector público"
+    ],
+    "targetAudience": "Empresas privadas, banca, fintech, cooperativas, comercio electrónico, industria, salud, educación e instituciones públicas.",
+    "seoTitle": "Vulnix — Auditorías y Gestión de Vulnerabilidades OpenVAS | ECUADOR-IT",
+    "seoDescription": "Vulnix: plataforma SaaS de auditorías perimetrales y gestión de vulnerabilidades OpenVAS bajo certificación CEHPC y LOPDP.",
+    "badge": "OpenVAS · CEHPC",
+    "icon": "shield",
+    "liveUrl": "https://vulnix.ecuador-it.com/",
+    "logoPath": "/images/logos/vulnix-logo.webp",
+    "featuredOnHome": false
   }
 ]

@@ -63,6 +63,9 @@ Tarjetas de presentación digitales 100 % gratuitas y ecológicas con enlace ún
 ### 3.7 UmzugEstimator KI (`/productos/umzug-estimator` · https://www.umzug-estimator.app/es)
 Software B2B con IA para empresas de mudanzas, vaciados y tasadores: cubicaje automático en m³, desglose de embalaje por habitación, plan de carga 2D en PDF hasta 16 t y peritaje con Antik-Expert.
 
+### 3.8 Vulnix (`/productos/vulnix` · https://vulnix.ecuador-it.com/)
+Plataforma SaaS de auditorías y gestión de vulnerabilidades perimetrales con tecnología OpenVAS supervisada por especialistas de ECUADOR-IT bajo certificación CEHPC y LOPDP. Incluye validación de titularidad de activos (DNS TXT, archivo web o carta firmada), Demo Gratuito (1 IP) e informes PDF ejecutivos y técnicos con severidades CVSS/CVE.
+
 ---
 
 ## 4. Arquitectura Técnica y Cumplimiento Legal
