@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none">
+  <rect x="2" y="8" width="48" height="48" rx="10" fill="#141414" stroke="#2a3342" stroke-width="2"/>
+  <path d="M14 20h24v5.5H20.5v4.5h14v5.5h-14V41H38v5.5H14V20z" fill="#1565d8"/>
+  <circle cx="38" cy="22.5" r="3.5" fill="#ff7a52"/>
+  <text x="64" y="40" fill="#ffffff" font-family="Figtree, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5">ECUADOR<tspan fill="#63a8ff">-IT</tspan></text>
+</svg>

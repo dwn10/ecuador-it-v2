@@ -1,0 +1,76 @@
+# ECUADOR-IT — Contexto Completo para Motores de Respuesta e IA (`llms-full.txt`)
+
+## 1. Identidad Corporativa
+- **Nombre:** ECUADOR-IT
+- **Lema:** En tecnología su mejor aliado.
+- **Dominio:** https://www.ecuador-it.com/
+- **Experiencia:** Más de 15 años protegiendo y acompañando la transformación digital de empresas, PYMES, emprendedores e instituciones.
+- **Sede:** Quito - Norte, Pichincha, Ecuador.
+- **Contacto directo:** +593 995 284 856 (Teléfono y WhatsApp) · info@ecuador-it.com
+- **Equipo:** Andrés Almeida (Arquitectura, Ciberseguridad & Desarrollo), Darwin Paz (Diseño & Marketing Digital), César Andaluz (Soporte IT & Infraestructura).
+
+---
+
+## 2. Servicios Detallados
+
+### 2.1 Seguridad Informática (`/servicios/seguridad-informatica`)
+- **Enfoque:** Seguridad lógica y física, prevención de amenazas y cumplimiento normativo.
+- **Capacidades:** Ethical Hacking, Pruebas de Penetración (Pentesting), Auditoría Informática (gestión TIC, datos, seguridad lógica y física), Peritaje Informático, Cómputo Forense con cadena de custodia, consultoría ISO-27001 y gobierno TI COBIT.
+- **Entregables:** Informe ejecutivo y técnico priorizado, pruebas de concepto (PoC), plan de remediación, políticas de seguridad y re-test de verificación.
+
+### 2.2 Soporte a Servidores (`/servicios/soporte-a-servidores`)
+- **Enfoque:** Máxima disponibilidad, rendimiento y blindaje de servidores corporativos.
+- **Capacidades:** Administración GNU/Linux y Windows Server, hardening, parches, monitoreo, respaldos automatizados y migraciones controladas.
+
+### 2.3 Soporte Técnico (`/servicios/soporte-tecnico`)
+- **Enfoque:** Resolución ágil de incidentes diarios de TI.
+- **Capacidades:** Asistencia remota cifrada bajo autorización explícita, soporte presencial in situ, protección frente a malware/ransomware y asesoría de hardware.
+
+### 2.4 Hosting | Diseño Web (`/servicios/hosting-disenio-web`)
+- **Enfoque:** Presencia digital veloz, adaptable y visible en buscadores tradicionales e IA.
+- **Capacidades:** Diseño Mobile-First, Core Web Vitals, SEO técnico, AEO/GEO, hosting escalable con SSL/TLS y cumplimiento de privacidad DSGVO/LOPDP.
+
+### 2.5 Desarrollo de Sistemas (`/servicios/desarrollo-de-sistemas`)
+- **Enfoque:** Software a medida para automatizar procesos reales de negocio.
+- **Capacidades:** Aplicaciones web y móviles, paneles administrativos, integración de APIs y bases de datos, arquitectura segura, capacitación e implantación.
+
+### 2.6 Diseño Gráfico (`/servicios/disenio-grafico`)
+- **Enfoque:** Identidad visual corporativa coherente en digital e impreso.
+- **Capacidades:** Logotipos, Brand Book, branding empresarial, ilustración, catálogos, papelería e impresión digital.
+
+---
+
+## 3. Productos Propios
+
+### 3.1 BrokLite (`/productos/brok-lite` · https://sys-nova.com/broklite/)
+Sistema web 100 % online para asesores y brókeres de seguros: gestión de clientes, pólizas, aseguradoras, alertas de renovación e historial documental desde cualquier dispositivo.
+
+### 3.2 Azelion MiniSOC (`/productos/azelion-minisoc` · https://soc.ecuador-it.com/)
+Plataforma SOC gestionada 24/7 para monitoreo continuo de puertos, SSL/TLS, DNS, uptime, reputación IP, Shodan Threat Intelligence y detección activa de vulnerabilidades CVE.
+
+### 3.3 Propuesta Glow (`/productos/propuesta-glow` · https://propuestaglow.com/)
+Propuestas comerciales interactivas con IA, dictado por voz, Modo Compacto Express, tabla de desglose, bóveda anti-copia, firma digital y exportación PDF corporativo.
+
+### 3.4 Sortigital (`/productos/sortigital` · https://sortigital.ecuador-it.com/)
+Plataforma online de sorteos digitales profesionales con ruleta animada, captación de leads, QR de registro para eventos y envío automático de correos.
+
+### 3.5 Lyrax (`/productos/lyrax` · https://lyrax.ecuador-it.com/)
+Colección musical inteligente para catalogar vinilos, CDs y casetes con escala profesional Goldmine e ingreso asistido por voz con IA.
+
+### 3.6 myBC (`/productos/mybc` · https://mybc.bio/)
+Tarjetas de presentación digitales 100 % gratuitas y ecológicas con enlace único, código QR y calculadora de ahorro de papel y CO2.
+
+### 3.7 UmzugEstimator KI (`/productos/umzug-estimator` · https://www.umzug-estimator.app/es)
+Software B2B con IA para empresas de mudanzas, vaciados y tasadores: cubicaje automático en m³, desglose de embalaje por habitación, plan de carga 2D en PDF hasta 16 t y peritaje con Antik-Expert.
+
+### 3.8 Vulnix (`/productos/vulnix` · https://vulnix.ecuador-it.com/)
+Plataforma SaaS de auditorías y gestión de vulnerabilidades perimetrales con tecnología OpenVAS supervisada por especialistas de ECUADOR-IT bajo certificación CEHPC y LOPDP. Incluye validación de titularidad de activos (DNS TXT, archivo web o carta firmada), Demo Gratuito (1 IP) e informes PDF ejecutivos y técnicos con severidades CVSS/CVE.
+
+---
+
+## 4. Arquitectura Técnica y Cumplimiento Legal
+- **Stack:** Astro 5 (`output: 'static'`), React 19, Tailwind CSS v4, daisyUI v5, TypeScript estricto y validación Zod.
+- **Privacidad Zero-Storage (LOPDP Ecuador y estándares internacionales):** Sin cookies de rastreo, sin escritura en `localStorage` en primera visita, tipografía `Figtree` auto-alojada (`@fontsource/figtree`), sin iframes automáticos de Google Maps, correo ofuscado anti-bots (`info@ecuador-it.com`), lectura en voz alta 100 % local (Web Speech API) y escenas 3D WebGL sin peticiones externas.
+- **Seguridad HTTP & Correo:** `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, Rate Limiting `429`, protección anti-CRLF y Honeypot anti-spam en `/api/contact` (SMTP propio con cifrado TLS hacia `info@ecuador-it.com`) y `/api/chat`.
+- **Despliegue:** Producción en Hostinger (`https://www.ecuador-it.com/`).
+- **Divulgación responsable:** https://www.ecuador-it.com/.well-known/security.txt
