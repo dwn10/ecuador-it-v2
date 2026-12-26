@@ -13,6 +13,7 @@ dist/
 # Referencias locales y migración WordPress (NUNCA subir a Git ni producción)
 migracion_wp/
 referencia_paloalto/
+vulnix-kit/
 
 # Sistema y editores
 .DS_Store
