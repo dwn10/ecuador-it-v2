@@ -20,9 +20,10 @@ ServerSignature Off
   RewriteRule (^|/)\. - [F,L]
   RewriteRule \.(env|ini|log|sh|sql|bak|md)$ - [F,L]
 
-  # 3. Enrutamiento limpio para endpoints PHP (/api/contact y /api/chat)
+  # 3. Enrutamiento limpio para endpoints PHP (/api/contact y /api/chat) y alias /sitemap.xml
   RewriteRule ^api/contact/?$ api/contact.php [L,QSA]
   RewriteRule ^api/chat/?$ api/chat.php [L,QSA]
+  RewriteRule ^sitemap\.xml$ /sitemap-index.xml [R=301,L]
 
   # 4. Redirecciones 301 desde el WordPress anterior (preservación SEO)
   RewriteRule ^catalogo-de-servicios/?$ /servicios [R=301,L]
